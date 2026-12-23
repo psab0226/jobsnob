@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "profile": {"goals":[],"avoid":[],"roles":[],"hard_limits":[],"preferences":[],"markets":[],"work_rights":{},"languages":[],"timezone":"local","previous_applications_checked":false},
+  "sources":{"manual":{"kind":"manual","enabled":true,"permission":"stage","schedule":"off"}},
+  "ranking":{"fit":[30,25,20,15,10],"career":[30,25,20,15,10],"priority":[45,35,10,5,5],"regions":[]},
+  "resume":{"template":"clear","paper":"A4","max_pages":2,"language":"ask","refresh_days":90,"guidance":"when_due","style":[],"locked_fields":[]},
+  "limits":{"mode":"balanced","max_jobs_per_run":10,"max_web_checks":12,"max_review_rounds":2,"max_agent_calls":16,"max_cost":null,"currency":null},
+  "notifications":{"delivery":"inbox","digest":"on_demand","quiet_hours":[]},
+  "setup":{"profile_confirmed":false,"ranking_confirmed":false,"inventory_confirmed":false,"template_confirmed":false}
+}

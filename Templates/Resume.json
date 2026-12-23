@@ -1,0 +1,11 @@
+{
+  "pdf_title":"Curriculum vitae", "author":"Applicant",
+  "name":"Sample Applicant",
+  "contact":["City",{"text":"name@example.org","url":"mailto:name@example.org"}],
+  "layout":{"template":"clear","paper":"A4","max_pages":2},
+  "sections":[
+    {"title":"Profile","items":[{"text":"Replace this example with a short, substantiated introduction."}]},
+    {"title":"Experience","items":[{"heading":"Role · Organization · Dates","bullets":["Replace this example with a verified contribution and outcome."]}]},
+    {"title":"Education","items":[{"text":"Program · Institution · Year"}]}
+  ]
+}

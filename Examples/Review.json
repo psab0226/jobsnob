@@ -1,0 +1,12 @@
+{
+  "initial":[8,8,9,8,9],"independent":[8,7,9,8,9],
+  "decision":"eligible","match":"Direct",
+  "jd_sha256":"REPLACE_WITH_VERIFIED_DIGEST","eligibility_id":1,
+  "inventory":"REPLACE_WITH_VERSION_AND_DIGEST","evidence":"Example E1, personally ran workshops, confirmed by owner",
+  "problem":"Reduce ramp-up time","gap":"Long-term retention measurement is unverified.",
+  "reason":"Direct experience designing training and a match for the requested hands-on role. Pay is unknown.",
+  "reviewer_findings":"Recruiter sees verified design work. Manager may probe measurement.",
+  "mandatory":[{"clause":"Training design","initial":"verified","independent":"verified","final":"verified","evidence":"E1, owner confirmed design","routes_differ":false}],
+  "reconciliation":"The workshop evidence supports design. Retain a gap for long-term evaluation.",
+  "resolution_detail":"If triggered, document each relevant clause or factor and the decision."
+}

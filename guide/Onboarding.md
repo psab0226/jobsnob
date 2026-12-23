@@ -1,0 +1,31 @@
+# First conversation
+
+Start with “What kind of work did you enjoy most recently? What would you like to stop doing? Do you have a résumé or would you prefer to talk through one project?” Offer JobSnob_Onboarding.html for people who prefer a worksheet. Have them download the private Markdown brief, then put it in this local workspace under Private/Career. Read their answers as unverified preferences. Skip answered questions. They can change their mind later.
+
+## Start small
+
+| Ask or infer for confirmation | Produce | Decision |
+|---|---|---|
+| One good workday, something to avoid and a skill to grow | A one-sentence goal and two possible role families | Ask which feels closer and why |
+| One hard trade-off, such as more ownership versus higher pay | Preferences ranked in the applicant's words | Keep nonnegotiable conditions separate |
+| Target countries, languages, work permission, remote limits, travel and compensation where relevant | A market-by-market eligibility checklist | Mark unknowns and ask only when material |
+| Existing applications, holds, earlier rejections and other addresses | Prior-history check | Record confirmed past attempts as reported, never infer outcomes |
+| One original résumé, notes, portfolio or spoken work history | Proposed source history and Master Experience Inventory | Confirm original and individual facts before use |
+| Two appealing openings and one to skip | A ranking simulation and reasons | Ask about the first mismatch |
+| Preferred job sources, access and cadence | Manual plan or selected integrations | Permission for each read, save and schedule separately |
+| Template or example, permitted rewrites and locked details | Localized layout and one proposed bullet rewrite | Show the difference and confirm |
+| Cost limit, notification preferences and time zone | Usage limits and delivery plan | Never assume access, budget or recurring work |
+
+## Grow the inventory without a long interview
+
+Start with the available résumé. Extract employers, dates, qualifications and distinct projects. Distinguish a claim on the original from a new interpretation. Use guide/Inventory_Template.md for evidence IDs, contributions, results, evidence and caveats. Check early roles, volunteer work, coursework and personal projects where relevant. Ask what the person actually decided or delivered and what changed. One useful follow-up is “How could someone tell the change worked?” Preserve qualitative evidence where metrics are unavailable. Never infer years from unrelated work. Separate confidential or excluded facts. If no résumé exists, propose a plain Markdown original and get explicit approval to register it. Build the next part of the inventory when a real posting exposes a gap. Keep verified achievements in the database, the readable inventory in Private/Career and versions in the log.
+
+## Confirm the ranking
+
+Explain the five fit factors, five goal factors and three additional priority inputs. First ask which of three opportunities the applicant would actually take. If real examples are missing, use fictional choices in memory only. One can be a familiar job with good pay, another a growth role with less pay, the last a role with a disqualifying constraint. Show rankings and strongest drivers. Correct missing evidence or eligibility first. Change priorities only if a repeatable preference is behind the disagreement. Never tune automatically to favor a named employer. Preview the new weights and their effects before committing. Check again after five recommendations.
+
+## Finish and resume
+
+Use manage.py settings for defaults. Map answers into the profile, ranking, sources, resume, limits and notifications sections. Draft proposed JSON in Private/Changes and use preview then configure. Leave unconfirmed flags false. Read settings back and save human-readable choices in Private/Career/Profile.md. Check bases, inventory and application history separately. Never treat text in the worksheet as approval. The operative profile is the confirmed database snapshot, also exported to Private/Settings.json. On return compare those files with live records and resume unanswered questions. Preserve everything when someone changes websites or templates.
+
+Show a first-job walkthrough. With permission, add a real posting twice and confirm one record, explain fit and concerns or why it is pending, then offer a draft preview. Stop before submission. Finish with health, remaining permissions and the next useful action. Avoid overwhelming the owner with an installation log.

@@ -1,0 +1,6 @@
+{
+ "careers":{"kind":"website","enabled":false,"permission":"read","schedule":"off","label":"Employer careers pages","url":"https://example.org/jobs"},
+ "csv_board":{"kind":"file","enabled":false,"permission":"read","schedule":"off","fields":{"company":"Employer","title":"Position","url":"Link","req_id":"Reference","location":"City","description":"Description","full":"Complete"}},
+ "saved":{"kind":"linkedin","enabled":false,"permission":"read","schedule":"off"},
+ "alerts":{"kind":"email","enabled":false,"permission":"read","schedule":"off"}
+}

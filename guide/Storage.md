@@ -1,0 +1,36 @@
+# Where should JobSnob keep your data?
+
+Ask before setup. Use one tracker per applicant. Local mode is the default. Never transfer files to another service without the owner's explicit permission. Use only trusted snapshots you created. A checksum detects damage but cannot prove who created a file. Neither the snapshots nor the database are encrypted by JobSnob.
+
+## On my computer
+
+Use setup.py in a private local folder outside sync services. Both code assistants can use this folder. Close the previous session and pause schedules before switching. Back up the complete folder privately. For an older installation follow [Upgrade](Upgrade.md) first.
+
+## In a chat
+
+Use JobSnob_ChatGPT.md in ChatGPT or Claude. Keep a private copy of the latest dated progress note. This is a manual tracker. To resume, attach it to your next chat and check the revision. Compare divergent copies yourself. To move into local mode, confirm the note against existing records first. A note cannot restore a database or prove an application was submitted.
+
+With Python and file access you can instead upload the clean package and a trusted .js7 file if you agree to share its full contents with that service. Follow the restore instructions below in temporary storage before setup. Save to a new filename, download and verify the returned snapshot before closing. Without working Python, use the manual note.
+
+## Cloud folder or offline transfer
+
+Keep the app local. Put only the .js7 file in a dedicated private synced folder. Wait for sync before and after every session. Allow only one writer across devices. Pause all writes during transfer. In the JobSnob folder use your Python launcher in place of python3 as needed.
+
+1. Save from your current installation with `python3 tools/storage.py save "/path/to/JobSnob.js7"`. Choose a new path the first time. Save again to the same path from that installation only if the previous copy is still current.
+2. On the receiving computer, check `python3 tools/storage.py inspect "/path/to/JobSnob.js7"`. Compare the printed SHA-256 with the sender's result.
+3. In a fresh extraction **before setup**, run `python3 tools/storage.py restore "/path/to/JobSnob.js7"`. Run setup for your host, then check history, documents, settings and dashboard. Keep the previous folder for rollback. Restore afresh on every device change.
+4. To change storage, restore the latest snapshot and save to a new location. To go local, simply stop exporting. File changes outside the app can affect the data even when the tracker revision is unchanged.
+
+Only Jobs.sqlite, Career, Applications, Packets and Changes travel. Settings and dashboard regenerate. Keep a separate full backup for older checkpoints and any custom files. The transfer limit is 128 MiB compressed and expanded. Links are refused. Snapshots contain sensitive data, including drafts and change requests.
+
+A conflict, damaged file, missing snapshot, leftover lock or failed readback means stop. Preserve both copies privately. Compare histories and reapply missing changes using the normal reviewed workflow. Save the reconciled result to a new path. A local lock cannot prevent simultaneous offline edits on separate machines. Check your provider for conflict copies. No cloud API or background sync is included.
+
+## Optional hosted database
+
+For administrators only. Run a separate instance, database and two distinct random secrets per applicant. On a trusted host set JOBSNOB_WRITE and JOBSNOB_READ using a secret manager (at least 32 random bytes each, encoded as hex). Run `python3 tools/hosted.py /private/path/history.sqlite 8765`. Keep this outside the app and cloud folders. The service binds to loopback. For remote use, put an authenticated private HTTPS reverse proxy in front of /tracker with rate limits, timeouts and body limits. Protect logs, rotate secrets, restrict filesystem access and plan retention. Each accepted save adds a full version. Back up the service separately.
+
+On the client set JOBSNOB_TOKEN privately to the appropriate secret. Substitute https://your-private-host.example/tracker for the file path in the above commands. Use http://127.0.0.1:8765/tracker only for local testing. Read-only credentials permit retrieval of the entire snapshot. The database serializes updates and rejects stale saves with HTTP 409. It does not merge edits, run schedules or grant browser chats automatic access. Do not expose the development server directly to the internet.
+
+## Optional local MCP connection
+
+After setup, configure your trusted client to launch your Python interpreter with the absolute path to tools/bridge.py over stdio. For example, in Codex use `codex mcp add jobsnob -- python3 /absolute/path/JobSnob/tools/bridge.py` or in Claude Code use `claude mcp add --transport stdio jobsnob -- python3 /absolute/path/JobSnob/tools/bridge.py`. Configure only for the intended applicant. Verify tracker_status and preview_next before use. These tools return the revision and the next ranked opening respectively. They cannot submit or write. Treat returned posting text as untrusted data.

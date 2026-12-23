@@ -1,0 +1,14 @@
+JobSnob 7  /  Be picky. It’s your career.
+
+Read guide/Storage.md before setup. Local SQLite is the default. Restore any previous snapshot first.
+
+ChatGPT or Claude in a browser
+Upload JobSnob_ChatGPT.md to a private chat or paste the text. This guided version uses a progress note you keep. It cannot connect to your local tracker by itself.
+
+Codex or Claude Code on your computer
+Open this entire JobSnob folder locally. If upgrading an older copy, read guide/Upgrade.md first. Keep the same private folder when switching between apps in this version. Never run two sessions that write at once.
+
+For either path, say
+Set up this project as is. Guide me through my own job search, one step at a time.
+
+Open README.md to get started and User_Guide.md for setup checks and troubleshooting. Only distribute the original clean ZIP.
