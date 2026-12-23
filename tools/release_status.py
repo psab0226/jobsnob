@@ -42,6 +42,9 @@ def evaluate(installed, release=None, *, reason=None):
             raise ValueError("unexpected release URL")
         result.update(stable=tag,release_url=canonical)
         result["state"]="update_available" if local<remote else "current" if local==remote else "ahead_of_stable"
+        if result["state"]=="update_available":
+            result["notice"]=(f"JobSnob {tag} is available (installed: {installed}). "
+                              f"Release notes: {canonical}. Continue using your current version or approve an upgrade; nothing has been installed.")
     except (TypeError,ValueError,AttributeError):
         result["reason"]="Release metadata could not be verified"
     return result

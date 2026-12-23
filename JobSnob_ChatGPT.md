@@ -1,4 +1,4 @@
-# JobSnob for ChatGPT and Claude · 1.1.0-rc.5
+# JobSnob for ChatGPT and Claude · 1.1.0
 
 **Find the right next job!** Attach this file or paste it into a private conversation. Say “Set up this project as is. Guide me through my own job search, one step at a time.” Keep your latest progress note privately for your next conversation. Bring a job posting and one example of your work. Remove confidential details.
 

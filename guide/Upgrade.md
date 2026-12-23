@@ -21,3 +21,7 @@ Existing local installations are unchanged by 1.0.0. To adopt cloud mode, create
 ## 1.0.x documentation patches
 
 No storage or dashboard protocol migration is required for the 1.0.1 or 1.0.2 patches. Existing installations and private cloud data remain compatible. You can keep using 1.0.0 with the updated guides, or update package files after a private backup.
+
+## 1.1.0 upgrade
+
+No local SQLite or cloud tracker schema migration is required. Back up your current package and private snapshot/profile; use a separate new code folder or version-matched private project/starter. Reuse the verified existing tracker and confirmed settings. An existing cloud Site can remain on its current compatible API until its owner explicitly upgrades it. Check health, revision, permissions, existing records, and schedule continuity before resuming. Do not re-run completed onboarding or create another tracker. For rollback, restore the old code/starter, never overwrite newer private tracker records with an old snapshot.

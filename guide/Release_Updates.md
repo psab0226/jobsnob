@@ -16,7 +16,7 @@ A candidate newer than stable is not a reason to downgrade or install. No notice
 
 ## Dashboard and optional push
 
-The local/offline and cloud dashboard template displays its own package version and a manual Release notes link. The standalone HTML makes no automatic network requests. On an existing older dashboard the new footer/header cannot appear until the user upgrades. Chat startup is the automatic discovery surface, not a guarantee of proactive push while a user is away. Users can optionally choose GitHub's own repository Watch > Custom > Releases notifications. Do not change their notification settings for them. Scheduled digest checks, if requested, require separate supported host setup and a tested delivery path.
+The local/offline and cloud dashboard template displays its own package version and a manual Release notes link. The standalone HTML makes no automatic network requests. On an existing older dashboard the new footer/header cannot appear until the user upgrades. Chat startup is the automatic discovery surface, not a guarantee of proactive push while a user is away. Users can optionally choose GitHub's own repository Watch > Custom > Releases notifications. Do not change their notification settings for them. Scheduled digest checks, if requested, require separate supported host setup and a tested delivery path. Existing releases before 1.1.0 did not include the automatic startup check. For their first upgrade, use the official release link or opt in to GitHub release notifications; JobSnob cannot retroactively send a notification into an unchanged older installation.
 
 ## Upgrade
 

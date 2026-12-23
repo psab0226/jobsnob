@@ -21,6 +21,13 @@ class FakeOpener:
 
 class TestUpdates(unittest.TestCase):
     def test_update(self): self.assertEqual(evaluate("1.0.2",release())["state"],"update_available")
+    def test_upgrade_notice(self):
+        r=evaluate("1.0.2",release())
+        self.assertIn("installed: 1.0.2",r["notice"])
+        self.assertIn(REPO+"/releases/tag/v1.1.0",r["notice"])
+        self.assertIn("nothing has been installed",r["notice"])
+        self.assertNotIn("notice",evaluate("1.1.0",release()))
+        self.assertNotIn("notice",evaluate("1.0.2",release(draft=True)))
     def test_current(self): self.assertEqual(evaluate("1.1.0",release())["state"],"current")
     def test_numeric_not_lexical(self): self.assertEqual(evaluate("1.9.0",release("v1.10.0"))["state"],"update_available")
     def test_candidate_to_stable(self): self.assertEqual(evaluate("1.1.0-rc.2",release())["state"],"update_available")

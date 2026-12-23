@@ -106,7 +106,7 @@ Open `demo.html`. Review the fifth pick and the close misses. [Bring up to 1,000
 - [Optional private onboarding questionnaire](JobSnob_Onboarding.html) — download the raw HTML and open it locally.
 - [Project stories and evidence](guide/Stories.md) · [Résumé editing examples](guide/Editorial.md)
 - [Optional reminders and schedules](guide/Schedules.md) · [Optional LinkedIn reconciliation](guide/LinkedIn.md)
-- [Release test suite](guide/Release_QA.md) · [Release history](https://github.com/psab0226/jobsnob/releases) · [Unpublished release candidate notes](RELEASE_NOTES_1.1.0-rc.5.md) · [Current stable release notes](RELEASE_NOTES_1.0.2.md) · [Presentation QA](guide/QA_1.0.2.md) · [1.0.0 release acceptance](guide/QA_1.0.0.md)
+- [Release test suite](guide/Release_QA.md) · [Release history](https://github.com/psab0226/jobsnob/releases) · [Current release notes](RELEASE_NOTES_1.1.0.md) · [Previous stable release notes](RELEASE_NOTES_1.0.2.md) · [Presentation QA](guide/QA_1.0.2.md) · [1.0.0 release acceptance](guide/QA_1.0.0.md)
 
 Keep personal data, completed questionnaires, working folders and snapshots out of GitHub. Share only the public project link.
 
