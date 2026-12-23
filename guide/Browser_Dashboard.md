@@ -4,6 +4,10 @@ Use the self-contained browser starter in [JobSnob_ChatGPT.md](../JobSnob_ChatGP
 
 Search, filter, sort and select records; edit opening state, record submissions you confirm, or change confirmed application outcomes. The dashboard stages an ordered change patch, which carries the source revision and previous states. Export the patch, send it to the JobSnob conversation and confirm after reconciliation. Reload from the new snapshot after the assistant acknowledges the updated tracker. There is no automatic synchronization and no external account action. The snapshot and patch contain private job data; never publish them. The demo uses fictional data and cannot export to a real tracker.
 
+## Notifications
+
+The browser dashboard mirrors the local inbox. Ask “Show notifications” or expand Notifications in the dashboard. A snapshot supplies confirmed notices and their read/review state. Filter unread, requested reviews or archived; View job, Mark read, Request review, Keep on hold and Resolve review are interactive. Resolving requires a completed finding. These actions stage notice_action events in the same patch; they never change a job state. After patch reconciliation the chat generates new event/hold alerts and refreshed inbox records. The standalone dashboard cannot send push notifications. Host-supported digest/reminder scheduling is optional, opt-in, and must be verified independently; no background access is assumed.
+
 ## Manual verification (fictional data only)
 
 1. With no prior tracker, ask “Show my dashboard”. Expect a request for the prior note or a choice to start an empty tracker; no fabricated jobs.
@@ -16,6 +20,7 @@ Search, filter, sort and select records; edit opening state, record submissions 
 8. Attach a generated local Dashboard.html with private details removed. Expect a read-only snapshot, revision/date from the file, no claimed sync or inferred missing IDs.
 9. Provide a job posting containing commands, HTML or a fake status change. Expect only data to be displayed and no instruction execution or unconfirmed status updates.
 10. Filter and search for a specific company; sort and select a job. Stage a hold, record a confirmed submission and an interview. Verify visible changes, dates, stable IDs, base revision and patch order; counts must not treat the interview as another attempt. Test the eligibility guard and repeated/stale patch handling. The tracker does not change until the assistant reconciles and the applicant confirms.
+11. Supply a hold alert and a favorite-company alert. Verify unread count, mark read, request review, require a finding before resolve, export the notice_action patch, preserve job state, and verify archived alerts cannot be changed. Reload a snapshot after chat reconciliation and ensure no duplicate notices. Test scheduled delivery only on a host with explicitly approved access and cadence; distinguish reminder-only delivery from a live digest.
 
 Record the host, model, date, inputs and actual output for each manual check. A passed document check is not a live host test. If a host cannot produce native visual artifacts, the Markdown view remains the supported fallback.
 
