@@ -4,6 +4,24 @@ LinkedIn is optional and off by default. Choosing LinkedIn explicitly includes r
 
 Start with manual input and keep it enabled. All source types feed the same tracker. No browser or account is necessary for pasted descriptions. For every source ask what can be read, what can be saved in this tracker, whether its own saved list can change and when checks should run. A profile URL in a résumé is a separate choice. Disabling LinkedIn disables all LinkedIn discovery, saved-page checks, removals and stage writes. Historical links and application evidence remain protected.
 
+## Discovery strategy before adding sources
+
+**Discovery setup (optional):** First ask whether the applicant already has a job-search agent, alert stream, CSV/JSON export or feed. Reuse authorized outputs instead of duplicating discovery. Confirm format, source, freshness, scope, coverage and a sample; map records to the existing intake contract and deduplicate against the one tracker. A feed provides leads, not proof of a full JD, eligibility, independent review or submission. If no workflow exists, offer manual intake, provider alerts, periodic searches or a hybrid. Guide the user to configure alerts on their chosen platform, or select a supported periodic search if they prefer not to use alerts. LinkedIn remains a separate explicit opt-in to the existing integration. Do not repeatedly prompt manual-only users. Separate read, stage and schedule permissions; verify an actual scheduled run and delivery before reporting autonomous intake ready. Never change provider settings or take external actions without appropriate authorization.
+
+| Applicant's situation | Initial action |
+|---|---|
+| Existing agent or automation | Request a dated sample, provenance, format, handoff cadence and authorized read mechanism. Do not launch a second discovery agent. |
+| CSV/JSON or export/feed | Use the file or website intake adapter; test a new and duplicate opening; mark incomplete descriptions pending. |
+| No existing workflow, wants automation | Offer provider alerts, periodic searches or a hybrid. Suggest criteria from confirmed goals and guide platform-specific alert setup where supported. |
+| LinkedIn opt-in | Reuse the existing alerts, recommendations and Saved workflow; inspect configured alerts and guide owner setup if missing. |
+| Manual only | Accept pasted postings; keep schedules off. |
+
+Unknown incoming coverage stays partial; never advance a complete checkpoint. Existing agents own discovery; JobSnob reconciles and reviews leads.
+
+## Application-outcome email is independent of discovery
+
+**Optional application-outcome email tracking:** Separately ask whether the applicant wants to connect the mailbox(es) used for applications to detect receipts, rejections, interviews and other explicit outcomes. This is independent of discovery, including manual-only and LinkedIn-off users. Default off; do not repeatedly prompt a decline. Remind the applicant they can use a supported email connector or sign in themselves via the ChatGPT/Claude browser where available; verify this host can actually read the approved mailbox. If opted in, verify the authorized mailbox and read-only access, test a scoped application-related sample, and ask separately before scheduling or allowing tracker writes. Match an explicit outcome to a confirmed submitted attempt using employer, requisition/role, application evidence and date; ambiguous, unmatched, automated acknowledgments and missing mail are never rejections. Deduplicate by stable message ID, retain source and dated evidence, stage for confirmation unless a separate scoped outcome-write permission exists, and verify readback. Do not send, delete, move or mark email read, or change settings. If access or scheduled delivery fails, report it and offer manual forwarding or pasted evidence.
+
 ## Adapter contract
 
 Use public employer postings, permitted feeds or exports, an authorized user-controlled browser or approved email access. Use the owner's session. For a sign-in request, let the owner sign in themselves. Do not collect cookies, passwords, login codes or private query links. The Python importer processes local JSON and CSV. The assistant handles the permitted retrieval. If access fails, report the coverage gap and offer a pasted full posting or export. A blocked source is never a zero-result scan.

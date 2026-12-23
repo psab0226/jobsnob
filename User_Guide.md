@@ -6,7 +6,7 @@ Find the **right** next job! Not just the next job.
 
 [Read the HTML overview](https://htmlpreview.github.io/?https://github.com/psab0226/jobsnob/blob/main/JobSnob_Overview.html) · [Download HTML](JobSnob_Overview.html) · [Read the text version](JobSnob_Overview.md) · [Download the optional questionnaire](JobSnob_Onboarding.html)
 
-In [1.0.2](RELEASE_NOTES_1.0.2.md), start by pasting a posting. [Save a project story](guide/Stories.md) to reuse it across roles. [Carry your context forward](guide/Handoff.md) when you switch assistants. [LinkedIn](guide/LinkedIn.md) stays off unless you choose it.
+Start by pasting a posting or follow the new/returning user [initialization flow](guide/Initialization.md). [Save a project story](guide/Stories.md) to reuse it across roles. [Carry your context forward](guide/Handoff.md) when you switch assistants. [LinkedIn](guide/LinkedIn.md) stays off unless you choose it.
 
 > **Already using JobSnob?** Keep your old folder intact. Read the [upgrade instructions](guide/Upgrade.md) before running setup in the new folder.
 
@@ -105,7 +105,9 @@ On startup, the assistant should compare your known installed version with the l
 
 ### Where do new jobs come from?
 
-Start by pasting a posting. Optional sources include websites, alerts, CSV or JSON exports and employer feeds. A scheduled search collects openings. A separate refresh checks duplicates and updates the tracker. Ask which sources were checked, how many jobs were added and what failed.
+Start by pasting a posting or reuse an existing discovery agent, CSV/JSON export or feed. If you do not already have a discovery workflow, choose provider alerts, periodic searches, both, or manual-only intake. Configure alerts yourself where selected; LinkedIn is optional and requires verified sign-in for its read-only integration. A separate refresh checks duplicates and updates the tracker only with appropriate approval. Ask which sources were checked, how many jobs were added and what failed.
+
+For optional rejection, receipt and interview tracking, connect the application mailbox using a supported email connector or sign in through the ChatGPT/Claude browser where available. Confirm actual read access and a scoped sample; ambiguous outcomes remain pending. If you do not want email tracking, leave it off. Manual workflows require no account connections.
 
 Sign in yourself in the browser available to your session. Never paste credentials into chat. Reading a site, saving leads locally, editing a saved list and scheduling checks are separate permissions. Verify scheduled access separately. Local tasks need the app open and computer awake.
 

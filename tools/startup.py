@@ -16,6 +16,78 @@ def _verified_date(value):
     except (TypeError, ValueError):
         return False
 
+def discovery_readiness(data):
+    """Decide setup routing from confirmed observations, not provider access."""
+    if "strategies" in data:
+        strategies = data["strategies"]
+        if not isinstance(strategies, list) or not strategies:
+            return {"state": "choose_strategy", "sources": [], "may_stage": False}
+        results = [discovery_readiness(item) for item in strategies]
+        return {"state": "read_ready" if all(r["state"] in ("read_ready", "manual_ready") for r in results) else "partial", "sources": results, "may_stage": False}
+    mode = data.get("mode")
+    modes = {"manual", "existing", "alerts", "search", "hybrid"}
+    if mode not in modes:
+        return {"state": "choose_strategy", "needs_alerts": False,
+                "may_start_discovery": False, "schedule": "off"}
+    if mode == "manual":
+        return {"state": "manual_ready", "needs_alerts": False,
+                "may_start_discovery": False, "schedule": "off"}
+    needs_alerts = mode in ("alerts", "hybrid")
+    approved = data.get("read_approved") is True
+    recurring = data.get("recurring") is True
+    if not data.get("source"):
+        state = "choose_source"
+    elif not approved:
+        state = "read_permission_required"
+    elif needs_alerts and data.get("alerts_configured") is not True:
+        state = "user_setup_alerts"
+    elif mode == "existing" and data.get("sample_verified") is not True:
+        state = "sample_required"
+    elif not _verified_date(data.get("tested_on")) or data.get("read_test_passed") is not True:
+        state = "read_test_required"
+    else:
+        state = "read_ready"
+    schedule = "off"
+    if recurring:
+        if data.get("schedule_approved") is not True:
+            schedule = "approval_required"
+        elif state != "read_ready":
+            schedule = "source_not_ready"
+        elif not data.get("task_id") or not _verified_date(data.get("run_tested_on")) or data.get("run_passed") is not True or data.get("delivery_verified") is not True:
+            schedule = "run_verification_required"
+        else:
+            schedule = "verified"
+    return {"state": state, "needs_alerts": needs_alerts,
+            "may_start_discovery": state == "read_ready" and mode != "existing",
+            "may_intake_existing": state == "read_ready" and mode == "existing",
+            "schedule": schedule, "may_stage": False}
+
+def email_readiness(data):
+    """Email is independently opt-in; readiness never authorizes writes."""
+    if data.get("opt_in") is not True:
+        return {"state": "off", "schedule": "off", "may_write": False}
+    if data.get("read_approved") is not True:
+        state = "read_permission_required"
+    elif data.get("access_method") not in ("connector", "browser"):
+        state = "choose_access_method"
+    elif data.get("mailbox_verified") is not True:
+        state = "verify_mailbox"
+    elif not _verified_date(data.get("tested_on")) or data.get("read_test_passed") is not True:
+        state = "read_test_required"
+    else:
+        state = "read_ready"
+    schedule = "off"
+    if data.get("recurring") is True:
+        if data.get("schedule_approved") is not True:
+            schedule = "approval_required"
+        elif state != "read_ready":
+            schedule = "source_not_ready"
+        elif not data.get("task_id") or not _verified_date(data.get("run_tested_on")) or data.get("run_passed") is not True or data.get("delivery_verified") is not True:
+            schedule = "run_verification_required"
+        else:
+            schedule = "verified"
+    return {"state": state, "schedule": schedule, "may_write": False}
+
 def startup(data):
     """Return decisions only; never treat history, a URL or source results as consent."""
     mode = data.get("user")
@@ -86,7 +158,7 @@ def startup(data):
         source_state = "read_test_required"
     else:
         source_state = "ready"
-    return {
+    result = {
         "route": route, "missing_fields": missing,
         "questionnaire": route == "onboarding",
         "may_create_tracker": mode == "new" and clean_start and not existing and route == "provision_tracker",
@@ -102,6 +174,11 @@ def startup(data):
         "may_rank": live and profile_ok and not missing and route == "resume",
         "may_stage": False, "may_submit": False,
     }
+    if "discovery" in data:
+        result["discovery"] = discovery_readiness(data["discovery"] or {})
+    if "email" in data:
+        result["email"] = email_readiness(data["email"] or {})
+    return result
 
 def preview_leads(rows, known_ids, selected_channels, coverage):
     """Deduplicate sightings by canonical provider ID, not title. Never infer outcomes."""

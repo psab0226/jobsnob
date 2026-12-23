@@ -6,6 +6,14 @@ After confirming a new applicant and no existing tracker, start with “What kin
 
 For a returning user load the confirmed private profile and existing tracker first; skip completed answers. For a new user explicitly offer the worksheet or a conversational flow. See [mandatory initialization](Initialization.md).
 
+## Discovery preferences
+
+**Discovery setup (optional):** First ask whether the applicant already has a job-search agent, alert stream, CSV/JSON export or feed. Reuse authorized outputs instead of duplicating discovery. Confirm format, source, freshness, scope, coverage and a sample; map records to the existing intake contract and deduplicate against the one tracker. A feed provides leads, not proof of a full JD, eligibility, independent review or submission. If no workflow exists, offer manual intake, provider alerts, periodic searches or a hybrid. Guide the user to configure alerts on their chosen platform, or select a supported periodic search if they prefer not to use alerts. LinkedIn remains a separate explicit opt-in to the existing integration. Do not repeatedly prompt manual-only users. Separate read, stage and schedule permissions; verify an actual scheduled run and delivery before reporting autonomous intake ready. Never change provider settings or take external actions without appropriate authorization.
+
+Ask up to three questions: (1) What workflow already exists? (2) Which outputs or platforms may JobSnob read? (3) Do you want on-demand or autonomous intake, and how often? Skip answered questions. An existing feed or periodic-search-only strategy does not require new alerts.
+
+**Optional application-outcome email tracking:** Separately ask whether the applicant wants to connect the mailbox(es) used for applications to detect receipts, rejections, interviews and other explicit outcomes. This is independent of discovery, including manual-only and LinkedIn-off users. Default off; do not repeatedly prompt a decline. Remind the applicant they can use a supported email connector or sign in themselves via the ChatGPT/Claude browser where available; verify this host can actually read the approved mailbox. If opted in, verify the authorized mailbox and read-only access, test a scoped application-related sample, and ask separately before scheduling or allowing tracker writes. Match an explicit outcome to a confirmed submitted attempt using employer, requisition/role, application evidence and date; ambiguous, unmatched, automated acknowledgments and missing mail are never rejections. Deduplicate by stable message ID, retain source and dated evidence, stage for confirmation unless a separate scoped outcome-write permission exists, and verify readback. Do not send, delete, move or mark email read, or change settings. If access or scheduled delivery fails, report it and offer manual forwarding or pasted evidence.
+
 ## Start small
 
 | Ask or infer for confirmation | Produce | Decision |

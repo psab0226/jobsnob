@@ -25,3 +25,7 @@ No storage or dashboard protocol migration is required for the 1.0.1 or 1.0.2 pa
 ## 1.1.0 upgrade
 
 No local SQLite or cloud tracker schema migration is required. Back up your current package and private snapshot/profile; use a separate new code folder or version-matched private project/starter. Reuse the verified existing tracker and confirmed settings. An existing cloud Site can remain on its current compatible API until its owner explicitly upgrades it. Check health, revision, permissions, existing records, and schedule continuity before resuming. Do not re-run completed onboarding or create another tracker. For rollback, restore the old code/starter, never overwrite newer private tracker records with an old snapshot.
+
+## 1.2.0 upgrade
+
+No storage schema migration is required. Keep your existing verified tracker and confirmed preferences. Reuse existing discovery feeds and schedules; enable new sources or optional outcome-mail tracking only with separate consent and a successful read test. Do not duplicate discovery or reset history. Cloud deployments remain on their installed version until explicitly upgraded.

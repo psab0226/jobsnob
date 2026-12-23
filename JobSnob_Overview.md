@@ -34,9 +34,13 @@ JobSnob separates what you **can** do from what you **want** to do next. The goa
 
 ## Make progress every time you open a chat
 
-1. **Choose** — Bring a job posting. Compare it against your goals, evidence and dealbreakers.
+1. **Choose** — Bring a posting or reuse your existing discovery agent, export or feed. Compare it against your goals, evidence and dealbreakers.
 2. **Build** — Reuse a project story, clarify missing details and review your tailored draft.
 3. **Track** — Save a decision, follow an application and return to the exact context later.
+
+### Choose how jobs reach you
+
+Start manually, use outputs from an existing agent or CSV/JSON feed, or set up job alerts and periodic searches on your preferred platforms. LinkedIn is optional and needs sign-in and configured alerts if selected. If you want automatic rejection or application-outcome tracking, connect your application mailbox through a supported connector or browser login. No account connections are required for manual use. Schedules and read access must be approved and tested.
 
 ### Your data, your choice
 
