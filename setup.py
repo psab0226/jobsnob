@@ -22,6 +22,9 @@ run('tools/test_portable.py')
 run('tools/test_shortlist.py')
 run('tools/test_evidence.py')
 run('tools/test_profiles.py')
+run('tools/test_stories.py')
+run('tools/test_context.py')
+run('tools/test_linkedin_sync.py')
 run('tools/jobs.py','init')
 (private/'Packets/Leads').mkdir(exist_ok=True)
 for n,body in [('Profile','Role preferences, goals, location, constraints and prior applications'),('Inventory','Confirmed evidence, source, dates, personal contribution, result and limits'),('Resume_Evolution_Log','Approved original files, versions, digests and separate change histories')]:
@@ -32,6 +35,7 @@ import importlib.util
 missing=[n for n in ('reportlab','fitz','numpy') if not importlib.util.find_spec(n)]
 if missing:sys.exit('PDF setup pending. Install requirements.txt in the project environment and rerun with that Python.')
 run('tools/test_pdf.py')
+run('tools/test_fit_evidence.py')
 run('tools/test_flexible.py')
 run('tools/manage.py','health')
 print('Local checks complete. Verify the profile, agents, connections and schedules separately.')

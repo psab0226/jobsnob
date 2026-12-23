@@ -24,3 +24,18 @@ Repeat for each distinct example. Use the same ID for alternate descriptions of 
 ## Open questions and corrections
 
 Separate unconfirmed claims, proposals and targets from delivered results. Document corrections and their sources. Never count the same achievement twice. Link confirmed facts to achievements in the tracker, recheck affected roles, then update this file’s revision. Preserve submitted versions and ask before editing any original résumé.
+
+## Clarification history for this ID
+
+Keep each project’s facts separate from examples of how to write about them. Use these fields as needed in the private file. No migration of existing entries is necessary.
+
+| Field | What to keep |
+|---|---|
+| Problem | Who was affected, the constraint and the decision at stake |
+| Action | What I chose or did, what collaborators did and where my responsibility ended |
+| Result | Outcome, audience, baseline, period, units, measurement method and who measured it |
+| Follow-through | Which decision changed or who took over after launch |
+| Question history | Missing detail, why it matters, dated answer or pending, skipped or superseded state |
+| Verification | Confirmed wording, source, related IDs, scope limits and wording to avoid |
+
+When a confirmed answer revises a claim, preserve the history and mark the old wording superseded. Reuse the latest confirmed detail across families. Ask again only when sources conflict, circumstances changed or a genuinely different detail matters. In the private application packet, link the wording selected for that job to the evidence ID. Keep applicant-approved writing examples in the private writing preferences, tagged by ID and use case. A style example never verifies a fact. See [three versions of one story](Editorial.md).

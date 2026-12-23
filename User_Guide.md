@@ -6,6 +6,8 @@
 
 [See the project overview and FAQs](JobSnob_Overview.pdf) · [Read the text version](JobSnob_Overview.md) · [Open the optional questionnaire](JobSnob_Onboarding.html)
 
+In [v9](RELEASE_NOTES_v9.md), start by pasting a posting. [Save a project story](guide/Stories.md) to reuse it across roles. [Carry your context forward](guide/Handoff.md) when you switch assistants. [LinkedIn](guide/LinkedIn.md) stays off unless you choose it.
+
 > **Already using JobSnob?** Keep your old folder intact. Read the [upgrade instructions](guide/Upgrade.md) before running setup in the new folder.
 
 ## 1. Choose where to start

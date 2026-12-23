@@ -1,5 +1,7 @@
 # Switch or combine job sources
 
+LinkedIn is optional and off by default. Skip sign-in, Saved checks, stage changes, reminders and follow-up questions about LinkedIn unless the applicant explicitly opts in. A pasted URL, résumé link or imported history is never consent. Keep using local history for duplicate checks. All other sources and workflows work independently.
+
 Start with manual input and keep it enabled. All source types feed the same tracker. No browser or account is necessary for pasted descriptions. For every source ask what can be read, what can be saved in this tracker, whether its own saved list can change and when checks should run. A profile URL in a résumé is a separate choice. Disabling LinkedIn disables all LinkedIn discovery, saved-page checks, removals and stage writes. Historical links and application evidence remain protected.
 
 ## Adapter contract
@@ -16,3 +18,5 @@ Use public employer postings, permitted feeds or exports, an authorized user-con
 2. With permission record tested_on, set enabled=true and permission=stage, then configure. Reserve the run allowance and use `python tools/manage.py intake SOURCE Private/Packets/leads.json --stage REV` with the fresh revision. Use CSV or JSON. Read-only sources can preview only. Every changed opening has its own atomic receipt. If a batch stops, inspect prior commits and continue from the first unfinished row. Re-read IDs, pending entries, holds, preserved applications and alternate links. Do not repeat an identical score. The importer never approves, messages, changes an external site or promotes a job on its own.
 3. Confirm a successful handoff. Verify any replacement schedule in the host and test its folder and read access. After approval pause only the old source's tasks, verify the pause, mark its schedule off and enabled=false. Remove old provider permissions if requested using account controls. Keep all history. If the replacement fails keep the previously authorized option or manual intake and explain what is pending. A revoked permission takes effect immediately regardless of replacement readiness.
 4. Save checkpoints under source.sync.SOURCE in preferences with verified boundary, visible IDs, date of last complete pass, pending checks and coverage gaps. Advance only after successful reads and receipts. Disable duplicate tasks, preserve completed assessments, and keep the same canonical job on source changes.
+
+For LinkedIn Save, Unsave, Applied and Saved checkpoints, follow [LinkedIn reconciliation](LinkedIn.md).

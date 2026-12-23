@@ -98,3 +98,7 @@ Give the denominator and date range, separate unresolved outcomes, and check app
 Run `python -B tools/test_shortlist.py` for an isolated regression check and `python -B tools/shortlist.py --demo > demo.html` for the same fictional pool. Expect 5 first, 55 later, 10 needing details, 20 outside limits and 10 repeats. The fifth pick ties six others. The billing role scores one point less despite matching both goals. Decide whether its work matters more to you.
 
 For a real comparison, have the applicant independently label a fixed set of jobs before seeing any tool's order. Give each method the same redacted profile, evidence, constraints and postings. Include a plain chat baseline. Record setup and review minutes separately, how many of the top five the applicant would pursue, missed strong roles, repeated jobs and hard-limit violations. For the same selected opening, count unsupported claims, editing rounds and layout problems through the final PDF. Repeat on a fresh batch before changing defaults. Never upload private data to a comparison service without explicit permission. The fictional check measures mechanics only.
+
+Use [the model handoff](Handoff.md) before tailoring and when switching models. Capture scoped eligibility answers and explicit skips during onboarding.
+
+For LinkedIn Save, Unsave, Applied and Saved checkpoints, follow [LinkedIn reconciliation](LinkedIn.md).

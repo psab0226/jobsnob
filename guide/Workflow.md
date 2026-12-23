@@ -183,7 +183,9 @@ Apply these checks to every resume draft and revision, cover letter and written 
 
 ### Preserve critical evidence
 
-Follow [Keep the proof](Evidence.md) during selection, page fitting and independent review. Include verified constraints and relevant private preferences in the working packet. Run the wording checks on structured drafts and resolve flagged details before presentation. Never show the reviewer a prior verdict. Record any new applicant correction privately, with its source, scope and confirmed status. Reuse it only when applicable.
+First build or refresh the [three private layers](Stories.md) for this posting. Use [From a confirmed achievement to a tailored bullet](Editorial.md) for every draft and review. Include that guide in the writer and reviewer packets. Keep clarification requests with the main assistant. Check the resulting claims against the updated sources before fitting.
+
+Follow [Keep the proof](Evidence.md) during selection, page fitting and independent review. Include verified constraints and relevant private preferences in the working packet. For one-page structured drafts, run the evidence selection and fitting step in that guide before review. Run the wording checks on structured drafts and resolve flagged details before presentation. Never show the reviewer a prior verdict. Record any new applicant correction privately, with its source, scope and confirmed status. Reuse it only when applicable.
 
 ### Which detail should lead?
 
@@ -338,3 +340,7 @@ Record each completed application; review patterns on every fifth distinct appli
 
 ## Output and integrity
 Every tailored application: selected base; changes tracked; newly recurring signals; base update status. No fabricated application history or denominator. Only count historical applications after verifying each comparison against its approved base.
+
+Use [the model handoff](Handoff.md) before tailoring and when switching models. Capture scoped eligibility answers and explicit skips during onboarding.
+
+For LinkedIn Save, Unsave, Applied and Saved checkpoints, follow [LinkedIn reconciliation](LinkedIn.md).

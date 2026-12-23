@@ -43,7 +43,15 @@ def check(draft, rules):
                 raise ValueError('Each detail needs one or more approved wordings')
             for phrase in group:
                 normalized(phrase)
-        matches = [n for n, line in enumerate(lines, 1)
+        scope = range(1, len(lines)+1)
+        if 'role' in rule:
+            index = rule['role']
+            if type(index) is not int or not 0 <= index < len(draft.get('roles', [])):
+                raise ValueError('Invalid evidence role')
+            counts = [sum(len(g['bullets']) for g in r['groups']) for r in draft['roles']]
+            first = 1 + sum(counts[:index])
+            scope = range(first, first + counts[index])
+        matches = [n for n, line in enumerate(lines, 1) if n in scope
                    if all(any(includes(line, phrase) for phrase in g) for g in groups)]
         forbidden = [phrase for phrase in avoid if any(includes(line, phrase) for line in lines)]
         findings.append(dict(id=ref, bullets=matches, flagged=forbidden,

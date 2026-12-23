@@ -2,6 +2,7 @@
 /*
 !/.gitignore
 !/.gitattributes
+!/RELEASE_NOTES_v9.md
 !/JobSnob_Onboarding.html
 !/JobSnob_Overview.pdf
 !/requirements.txt

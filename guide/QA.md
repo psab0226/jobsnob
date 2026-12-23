@@ -1,4 +1,4 @@
-# JobSnob v8 verification
+# JobSnob v9 verification
 
 Run these checks from the project root in a fresh, disposable copy. Set JOBSNOB_HOME to a new, empty, owner-only temporary directory outside Git for the entire test session. Verify the path with `python tools/jobsnob_home.py` before setup creates a local tracker. Keep fictional inputs out of your own working folder.
 
@@ -10,7 +10,7 @@ python -B tools/shortlist.py --demo > demo.html
 
 ## What to check
 
-- Setup checks both sets of local definitions, application records, approvals, holds, intake, notifications, scoring, shortlist behavior and PDF layouts.
+- Setup checks both sets of local definitions, application records, approvals, holds, intake, notifications, scoring, shortlist behavior and PDF layouts. It also tests story reuse, private context, fitting evidence and optional LinkedIn actions using fictional records.
 - Storage tests cover transfers, conflicts, integrity and permissions. Follow the [upgrade guide](Upgrade.md) separately when moving an existing installation.
 - The [100-posting example](Shortlist.md) should show five picks, 55 alternatives, ten incomplete postings, 20 outside limits and ten repeats. Six alternatives tie the fifth pick. The test also checks that the preview preserves the tracker, conflicting copies stay out of the picks and imported jobs await review. Run `python -B tools/test_shortlist.py` to repeat this check on its own.
 

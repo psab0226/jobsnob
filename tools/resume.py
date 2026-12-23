@@ -11,7 +11,7 @@ from policy import ROOT,need,read,digest
 os.umask(0o077)
 for key,suffix in [('Body','Regular'),('Strong','Bold')]:
     pdfmetrics.registerFont(TTFont(key,str(ROOT/'fonts'/('LiberationSans-'+suffix+'.ttf'))))
-def layout(x):
+def layout(x, endings=None):
     need(x.get('name') and x.get('sections') and x.get('pdf_title'),'Name, sections and document title required')
     opts=x['layout'];kind=opts['template']
     need(kind in ['classic','clear','custom'],'Confirm the layout template')
@@ -44,6 +44,9 @@ def layout(x):
             pages.append([]);y=m
         need(y+space+height+keep<=h-m,'Block too long. Split the item.')
         y+=space
+        if (endings is not None and len(lines)>1 and len(lines[-1].split())==1
+                and not head and not link):
+            endings.append(dict(page=len(pages), row=len(pages[-1])+len(lines)))
         for k,line in enumerate(lines):
             text=('•  ' if bullet and not k else '')+line
             xpos=(w-length(text,f,z))/2 if center else m+(12 if bullet and k else 0)
@@ -76,8 +79,9 @@ def layout(x):
     need(len(pages)<=opts['max_pages'],f"Needs {len(pages)} pages. Revise content or get approval for a new page limit.")
     return (w,h),pages,style
 def measure(data):
-    size,pages,style=layout(data)
-    return dict(draft_sha256=digest(data),suggested_size=style['body_pt'],pages=len(pages),rows=[len(rows) for rows in pages],template=style['template'],paper=style['paper'],remaining_points=[round(size[1]-style['margin']-rows[-1][1],1) for rows in pages])
+    ends=[]
+    size,pages,style=layout(data,ends)
+    return dict(one_word_ends=ends, draft_sha256=digest(data),suggested_size=style['body_pt'],pages=len(pages),rows=[len(rows) for rows in pages],template=style['template'],paper=style['paper'],remaining_points=[round(size[1]-style['margin']-rows[-1][1],1) for rows in pages])
 def process(action,data,dest,h,pt):
     need(action in ('generate','verify'),'Choose generate or verify')
     result=measure(data)

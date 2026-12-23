@@ -20,3 +20,14 @@ def main():
         else:raise AssertionError('Draft changed')
     print('PASS flexible templates, A4, Letter, multiple pages, no profile link, no contact, extraction and draft binding.')
 if __name__=='__main__':main()
+
+# Locate a real continuation in the configured font without estimating characters.
+demo=read(ROOT/'Templates/Resume.json')
+demo['sections']=[dict(title='Experience',items=[dict(bullets=['Example'])])]
+for n in range(8,50):
+    demo['sections'][0]['items'][0]['bullets']=['work '*n]
+    if measure(demo)['one_word_ends']:
+        break
+else:
+    raise AssertionError('No flexible layout line warning')
+print('PASS flexible one-word endings')

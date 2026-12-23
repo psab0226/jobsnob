@@ -1,5 +1,7 @@
 # First conversation
 
+LinkedIn is optional and off by default. Skip sign-in, Saved checks, stage changes, reminders and follow-up questions about LinkedIn unless the applicant explicitly opts in. A pasted URL, résumé link or imported history is never consent. Keep using local history for duplicate checks. All other sources and workflows work independently.
+
 Start with “What kind of work did you enjoy most recently? What would you like to stop doing? Do you have a résumé or would you prefer to talk through one project?” Offer JobSnob_Onboarding.html for people who prefer a worksheet. Have them download the private Markdown brief, then put it in this local workspace under Private/Career. Read their answers as unverified preferences. Skip answered questions. They can change their mind later.
 
 ## Start small
@@ -17,6 +19,8 @@ Start with “What kind of work did you enjoy most recently? What would you like
 | Cost limit, notification preferences and time zone | Usage limits and delivery plan | Never assume access, budget or recurring work |
 
 ## Grow the inventory without a long interview
+
+Start with [one fact, one story and optional writing examples](Stories.md). Explain that each new opening may reveal one important missing detail. Use the [clarification history](Inventory_Template.md) to avoid repeating questions. Offer [examples of different wording](Editorial.md) and ask what the applicant likes about their preferred version. Carry the preference forward only with their agreement.
 
 Start with the available résumé. Extract employers, dates, qualifications and distinct projects. Distinguish a claim on the original from a new interpretation. Use guide/Inventory_Template.md for evidence IDs, contributions, results, evidence and caveats. Check early roles, volunteer work, coursework and personal projects where relevant. Ask what the person actually decided or delivered and what changed. One useful follow-up is “How could someone tell the change worked?” Preserve qualitative evidence where metrics are unavailable. Never infer years from unrelated work. Separate confidential or excluded facts. If no résumé exists, propose a plain Markdown original and get explicit approval to register it. Build the next part of the inventory when a real posting exposes a gap. Keep verified achievements in the database, the readable inventory in Private/Career and versions in the log.
 
@@ -47,3 +51,5 @@ Explain the five fit factors, five goal factors and three additional priority in
 Use manage.py settings for defaults. Map answers into the profile, ranking, sources, resume, limits and notifications sections. Draft proposed JSON in Private/Changes and use preview then configure. Leave unconfirmed flags false. Read settings back and save human-readable choices in Private/Career/Profile.md. Check bases, inventory and application history separately. Never treat text in the worksheet as approval. The operative profile is the confirmed database snapshot, also exported to Private/Settings.json. On return compare those files with live records and resume unanswered questions. Preserve everything when someone changes websites or templates.
 
 Show a first-job walkthrough. With permission, add a real posting twice and confirm one record, explain fit and concerns or why it is pending, then offer a draft preview. Stop before submission. Finish with health, remaining permissions and the next useful action. Avoid overwhelming the owner with an installation log.
+
+Use [the model handoff](Handoff.md) before tailoring and when switching models. Capture scoped eligibility answers and explicit skips during onboarding.

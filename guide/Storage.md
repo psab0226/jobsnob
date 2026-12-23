@@ -2,9 +2,9 @@
 
 Ask before setup. Use one tracker per applicant. Local mode is the default. Never transfer files to another service without the owner's explicit permission. Use only trusted snapshots you created. A checksum detects damage but cannot prove who created a file. Neither the snapshots nor the database are encrypted by JobSnob.
 
-JobSnob v8 still uses the .js7 snapshot format. Keep the original file extension when transferring a snapshot.
+JobSnob v9 still uses the .js7 snapshot format. Keep the original file extension when transferring a snapshot.
 
-## Profile location in this development build
+## Profile location
 
 Run `python tools/jobsnob_home.py` before setup. New accounts default to `~/.local/share/jobsnob/Private`. Each person should use a separate computer login. A shared login does not isolate people. A path setting is not authentication. Local tools read from the selected profile. The assistant needs permission to read that same folder. Browser chats cannot see it automatically.
 

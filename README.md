@@ -33,7 +33,7 @@ Use plain language, Claude Code’s `/shortlist` or Codex’s `$shortlist` where
 ## What can I do with JobSnob?
 
 - **Decide whether to apply.** Compare a role with your goals, experience and dealbreakers. See where you’re a strong match, what’s missing and what to ask the recruiter.
-- **Write a stronger résumé.** Turn your projects into a reusable collection of examples. Ask for a tailored bullet and see which facts support it.
+- **Write a stronger résumé.** Keep [facts, project stories and approved writing examples](guide/Stories.md) in your own profile. Start with one project. JobSnob asks about details that matter for the role and reuses confirmed answers, so you spend less time repeating yourself. [See how one story becomes three different bullets](guide/Editorial.md).
 - **Pick up where you left off.** Keep a progress note in chat or use the local dashboard to see what you applied for, which résumé you sent and what needs follow-up.
 
 For example, if you’re choosing between a higher-paying job and one with more ownership, tell JobSnob which matters more. Ask it to explain what would change its recommendation.
@@ -56,7 +56,7 @@ When you finish, say **“Save progress.”** Keep the note and attach it to you
 
 Use **Codex or Claude Code** with a local folder. You’ll need Python 3.10 or newer. No server is required.
 
-1. [Download the project ZIP](https://github.com/psab0226/jobsnob/archive/refs/heads/main.zip) and extract it to a private folder on your computer. **Restoring a snapshot?** [Restore it before setup](guide/Storage.md). **Upgrading a local copy?** Back up your old folder and follow the [upgrade guide](guide/Upgrade.md) before setup.
+1. [Download the project ZIP](https://github.com/psab0226/jobsnob/releases/download/v9/JobSnob-v9.zip) and extract it to a private folder on your computer. **Restoring a snapshot?** [Restore it before setup](guide/Storage.md). **Upgrading a local copy?** Back up your old folder and follow the [upgrade guide](guide/Upgrade.md) before setup.
 2. Open the extracted folder containing `setup.py` in Codex or Claude Code. Ask Codex to read [AGENTS.md](AGENTS.md) or Claude Code to read [CLAUDE.md](CLAUDE.md).
 3. Send this message and review any setup requests.
 
@@ -64,8 +64,12 @@ Use **Codex or Claude Code** with a local folder. You’ll need Python 3.10 or n
 
 You can switch between Codex and Claude Code by using the same local profile with file access enabled in both tools. Close the previous session first. To move to a different computer, follow the [snapshot instructions](guide/Storage.md).
 
-**Where are my files?** This development version keeps personal data outside the code folder. Run `python tools/jobsnob_home.py` to see the active location. [Set up your own profile or move an older installation](guide/Storage.md). Browser chats require a manual handoff.
+**Where are my files?** JobSnob v9 keeps personal data outside the code folder. Run `python tools/jobsnob_home.py` to see the active location. [Set up your own profile or move an older installation](guide/Storage.md). Browser chats require a manual handoff.
 
 **Keep your search private.** Remove sensitive details before sharing material with an AI service. Keep your working folder, snapshots and completed questionnaire out of GitHub. Share the public project link instead.
 
-[Full walkthrough and troubleshooting](User_Guide.md) · [Development preview and v8 release notes](RELEASE_NOTES_v8.md) · [Release history](https://github.com/psab0226/jobsnob/releases)
+[Full walkthrough and troubleshooting](User_Guide.md) · [What’s new in v9](RELEASE_NOTES_v9.md) · [Release history](https://github.com/psab0226/jobsnob/releases)
+
+[Switch models with your private context](guide/Handoff.md) and reuse eligibility answers, verified examples and review rules.
+
+**Optional, off by default.** [Reconcile LinkedIn Saved and Applied](guide/LinkedIn.md). Compare observations locally. Changing a listing requires separate permission and a host with job controls.

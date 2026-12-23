@@ -255,14 +255,20 @@ def fingerprint(data):
 def line_report(data, pt):
     def paragraph(s, limit):
         lines = wrap(s, limit, pt)
-        return dict(lines=len(lines), last_line_percent=round(100*width(lines[-1],pt)/limit,1))
+        return dict(lines=len(lines), one_word_end=len(lines)>1 and len(lines[-1].split())==1, last_line_percent=round(100*width(lines[-1],pt)/limit,1))
     roles = []
     for i,job in enumerate(data['roles'],1):
         bullets = [paragraph(b,527) for g in job['groups'] for b in g['bullets']]
         headings = sum(bool(g.get('heading')) for g in job['groups'])
         roles.append(dict(position=i, company=job['company'], headings=headings,
                           rows=1+headings+sum(b['lines'] for b in bullets), bullets=bullets))
-    return dict(summary=paragraph(data['summary'],544), roles=roles)
+    summary = paragraph(data['summary'],544)
+    alerts = ['summary'] if summary['one_word_end'] else []
+    for role in roles:
+        for n, bullet in enumerate(role['bullets'], 1):
+            if bullet['one_word_end']:
+                alerts.append(f"role {role['position']} bullet {n}")
+    return dict(summary=summary, roles=roles, one_word_ends=alerts)
 
 def measure(data):
     """Use the renderer's actual rows without creating a PDF. Ink margins need final proof."""

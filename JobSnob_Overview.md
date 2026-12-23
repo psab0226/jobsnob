@@ -1,4 +1,4 @@
-# JobSnob v8
+# JobSnob v9
 
 *Be picky. It’s your career.*
 
@@ -12,7 +12,7 @@ Another 15 jobs landed in your inbox overnight. You’ve spent the last hour ask
 
 > “Why is there a third page again?”
 
-JobSnob helps you pick five postings to read first. Reuse your project stories and editing rules in ChatGPT or Claude. The local tools check the PDF and track which version you sent.
+JobSnob helps you pick five postings to read first. Reuse your project stories and editing rules in ChatGPT or Claude. Check the PDF locally and track what you sent.
 
 ## One Sunday, two applications
 
@@ -36,15 +36,15 @@ Six weeks later, a recruiter calls. You open the local tracker to see the postin
 
 ### Set your priorities
 
-The first pass matches phrases to your experience and goals. Full review adds eligibility checks and weighs hiring feasibility, pay and urgency. You set the weights.
+Start with a quick phrase match or ask for a personal score. See which skills fit, where the role takes you and what might block a hire. You set the weights.
 
 ### Build a work history
 
-Save examples of what you did and what changed. JobSnob draws on [Harvard’s résumé guidance](https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/) to write concrete, active bullets using only results you can support.
+Save the problem, your action and the result. JobSnob draws on [Harvard’s résumé guidance](https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/) to write concrete, active bullets using only results you can support.
 
 ### Set editing rules
 
-Choose a layout, page limit and details to keep fixed. The writer picks examples for each posting and preserves your original résumé.
+Keep approved wording for different roles. The writer checks past answers first, asks about gaps and leads with the evidence each job calls for.
 
 ### Limit revisions
 
@@ -64,13 +64,13 @@ Yes. For one rewrite, a chat may be enough. JobSnob gives you a reusable way to 
 
 In a browser, save a progress note and attach it next time. For the full tracker and PDF tools, open the same local folder in Codex or Claude Code, one at a time.
 
-### What if agents already find jobs for me?
+### Do I need LinkedIn?
 
-Bring up to 1,000 full postings in CSV or JSON. The local shortlist flags repeats and ties. You decide which jobs get a full review.
+No. Paste a posting or bring up to 1,000 in CSV or JSON. LinkedIn stays off unless you opt in. You can skip it entirely.
 
 ### Does JobSnob apply for me?
 
-You choose what to send. Reviewing a job or generating a PDF won’t submit an application. Keep your tracker private and share only what you’re comfortable giving an AI service.
+No. You decide what to send. The local tracker lives outside the code folder. Share only the details you want your AI service to see.
 
 ## Try it with two postings
 
