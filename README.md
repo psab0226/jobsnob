@@ -54,7 +54,7 @@ When you finish, say **“Save progress.”** Keep the note and attach it to you
 
 Use **Codex or Claude Code** with a local folder. You’ll need Python 3.10 or newer. No server is required.
 
-1. [Download the project ZIP](https://github.com/psab0226/jobsnob/archive/refs/heads/main.zip) and extract it to a private folder on your computer. **Already using JobSnob?** Back up your old folder and follow the [upgrade guide](guide/Upgrade.md) before setup.
+1. [Download the project ZIP](https://github.com/psab0226/jobsnob/archive/refs/heads/main.zip) and extract it to a private folder on your computer. **Restoring a snapshot?** [Restore it before setup](guide/Storage.md). **Upgrading a local copy?** Back up your old folder and follow the [upgrade guide](guide/Upgrade.md) before setup.
 2. Open the extracted folder containing `setup.py` in Codex or Claude Code. Ask Codex to read [AGENTS.md](AGENTS.md) or Claude Code to read [CLAUDE.md](CLAUDE.md).
 3. Send this message and review any setup requests.
 
@@ -64,4 +64,4 @@ You can switch between Codex and Claude Code by opening the same folder. Close t
 
 **Keep your search private.** Remove sensitive details before sharing material with an AI service. Keep your working folder, snapshots and completed questionnaire out of GitHub. Share the public project link instead.
 
-[Full walkthrough and troubleshooting](User_Guide.md) · [Version 8 release notes](RELEASE_NOTES_v8.md) · [Version 7 release notes](RELEASE_NOTES_v7.md) · [Archived v5 files](https://github.com/psab0226/jobsnob/tree/v5)
+[Full walkthrough and troubleshooting](User_Guide.md) · [Version 8 release notes](RELEASE_NOTES_v8.md) · [Release history](https://github.com/psab0226/jobsnob/releases)

@@ -54,7 +54,15 @@ Paste the complete posting with the second message.
 
 **A good first run ends with one tracked decision.** You can stop here. When you return, open the same folder and ask “What’s next, and what needs my input?”
 
-## How the shortlist works
+## Already have a list of saved jobs?
+
+Ask your local assistant to “Pick five jobs to read first and show me who just missed the cut.” Bring up to 1,000 postings in a CSV or JSON file. Include full descriptions and mark complete ones with `full=true`. A folder of links alone won’t give JobSnob enough detail.
+
+**First pass.** Confirm the title phrases, goals, project examples and exact limits to check. The default preview gives up to 45 points for experience and 35 for career direction. Check the ties and any missing details. A phrase match can miss a synonym or overlook a requirement. Your tracker stays unchanged until you choose jobs to import. [See the file format and example](guide/Shortlist.md).
+
+**Shortcuts.** In Claude Code, use `/setup`, `/shortlist`, `/tailor`, `/track` or `/insights`. In Codex, use the same names with a dollar sign, such as `$shortlist`. Plain language works if the skills are unavailable.
+
+## How full review works
 
 The assistant checks past applications and mandatory requirements first. Missing evidence about a required qualification keeps a role pending. It should tell you what would resolve the uncertainty.
 
@@ -109,6 +117,6 @@ The tracker stores personal files, applications and backups under `Private/`. Th
 
 ## Reference guides
 
-[Design decisions](guide/Design_Decisions.md) · [Onboarding](guide/Onboarding.md) · [Experience inventory](guide/Inventory_Template.md) · [Screening and review](guide/Screening.md) · [Job sources](guide/Sources.md) · [Schedules](guide/Schedules.md) · [Country and layout guidance](guide/Markets.md) · [Upgrade](guide/Upgrade.md) · [QA and limits](QA.md)
+[Design decisions](guide/Design_Decisions.md) · [Onboarding](guide/Onboarding.md) · [Experience inventory](guide/Inventory_Template.md) · [Screening and review](guide/Screening.md) · [Job sources](guide/Sources.md) · [Schedules](guide/Schedules.md) · [Country and layout guidance](guide/Markets.md) · [Upgrade](guide/Upgrade.md) · [QA and limits](guide/QA.md)
 
 Public release 7 · Workflow revision 62 · One applicant per local installation

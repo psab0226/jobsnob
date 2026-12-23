@@ -1,4 +1,4 @@
-# JobSnob
+# JobSnob v8
 
 *Be picky. It’s your career.*
 
@@ -12,7 +12,7 @@ Another 15 jobs landed in your inbox overnight. You’ve spent the last hour ask
 
 > “Why is there a third page again?”
 
-JobSnob helps you decide which jobs deserve your time. It gives you a way to reuse your best work examples and editing rules in ChatGPT or Claude, from the first draft to the final PDF.
+JobSnob helps you pick five postings to read first. Reuse your project stories and editing rules in ChatGPT or Claude. The local tools check the PDF and track which version you sent.
 
 ## One Sunday, two applications
 
@@ -20,7 +20,7 @@ Say you’ve spent eight years delivering software projects. Now you want to dec
 
 ### The shortlist
 
-A senior delivery job fits your résumé perfectly. JobSnob ranks two product roles higher because both let you decide which features to build.
+Of the five matches, a delivery role fits your past best. You pick two product jobs instead. Both give you a say in what gets built.
 
 ### The evidence
 
@@ -36,7 +36,7 @@ Six weeks later, a recruiter calls. You open the local tracker to see the postin
 
 ### Set your priorities
 
-Choose your dealbreakers and adjust how much job fit, career goals, hiring feasibility, pay and deadlines count. Where available, a second AI reviewer assesses fit without seeing the first score.
+The first pass matches phrases to your experience and goals. Full review adds eligibility checks and weighs hiring feasibility, pay and urgency. You set the weights.
 
 ### Build a work history
 
@@ -66,7 +66,7 @@ In a browser, save a progress note and attach it next time. For the full tracker
 
 ### What if agents already find jobs for me?
 
-Bring the postings or import a CSV export. With permission, local tools can check for duplicates. Scheduled searches depend on your setup.
+Bring up to 1,000 full postings in CSV or JSON. The local shortlist flags repeats and ties. You decide which jobs get a full review.
 
 ### Does JobSnob apply for me?
 

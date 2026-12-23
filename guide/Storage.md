@@ -2,6 +2,8 @@
 
 Ask before setup. Use one tracker per applicant. Local mode is the default. Never transfer files to another service without the owner's explicit permission. Use only trusted snapshots you created. A checksum detects damage but cannot prove who created a file. Neither the snapshots nor the database are encrypted by JobSnob.
 
+JobSnob v8 still uses the .js7 snapshot format. Keep the original file extension when transferring a snapshot.
+
 ## On my computer
 
 Use setup.py in a private local folder outside sync services. Both code assistants can use this folder. Close the previous session and pause schedules before switching. Back up the complete folder privately. For an older installation follow [Upgrade](Upgrade.md) first.
