@@ -10,7 +10,8 @@ def outputs(host):
         _,meta,body=file.read_text(encoding='utf-8').split('---\n',2)
         name,desc=meta.strip().splitlines()
         yield adapter.agent(name.removeprefix('name: '),desc.removeprefix('description: '),body)
-    yield adapter.skill,(root/'guide/Definitions/skills/resume-pdf/SKILL.md').read_bytes()
+    for name in ('resume-pdf','setup','shortlist','tailor','track','insights'):
+        yield adapter.skills+'/'+name+'/SKILL.md',(root/'guide/Definitions/skills'/name/'SKILL.md').read_bytes()
 def report():
     return {h:{file:(root/file).is_file() and (root/file).read_bytes()==expected for file,expected in outputs(h)} for h in ('claude','codex')}
 def install(host):

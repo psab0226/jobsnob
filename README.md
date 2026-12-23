@@ -6,6 +6,30 @@ JobSnob helps you decide which jobs deserve your time, tailor your résumé and 
 
 [Two-page overview and FAQs (PDF)](JobSnob_Overview.pdf) · [Read online](JobSnob_Overview.md)
 
+**Credits for the shortlist.** We adapted the name matching and weighted scoring code from [AI Job Search](https://github.com/ai-job-search-dev/ai-job-search) by Mads Lorentzen and contributors. [Career Ops](https://github.com/career-ops-hq/career-ops) inspired the separate quick pass. [Job Agent](https://github.com/kevin-2023-code/job-agent) inspired showing confidence and blockers separately. [Exact sources, changes and MIT license](guide/THIRD_PARTY.md)
+
+## 100 saved jobs. Which five should you read first?
+
+Give your local assistant a CSV or JSON export with full postings and say **“Shortlist five jobs. Show where my experience fits, what’s missing and who just missed the cut.”** JobSnob checks the limits you mapped, groups repeats and shows which phrases match your goals and past projects. You choose which jobs get a full review. Nothing gets submitted.
+
+Try the fictional example offline from the project folder with Python 3.10+ and SQLite 3.38+.
+
+```sh
+python -B tools/shortlist.py --demo > demo.html
+```
+
+Open `demo.html` and look at the fifth pick. Would you trade some familiar work for more of the work you want next? [See how to use your own list](guide/Shortlist.md).
+
+| Ask for | What you get |
+| --- | --- |
+| Setup | Confirm your goals, hard limits and project evidence once |
+| Shortlist | A first reading order with ties and possible misses |
+| Tailor | A résumé draft tied to confirmed examples for one reviewed role |
+| Track | Your application history and latest status |
+| Insights | A summary of outcomes and what you still need to learn |
+
+Use plain language, Claude Code’s `/shortlist` or Codex’s `$shortlist` where project skills are enabled. Browser chat can compare a few pasted postings manually. The offline report requires a local copy.
+
 ## What can I do with JobSnob?
 
 - **Decide whether to apply.** Compare a role with your goals, experience and dealbreakers. See where you’re a strong match, what’s missing and what to ask the recruiter.
@@ -40,4 +64,4 @@ You can switch between Codex and Claude Code by opening the same folder. Close t
 
 **Keep your search private.** Remove sensitive details before sharing material with an AI service. Keep your working folder, snapshots and completed questionnaire out of GitHub. Share the public project link instead.
 
-[Full walkthrough and troubleshooting](User_Guide.md) · [Version 7 release notes](RELEASE_NOTES_v7.md) · [Archived v5 files](https://github.com/psab0226/jobsnob/tree/v5)
+[Full walkthrough and troubleshooting](User_Guide.md) · [Version 8 release notes](RELEASE_NOTES_v8.md) · [Version 7 release notes](RELEASE_NOTES_v7.md) · [Archived v5 files](https://github.com/psab0226/jobsnob/tree/v5)

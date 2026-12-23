@@ -15,6 +15,7 @@ platforms.install(parser.parse_args().host)
 run('tools/test_install.py')
 run('tools/test_notices.py')
 run('tools/test_portable.py')
+run('tools/test_shortlist.py')
 run('tools/jobs.py','init')
 (root/'Private/Packets/Leads').mkdir(exist_ok=True)
 for n,body in [('Profile','Role preferences, goals, location, constraints and prior applications'),('Inventory','Confirmed evidence, source, dates, personal contribution, result and limits'),('Resume_Evolution_Log','Approved original files, versions, digests and separate change histories')]:

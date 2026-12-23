@@ -49,13 +49,14 @@ def normalize(x,sid,c):
     return z
 def insert(table,**v):return dict(op='insert',table=table,values=v)
 def nextid(d,t):return d.execute('select coalesce(max(id),0)+1 from '+t).fetchone()[0]
-def plan(d,z,sid):
+def plan(d,z,sid,matched_ids=None):
     name=z['company'];req=z['req_id'] or None
     cs=list(d.execute('select id from companies where name=? collate nocase union select company_id from aliases where alias=? collate nocase',(name,name)))
     if len(cs)>1:return 'ambiguous employer',[]
     cid=cs[0][0] if cs else nextid(d,'companies')
     ids={r[0] for r in d.execute('select job_id from job_listings where canonical=? or (provider=? and external_id=?)',(z['canonical'],z['provider'],z['external_id'] or None))}
     if req:ids.update(r[0] for r in d.execute('select id from jobs where company_id=? and req_id=?',(cid,req)))
+    if matched_ids is not None:matched_ids.update(ids)
     if len(ids)>1:return 'conflicting identity',[]
     ops=[];today=dt.date.today().isoformat()
     if ids:

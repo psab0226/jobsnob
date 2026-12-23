@@ -1,0 +1,6 @@
+{
+  "roles": ["product manager", "product lead"],
+  "goals": ["roadmap", "customer interviews"],
+  "evidence": {"payments": "E01", "product launch": "E02"},
+  "must": {"work_mode": "remote"}
+}
