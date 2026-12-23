@@ -1,4 +1,4 @@
-# Private cloud dashboard · 1.0.0
+# Private cloud dashboard · 1.0.x
 
 This is an individually provisioned cloud deployment, not a shared JobSnob SaaS. Each applicant must own their own private Site and its database. This implementation targets ChatGPT Sites Worker hosting with D1 available; it is usable in Claude's browser only where that browser can sign into the applicant's Site. This requires a ChatGPT account with eligible Sites access even if Claude is the primary assistant. If either host cannot access the Site, copy the snapshot and note manually. A standalone, no-hosting dashboard remains available. Local browser hosting is planned for a future release.
 
@@ -21,4 +21,4 @@ This is an individually provisioned cloud deployment, not a shared JobSnob SaaS.
 
 ## Privacy, durability and limitations
 
-The worker checks authenticated Sites identity, requires same-origin JSON writes and scopes storage by owner. Each deployment has its own D1 binding and complete version history; no shared public endpoint or token is required. The current tracker has a 1 MB limit, with a 400,000-character note limit. Keep full resumes and attachments separately; the cloud is not a backup of the local SQLite installation. Keep current JSON, progress note, event export and any documents privately backed up. Conflicts require reload and reconciliation before retrying. Check provider usage, availability, authentication and retention independently. Full local migration, automatic host-to-host synchronization and local hosting of this web dashboard are not part of 1.0.0.
+The worker checks authenticated Sites identity, requires same-origin JSON writes and scopes storage by owner. Each deployment has its own D1 binding and complete version history; no shared public endpoint or token is required. The current tracker has a 1 MB limit, with a 400,000-character note limit. Keep full resumes and attachments separately; the cloud is not a backup of the local SQLite installation. Keep current JSON, progress note, event export and any documents privately backed up. Conflicts require reload and reconciliation before retrying. Check provider usage, availability, authentication and retention independently. Full local migration, automatic host-to-host synchronization and local hosting of this web dashboard are not part of 1.0.x.

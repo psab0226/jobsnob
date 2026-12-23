@@ -2,7 +2,7 @@
 
 Ask before setup. Use one tracker per applicant. Local mode is the default. Never transfer files to another service without the owner's explicit permission. Use only trusted snapshots you created. A checksum detects damage but cannot prove who created a file. Neither the snapshots nor the database are encrypted by JobSnob.
 
-JobSnob 1.0.0 still uses the .js7 snapshot format. Keep the original file extension when transferring a snapshot.
+JobSnob 1.0.x still uses the .js7 snapshot format. Keep the original file extension when transferring a snapshot.
 
 ## Profile location
 
@@ -51,4 +51,4 @@ After setup, configure your trusted client to launch your Python interpreter wit
 
 
 ## Private cloud browser tracker
-The 1.0.0 browser deployment uses a dedicated owner-only Site and database per applicant, with authenticated reads, revision-checked writes and an append-only version history. See [Cloud deployment](Cloud_Deployment.md). The cloud stores dashboard records, audit events and a Markdown note, not local SQLite files or attached résumés. Export privately and reconcile before migrating; there is no automatic local SQLite migration or cross-host sync. Local hosting of this browser dashboard is planned for a later release.
+The 1.0.x browser deployment uses a dedicated owner-only Site and database per applicant, with authenticated reads, revision-checked writes and an append-only version history. See [Cloud deployment](Cloud_Deployment.md). The cloud stores dashboard records, audit events and a Markdown note, not local SQLite files or attached résumés. Export privately and reconcile before migrating; there is no automatic local SQLite migration or cross-host sync. Local hosting of this browser dashboard is planned for a later release.

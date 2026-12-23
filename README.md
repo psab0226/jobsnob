@@ -1,79 +1,96 @@
 # JobSnob
 
-**Be picky. It’s your career.**
+## Find the **right** next job!
 
-JobSnob helps you decide which jobs deserve your time, tailor your résumé and keep track of applications. It works with ChatGPT and Claude. Start with one job posting and a project you’re proud of.
+*Not just the next job.*
 
-[Two-page overview and FAQs (PDF)](JobSnob_Overview.pdf) · [Read online](JobSnob_Overview.md)
+Your AI job-search companion for **ChatGPT and Claude**. Choose better opportunities, make a stronger case and keep every application in view.
 
-**Credits for the shortlist.** We adapted the name matching and weighted scoring code from [AI Job Search](https://github.com/ai-job-search-dev/ai-job-search) by Mads Lorentzen and contributors. [Career Ops](https://github.com/career-ops-hq/career-ops) inspired the separate quick pass. [Job Agent](https://github.com/kevin-2023-code/job-agent) inspired showing confidence and blockers separately. [Exact sources, changes and MIT license](guide/THIRD_PARTY.md)
+**The goal is not more applications. It’s better decisions.**
 
-## 100 saved jobs. Which five should you read first?
+[Read the two-page overview (PDF)](JobSnob_Overview.pdf) · [Start in chat](JobSnob_ChatGPT.md) · [User guide](User_Guide.md)
 
-Give your local assistant a CSV or JSON export with full postings and say **“Shortlist five jobs. Show where my experience fits, what’s missing and who just missed the cut.”** Ask your assistant to compare the work you’ve done with the work you want next. A role can fit your résumé perfectly and still offer little of the ownership you want. The [personal comparison](guide/Shortlist.md) shows both scores, supporting examples and the trade-off. You choose which jobs get a full review. Nothing gets submitted.
+## The best résumé match isn't always the best career move.
 
-Try the simpler phrase scan on fictional data offline from the project folder with Python 3.10+ and SQLite 3.38+.
+Imagine moving from delivery into product ownership. A job that fits your past may not take you where you want to go. JobSnob separates experience fit from career direction, so you can choose with intent.
+
+![Illustrative opportunity map: Product Manager (8/10 experience, 9/10 career) review first; Product Operations (7/10 experience, 8/10 career) review next; Delivery Lead (9/10 experience, 5/10 career) hold.](guide/assets/opportunity-map.png)
+
+*Illustrative scores and decisions. Actual ranking also considers eligibility, hiring feasibility, pay and urgency.* [Explore personal shortlisting](guide/Shortlist.md).
+
+## Make every application count
+
+- **Choose.** Compare opportunities against your goals, evidence and dealbreakers.
+- **Tailor.** Reuse your confirmed project stories and writing rules. Build a stronger résumé without inventing achievements.
+- **Track.** See your ranked openings, application statuses, follow-ups and notifications in an interactive dashboard.
+
+**One real story. A stronger case.** A vague résumé bullet like “Helped prioritize product features” becomes “Used feedback from 12 customer interviews to prioritize bulk imports over a dashboard redesign,” when those details are confirmed. Fictional example.
+
+You choose what to pursue. JobSnob never treats approval of a résumé as permission to submit an application.
+
+## Get started with one job
+
+1. Open the [chat starter](JobSnob_ChatGPT.md). Copy its contents or download the raw file.
+2. Paste or attach it in a new private conversation in [ChatGPT](https://chatgpt.com/) or [Claude](https://claude.ai/).
+3. Paste a full job description and send:
+
+> Help me decide whether to apply. Ask about my goals and one relevant project. Show my strongest match, my biggest gap and one résumé bullet I can back up. Don't apply for me.
+
+That's enough for a first job review. You don't need LinkedIn, a server or a database to try it.
+
+## Your job search, organized
+
+| Ask JobSnob | What you get |
+| --- | --- |
+| “Set up my profile.” | Goals, hard limits, and project evidence |
+| “Shortlist five jobs.” | A reading order, reasons and close misses |
+| “Tailor my résumé.” | A draft tied to confirmed experience |
+| “Show my dashboard.” | Ranked openings, application history, notifications and staged status edits |
+| “What should I do next?” | Priorities, follow-ups and unresolved decisions |
+| “Save progress.” | A portable note you can carry into your next chat |
+
+### Choose how to keep your progress
+
+| Mode | Best for | How it works |
+| --- | --- | --- |
+| Browser chat | Trying JobSnob immediately | Use a native inline dashboard where supported, or the standalone HTML fallback. Save a progress note; confirm staged changes in chat. |
+| Private cloud tracker | Persistent browser tracking | Deploy one authenticated owner-only dashboard and database per applicant. Confirm changes in the Site or import reviewed chat patches. |
+| Local tools | Batch review and PDF résumé generation | Run the project with Codex or Claude Code and a private SQLite profile. No server required. |
+
+- [Browser dashboard demo and instructions](guide/Browser_Dashboard.md) · [Standalone HTML](guide/Browser_Dashboard.html)
+- [Private cloud deployment](guide/Cloud_Deployment.md) — requires eligible ChatGPT Sites access, even for Claude-primary users.
+- [Storage and model handoff](guide/Storage.md) · [Switch assistants without losing context](guide/Handoff.md)
+
+**Important:** native inline dashboards are not live databases. Use the latest note or cloud snapshot when switching assistants; updates do not synchronize automatically. The tracker includes an unread notification inbox, but automatic push delivery is not included. Optional host schedules require separate setup and verification. Local browser hosting is planned for a later release.
+
+## Optional: run locally with Codex or Claude Code
+
+For batch shortlisting, SQLite persistence and locally checked PDF résumés:
+
+1. [Download the latest stable release](https://github.com/psab0226/jobsnob/releases/latest) and extract the project ZIP into a private folder. Requires Python 3.10+ and SQLite 3.38+.
+2. Open the folder containing `setup.py`. Ask Codex to read [AGENTS.md](AGENTS.md), or Claude Code to read [CLAUDE.md](CLAUDE.md).
+3. Say: **“Set up JobSnob for me. Guide me through my first job review.”**
+
+Already using JobSnob? Follow the [upgrade guide](guide/Upgrade.md) or [restore a verified snapshot](guide/Storage.md) before setup. Use one active local writer at a time.
+
+Try the offline phrase-scan demo with fictional data:
 
 ```sh
 python -B tools/shortlist.py --demo > demo.html
 ```
 
-Open `demo.html` and look at the fifth pick. Would you trade some familiar work for more of the work you want next? [See how to use your own list](guide/Shortlist.md).
+Open `demo.html`. Review the fifth pick and the close misses. [Bring up to 1,000 full postings from CSV or JSON](guide/Shortlist.md).
 
-| Ask for | What you get |
-| --- | --- |
-| Setup | Confirm your goals, hard limits and project evidence once |
-| Shortlist | A first reading order with ties and possible misses |
-| Tailor | A résumé draft tied to confirmed examples for one reviewed role |
-| Track | Your application history and latest status |
-| Insights | A summary of outcomes and what you still need to learn |
-| Dashboard | Interactive job and application dashboard, with status updates |
+## Learn more
 
-Use plain language, Claude Code’s `/shortlist` or Codex’s `$shortlist` where project skills are enabled. Browser chat can compare a few pasted postings manually. The offline report requires a local copy.
+- [Full walkthrough and troubleshooting](User_Guide.md)
+- [Optional private onboarding questionnaire](JobSnob_Onboarding.html)
+- [Project stories and evidence](guide/Stories.md) · [Résumé editing examples](guide/Editorial.md)
+- [Optional reminders and schedules](guide/Schedules.md) · [Optional LinkedIn reconciliation](guide/LinkedIn.md)
+- [Release history](https://github.com/psab0226/jobsnob/releases) · [Current release notes](RELEASE_NOTES_1.0.1.md) · [1.0.0 release acceptance](guide/QA_1.0.0.md)
 
-## What can I do with JobSnob?
+Keep personal data, completed questionnaires, working folders and snapshots out of GitHub. Share only the public project link.
 
-- **Decide whether to apply.** Compare a role with your goals, experience and dealbreakers. See where you’re a strong match, what’s missing and what to ask the recruiter.
-- **Write a stronger résumé.** Keep [facts, project stories and approved writing examples](guide/Stories.md) in your own profile. Start with one project. JobSnob asks about details that matter for the role and reuses confirmed answers, so you spend less time repeating yourself. [See how one story becomes three different bullets](guide/Editorial.md).
-- **Pick up where you left off.** Keep a progress note in chat or use the local dashboard to see what you applied for, which résumé you sent and what needs follow-up.
+## Credits
 
-For example, if you’re choosing between a higher-paying job and one with more ownership, tell JobSnob which matters more. Ask it to explain what would change its recommendation.
-
-## Get started with ChatGPT or Claude
-
-**For a quick job review, use your browser.** There’s nothing to install.
-
-1. Open the [chat starter](JobSnob_ChatGPT.md). Copy the file contents or download the raw file.
-2. Start a new conversation in [ChatGPT](https://chatgpt.com/) or [Claude](https://claude.ai/). Paste the starter or attach the file.
-3. Paste the full job description and send this message.
-
-> Help me decide whether to apply. Ask me about my goals and one relevant project. Then show me my strongest match, my biggest gap and one résumé bullet I can back up. Don’t apply for me.
-
-**New in 1.0.0: private cloud tracker.** Set up one owner-only cloud dashboard and database per applicant using the [cloud deployment guide](guide/Cloud_Deployment.md). Cloud hosting requires eligible ChatGPT Sites access even for Claude users. Both assistants can use the same latest cloud snapshot; when browser access is unavailable, copy the snapshot and progress note manually. Native inline views do not automatically synchronize.
-
-Say **“Show my dashboard”** to open an interactive dashboard of your ranked openings and application history in ChatGPT or Claude, where native previews are supported. Search, filter, select jobs and stage status changes. The notification inbox includes unread alerts, hold reviews and application events; optional scheduled delivery depends on the host and must be explicitly enabled and verified. No installation or hosting is required for the portable HTML fallback; a private cloud deployment is required for persistent browser saves. [Interactive dashboard template](guide/Browser_Dashboard.html) · [Browser dashboard instructions](guide/Browser_Dashboard.md). Confirm the change patch in chat to update the portable tracker; the portable dashboard is not a live database. For cloud users, review and confirm the exported patch under Import staged change patch from chat. In the deployed cloud dashboard, confirm Save staged changes for direct persistence and verified readback. If inline previews are unavailable, open the HTML file in your browser. A new chat needs the note; an optional local dashboard file can be attached for a read-only snapshot.
-
-When you finish, say **“Save progress.”** Keep the note and attach it to your next chat. Chat scores are provisional. The note won’t automatically update a local tracker.
-
-## Want a dashboard and application history?
-
-Use **Codex or Claude Code** with a local folder. You’ll need Python 3.10 or newer. No server is required.
-
-1. [Download the project ZIP](https://github.com/psab0226/jobsnob/archive/refs/tags/v1.0.0.zip) and extract it to a private folder on your computer. **Restoring a snapshot?** [Restore it before setup](guide/Storage.md). **Upgrading a local copy?** Back up your old folder and follow the [upgrade guide](guide/Upgrade.md) before setup.
-2. Open the extracted folder containing `setup.py` in Codex or Claude Code. Ask Codex to read [AGENTS.md](AGENTS.md) or Claude Code to read [CLAUDE.md](CLAUDE.md).
-3. Send this message and review any setup requests.
-
-> Set up JobSnob for me. Guide me through my first job review, then show me my dashboard and what I should do next.
-
-You can switch between Codex and Claude Code by using the same local profile with file access enabled in both tools. Close the previous session first. To move to a different computer, follow the [snapshot instructions](guide/Storage.md).
-
-**Where are my files?** JobSnob 1.0.0 keeps personal data outside the code folder. Run `python tools/jobsnob_home.py` to see the active location. [Set up your own profile or move an older installation](guide/Storage.md). The private cloud mode uses its own database; the local SQLite profile is separate. Local hosting of the browser dashboard is planned for a later release.
-
-**Keep your search private.** Remove sensitive details before sharing material with an AI service. Keep your working folder, snapshots and completed questionnaire out of GitHub. Share the public project link instead.
-
-[Full walkthrough and troubleshooting](User_Guide.md) · [What’s new in 1.0.0](RELEASE_NOTES_1.0.0.md) · [Download stable release](https://github.com/psab0226/jobsnob/releases/tag/v1.0.0) · [Release history](https://github.com/psab0226/jobsnob/releases)
-
-[Switch models with your private context](guide/Handoff.md) and reuse eligibility answers, verified examples and review rules.
-
-**Optional, off by default.** [Reconcile LinkedIn Saved and Applied](guide/LinkedIn.md). Compare observations locally. Changing a listing requires separate permission and a host with job controls.
-
+The shortlist adapts name matching and weighted scoring from [AI Job Search](https://github.com/ai-job-search-dev/ai-job-search) by Mads Lorentzen and contributors. [Career Ops](https://github.com/career-ops-hq/career-ops) inspired the separate quick pass; [Job Agent](https://github.com/kevin-2023-code/job-agent) inspired separate confidence and blockers. [Exact sources, changes and MIT license](guide/THIRD_PARTY.md).

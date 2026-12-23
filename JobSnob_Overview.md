@@ -1,78 +1,51 @@
-# JobSnob 1.0.0
+# JobSnob
 
-*Be picky. It’s your career.*
+## Find the **right** next job!
 
-## 100 saved jobs. Which ones are worth your Sunday?
+*Not just the next job.*
 
-Another 15 jobs landed in your inbox overnight. You’ve spent the last hour asking AI to fix one résumé.
+Most job searches start with a flood of openings and end with another evening rewriting the same résumé. JobSnob helps you decide which opportunities deserve your time, make your strongest truthful case, and remember where every application stands.
 
-> “Put the revenue figure back.”
+Use it with **ChatGPT or Claude**.
 
-> “I led the launch, not the whole team.”
+## The best résumé match isn’t always the best career move.
 
-> “Why is there a third page again?”
+Imagine a delivery lead who wants to move into product ownership. Three roles look promising, but only two are worth pursuing.
 
-JobSnob helps you pick five postings to read first. Reuse your project stories and editing rules in ChatGPT or Claude. Check the PDF locally and track what you sent.
+| Fictional opportunity | Experience fit | Career direction | Decision |
+| --- | ---: | ---: | --- |
+| **Product Manager** | 8/10 | 9/10 | **Review first** |
+| Product Operations | 7/10 | 8/10 | Review next |
+| Delivery Lead | 9/10 | 5/10 | Hold |
 
-## One Sunday, two applications
+Illustrative scores, not a live ranking. Eligibility, hiring feasibility, pay and urgency also influence the final recommendation.
 
-Say you’ve spent eight years delivering software projects. Now you want to decide what gets built. You have time for two applications. Which roles come first?
+JobSnob separates what you **can** do from what you **want** to do next. The goal is not more applications. It’s better decisions. You choose the priorities, see the reasons and challenge the recommendation.
 
-### The shortlist
+## Turn your experience into an advantage
 
-Of the five matches, a delivery role fits your past best. You pick two product jobs instead. Both give you a say in what gets built.
+- **Stop repeating yourself.** Build a reusable inventory of projects, responsibilities and confirmed results. Your best evidence stays available for the next role.
+- **Tailor with substance.** JobSnob asks about gaps, uses approved writing rules and drafts around what the employer needs. It does not invent achievements or take credit for someone else’s work.
+- **Stay in control.** Review résumés and outgoing applications before anything is submitted. Track statuses, follow-ups and notifications in a dashboard.
 
-### The evidence
+> **Example:** Instead of “Helped prioritize product features,” use a confirmed story: “Used feedback from 12 customer interviews to prioritize bulk imports over a dashboard redesign.”
 
-One role calls for setting priorities. You tell JobSnob how interviews with 12 customers led you to put bulk imports ahead of a dashboard redesign. It drafts this bullet.
+## Make progress every time you open a chat
 
-> “Used feedback from 12 customer interviews to prioritize bulk imports over a dashboard redesign.”
+1. **Choose** — Bring a job posting. Compare it against your goals, evidence and dealbreakers.
+2. **Build** — Reuse a project story, clarify missing details and review your tailored draft.
+3. **Track** — Save a decision, follow an application and return to the exact context later.
 
-### The follow-up
+### Your data, your choice
 
-Six weeks later, a recruiter calls. You open the local tracker to see the posting and the exact résumé you sent. You know which story to prepare.
+Start with a portable dashboard and a progress note: no installation required. For persistent browser saves, deploy your own owner-only cloud tracker and database. It requires eligible ChatGPT Sites access, including for Claude-primary users. Neither assistant automatically sees the other’s updates; carry the latest snapshot or import confirmed changes. Notifications appear in the tracker; automatic push delivery is not included.
 
-## How JobSnob works
+Optional local tools provide SQLite tracking, batch shortlisting and PDF résumé checks. Local browser hosting is planned for a future release.
 
-### Set your priorities
+### Try it with one job
 
-Start with a quick phrase match or ask for a personal score. See which skills fit, where the role takes you and what might block a hire. You set the weights.
+Open the [chat starter](JobSnob_ChatGPT.md) in ChatGPT or Claude and paste a job posting. Ask:
 
-### Build a work history
+> Is this job worth my time? Assess it against where I want to go, then help me make the strongest truthful case. Don't apply for me.
 
-Save the problem, your action and the result. JobSnob draws on [Harvard’s résumé guidance](https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/) to write concrete, active bullets using only results you can support.
-
-### Set editing rules
-
-Keep approved wording for different roles. The writer checks past answers first, asks about gaps and leads with the evidence each job calls for.
-
-### Limit revisions
-
-Where supported, a separate AI reviewer checks the draft. Review stops on a pass, a repeated issue or your limit (two rounds by default). Unresolved questions come back to you.
-
-### Check the PDF
-
-After you approve the text, the local tools generate a PDF and check the page count and margins. Save it with the application.
-
-## Frequently asked questions
-
-### Could I do this myself in Claude or ChatGPT?
-
-Yes. For one rewrite, a chat may be enough. JobSnob gives you a reusable way to compare jobs, check drafts and track versions without building it yourself.
-
-### Can I switch chats or assistants?
-
-Use your own private cloud dashboard and database for verified browser saves, or save a portable progress note and attach it next time. Both ChatGPT and Claude can work with the same exported snapshot. Local browser hosting is planned for a future release. For the full tracker and PDF tools, open the same local folder in Codex or Claude Code, one at a time.
-
-### Do I need LinkedIn?
-
-No. Paste a posting or bring up to 1,000 in CSV or JSON. LinkedIn stays off unless you opt in. You can skip it entirely.
-
-### Does JobSnob apply for me?
-
-No. You decide what to send. The local tracker lives outside the code folder; the cloud mode uses one owner-only database per applicant. Share only the details you want your AI service to see.
-
-## Try it with two postings
-
-[Chat starter](https://github.com/psab0226/jobsnob/blob/main/JobSnob_ChatGPT.md) · [Local setup](https://github.com/psab0226/jobsnob#readme)
-
+[Get started](README.md) · [Full user guide](User_Guide.md) · [Cloud dashboard setup](guide/Cloud_Deployment.md)
