@@ -10,9 +10,9 @@ JobSnob helps you decide which jobs deserve your time, tailor your résumé and 
 
 ## 100 saved jobs. Which five should you read first?
 
-Give your local assistant a CSV or JSON export with full postings and say **“Shortlist five jobs. Show where my experience fits, what’s missing and who just missed the cut.”** JobSnob checks the limits you mapped, groups repeats and shows which phrases match your goals and past projects. You choose which jobs get a full review. Nothing gets submitted.
+Give your local assistant a CSV or JSON export with full postings and say **“Shortlist five jobs. Show where my experience fits, what’s missing and who just missed the cut.”** Ask your assistant to compare the work you’ve done with the work you want next. A role can fit your résumé perfectly and still offer little of the ownership you want. The [personal comparison](guide/Shortlist.md) shows both scores, supporting examples and the trade-off. You choose which jobs get a full review. Nothing gets submitted.
 
-Try the fictional example offline from the project folder with Python 3.10+ and SQLite 3.38+.
+Try the simpler phrase scan on fictional data offline from the project folder with Python 3.10+ and SQLite 3.38+.
 
 ```sh
 python -B tools/shortlist.py --demo > demo.html
@@ -48,6 +48,8 @@ For example, if you’re choosing between a higher-paying job and one with more 
 
 > Help me decide whether to apply. Ask me about my goals and one relevant project. Then show me my strongest match, my biggest gap and one résumé bullet I can back up. Don’t apply for me.
 
+**Known limitation — no automatic sync.** ChatGPT and Claude on the web can’t access your local JobSnob profile or see each other’s updates automatically.
+
 When you finish, say **“Save progress.”** Keep the note and attach it to your next chat. Chat scores are provisional. The note won’t automatically update a local tracker.
 
 ## Want a dashboard and application history?
@@ -60,8 +62,10 @@ Use **Codex or Claude Code** with a local folder. You’ll need Python 3.10 or n
 
 > Set up JobSnob for me. Guide me through my first job review, then show me my dashboard and what I should do next.
 
-You can switch between Codex and Claude Code by opening the same folder. Close the previous session first. To move to a different computer, follow the [snapshot instructions](guide/Storage.md).
+You can switch between Codex and Claude Code by using the same local profile with file access enabled in both tools. Close the previous session first. To move to a different computer, follow the [snapshot instructions](guide/Storage.md).
+
+**Where are my files?** This development version keeps personal data outside the code folder. Run `python tools/jobsnob_home.py` to see the active location. [Set up your own profile or move an older installation](guide/Storage.md). Browser chats require a manual handoff.
 
 **Keep your search private.** Remove sensitive details before sharing material with an AI service. Keep your working folder, snapshots and completed questionnaire out of GitHub. Share the public project link instead.
 
-[Full walkthrough and troubleshooting](User_Guide.md) · [Version 8 release notes](RELEASE_NOTES_v8.md) · [Release history](https://github.com/psab0226/jobsnob/releases)
+[Full walkthrough and troubleshooting](User_Guide.md) · [Development preview and v8 release notes](RELEASE_NOTES_v8.md) · [Release history](https://github.com/psab0226/jobsnob/releases)

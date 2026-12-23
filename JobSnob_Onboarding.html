@@ -15,7 +15,9 @@ const steps=[
 ['Direction','What work do you want more of?','Start with one moment you enjoyed. A title can come later.',[
 ['good','When did you last feel proud of a day’s work?','Explaining a hard problem to a customer and building the first fix.'],
 ['avoid','What would you happily stop doing?','For example, routine status reports or frequent travel.'],
-['growth','What do you want to own or learn next?','A decision, skill, team, project or outcome.']],
+['growth','Which decision do you want to own next?','For example, deciding what to build after talking with customers.'],
+['learn','What skill do you want to develop, and in what industry?','For example, learn experimentation in a healthcare product team.'],
+['tradeoff','Would you take a less familiar job to get that opportunity?','What would change your mind? Consider pay, location and how you want to work.']],
 'Try describing the work without naming your job title. If you are undecided, ask for two possible career directions to compare.'],
 ['Trade-offs','Choose between real opportunities','A few choices reveal more than a long list of preferences.',[
 ['priority','Which trade-off would you make today?',['Unsure — show both','More ownership with less pay','Higher pay with less ownership','I have a different trade-off']],
@@ -29,7 +31,12 @@ const steps=[
 'An employer’s mandatory requirement, your own hard limit and a preference have different effects. Unclear eligibility calls for a check before ranking.'],
 ['Evidence','Start with one achievement','Use an existing résumé or describe your work. The assistant can draft a wider inventory and ask about missing details as real jobs come up.',[
 ['base','What material will you provide privately?','A résumé, portfolio, project notes or a verbal work history. No upload is needed here.'],
-['story','What was the problem, what did you personally do, and what changed?','Include dates, scope, collaborators and a result. If there is no number, describe what became possible.'],
+['story','Who was stuck, and what was going wrong?','Choose one role and project. Include dates if known. For example, new customers had to enter orders by hand.'],
+['action','What decision or action was yours? What did others do?','I interviewed 12 customers and prioritized bulk imports over a dashboard redesign. Engineering built the importer.'],
+['result','What changed, and how do you know?','After launch, customers could import orders in one batch. If you have numbers, include the baseline, time period and source. Unknown is fine.'],
+['target','Which requirement in a job posting would this story help prove?','Optional. Paste a line from the job description or let the assistant suggest a match.'],
+['preserve','Which detail must survive a shorter rewrite?','A design constraint, measured change, decision you owned after launch or who reused the work. What would overstate it?'],
+['proof','What other example might prove it better?','Optional. Consider an earlier role. Tell us what is safe to cite and what needs checking.'],
 ['limits','What must the assistant verify, anonymize or leave out?','For example, my team built the model. I ran the pilot. Never name the client.']],
 'Use Harvard’s guidance on active, specific language and evidence. “Helped with training” could become “Designed and led onboarding workshops for new hires” only if you actually did both. Do not invent impact.'],
 ['Job sources','Where should jobs come from?','Pasting a posting always works as a starting point. A website, an email alert or an exported file can be added later.',[
@@ -56,6 +63,7 @@ function brief(){
  '4. Begin with manual intake and one private shortlist. If I have a CSV or JSON export, confirm the phrases, evidence IDs and limits with me before previewing it. Let me choose which postings to import. Check any source I choose for supported access. Use permitted feeds, exports, connections or a user-controlled browser session. Get separate permissions for reading a site, storing leads, scheduling, and any external change. Never ask for credentials in chat. If blocked, accept pasted job descriptions or a file.',
  '5. When switching sources, keep existing openings, scores, decisions, applications and documents. Preserve old links and provider IDs. Test a new listing and a duplicate. Match the employer and requisition, then canonical URL and job details. Flag uncertain matches. Confirm successful intake before asking to retire prior schedules. Disable only the old source’s tasks and permissions. Keep scheduled failure alerts distinct from zero results.',
  '6. Use the job location, occupation, language and document type to choose résumé guidance. Ask about ambiguous remote or multi-country roles. Check explicit employer instructions first, then current official employment services and credible local career centers. Record the source links, dates checked and applicability. Separate requirements, conventions and weak trends. If research fails, flag outdated guidance. Keep the last approved version and ask about material conflicts.',
+ 'For my first example, confirm the problem, my action and the supported result. Identify the top needs in the posting. Show which example goes first within each role and why. Lead each bullet with the most relevant verified part of the story using an active verb. Show two versions of one story for different jobs and ask what overstates my role. Keep unconfirmed outcomes out.',
  '7. Use Harvard’s résumé guidance for active, concrete wording and supported results. Show one sample rewrite with evidence. Propose a country-appropriate layout, language, section order, length, contact fields and output format. Never assume a LinkedIn profile, photo or sensitive personal data is required. Ask before changing an approved template or original. Test readability, extracted text, links and page breaks. Disclose unsupported formats.',
  '8. Demonstrate one job from intake through ranking and a draft preview. Show how duplicates, unresolved eligibility and missing independent review are handled. Stop review on a pass or when the same blocker recurs. Approval of content never grants approval to send. Require separate explicit approval for each complete outgoing application. Never send or submit on a schedule.',
  '9. End with a short report of what works, what was actually tested, what is pending and which actions need permission. Ask for feedback on the first five real recommendations before proposing changes.',
@@ -71,7 +79,7 @@ function render(focus=true){
  $('back').disabled=page===0;$('back').onclick=()=>{page--;render()};
  if(page===steps.length-1){let out=document.createElement('textarea');out.id='output';out.readOnly=true;out.setAttribute('aria-label','Private profile preview');out.value=brief();$('fields').append(out);
  $('controls').append(button('Select text',()=>{out.focus();out.select();$('status').textContent='Copy the selected text using your device’s copy command.'}),button('Download profile',()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.value],{type:'text/markdown;charset=utf-8'}));a.download='My_Job_Search_Profile.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);$('status').textContent='Check your downloads for My_Job_Search_Profile.md. Keep this file private.'},true));
- }else $('controls').append(button(page===5?'Review profile →':'Continue →',()=>{page++;render()},true));
+ }else $('controls').append(button(page===steps.length-2?'Review profile →':'Continue →',()=>{page++;render()},true));
  if(focus){$('title').focus({preventScroll:true});window.scrollTo(0,0);$('nav').querySelector('[aria-current]').scrollIntoView({block:'nearest',inline:'nearest'})}
 }render(false);
 </script></body></html>

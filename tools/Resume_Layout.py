@@ -429,6 +429,8 @@ def test():
     print("Measurement, content identity and fit tests passed.")
 
 if __name__=='__main__':
+    from jobsnob_home import cli_paths
+    cli_paths()
     if sys.argv[1:]==['--test']:
         test()
     elif len(sys.argv)==3 and sys.argv[1]=='--regression':

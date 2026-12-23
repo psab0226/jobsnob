@@ -146,4 +146,7 @@ def main():
     d=j.open_db()
     try:print(json.dumps(operate(d,sys.argv[1:]),ensure_ascii=False,indent=2))
     finally:d.close()
-if __name__=='__main__':main()
+if __name__=='__main__':
+    from jobsnob_home import cli_paths
+    cli_paths()
+    main()

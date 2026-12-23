@@ -1,6 +1,6 @@
 # JobSnob v8 verification
 
-Run these checks from the project root in a fresh, disposable copy. Setup creates a local tracker. Keep fictional inputs out of your own working folder.
+Run these checks from the project root in a fresh, disposable copy. Set JOBSNOB_HOME to a new, empty, owner-only temporary directory outside Git for the entire test session. Verify the path with `python tools/jobsnob_home.py` before setup creates a local tracker. Keep fictional inputs out of your own working folder.
 
 ```sh
 python -B setup.py --host both

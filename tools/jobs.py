@@ -6,7 +6,8 @@ from dashboard import refresh
 import notices,policy
 os.umask(0o077)
 T=Path(__file__).resolve().parent
-P=T.parent/'Private'
+from jobsnob_home import private_dir
+P=private_dir()
 DB=P/'Jobs.sqlite'
 def require(ok,why):
     if not ok: raise ValueError(why)
@@ -29,6 +30,7 @@ def init():
     require(not P.is_symlink(),'Use a dedicated private folder.')
     if DB.exists():return 'existing'
     require(not P.exists() or not list(P.iterdir()),'Existing private data. Do not reset.')
+    P.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     P.mkdir(mode=0o700,exist_ok=True)
     for n in ['Backups','Career','Packets','Applications','Changes']:(P/n).mkdir(mode=0o700)
     with DB.open('xb'):pass
@@ -227,6 +229,8 @@ def command(args):
         raise ValueError('Use init, check, dashboard, checkpoint, search, next, holds, receipt, read or commit')
     finally:d.close()
 if __name__=='__main__':
+    from jobsnob_home import cli_paths
+    cli_paths()
     if sys.argv[1:]==['inbox']:
         import inbox
         inbox.run(command,open_db,validate)

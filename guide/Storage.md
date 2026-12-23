@@ -4,11 +4,23 @@ Ask before setup. Use one tracker per applicant. Local mode is the default. Neve
 
 JobSnob v8 still uses the .js7 snapshot format. Keep the original file extension when transferring a snapshot.
 
+## Profile location in this development build
+
+Run `python tools/jobsnob_home.py` before setup. New accounts default to `~/.local/share/jobsnob/Private`. Each person should use a separate computer login. A shared login does not isolate people. A path setting is not authentication. Local tools read from the selected profile. The assistant needs permission to read that same folder. Browser chats cannot see it automatically.
+
+- To use a dedicated location, create an owner-only directory outside Git. Run `python tools/jobsnob_home.py --link "/absolute/data/folder"` once. Only the directory path is stored in the current account’s `~/.config/jobsnob/home`. A different machine needs its own link.
+- For an isolated session, set JOBSNOB_HOME to an absolute directory before launching the assistant. It overrides the account setting. Use the parent of Private. Verify the printed location before continuing. Do not set this variable system-wide.
+- All references to Private/ mean the resolved folder. Python tools accept that prefix for file arguments. When a guide asks you to create a file or open the dashboard, use the full external path. Do not use shell redirection into the checkout.
+- Older v8 installations keep their original folder. Close writers, back up all files, use the old version to save a snapshot and restore to an empty external profile in a separate clean checkout before setup. Verify history, documents and latest settings before switching. Do not copy a live SQLite database into a sync folder.
+- For cloud reuse, transfer a closed snapshot through encrypted storage you control. Only one session may write at a time. Do not put private records, snapshots or secrets in Git. Project downloads contain code only.
+
 ## On my computer
 
-Use setup.py in a private local folder outside sync services. Both code assistants can use this folder. Close the previous session and pause schedules before switching. Back up the complete folder privately. For an older installation follow [Upgrade](Upgrade.md) first.
+Run setup.py from the code folder. Keep the external data folder outside sync services. Both local code assistants can use the same profile with permission. Close the previous session and pause schedules before switching. Back up the complete external Private folder privately. For an older installation follow [Upgrade](Upgrade.md) first.
 
 ## In a chat
+
+**Known limitation — no automatic sync.** ChatGPT and Claude on the web can’t access your local JobSnob profile or see each other’s updates automatically.
 
 Use JobSnob_ChatGPT.md in ChatGPT or Claude. Keep a private copy of the latest dated progress note. This is a manual tracker. To resume, attach it to your next chat and check the revision. Compare divergent copies yourself. To move into local mode, confirm the note against existing records first. A note cannot restore a database or prove an application was submitted.
 

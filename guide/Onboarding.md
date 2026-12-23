@@ -20,6 +20,24 @@ Start with “What kind of work did you enjoy most recently? What would you like
 
 Start with the available résumé. Extract employers, dates, qualifications and distinct projects. Distinguish a claim on the original from a new interpretation. Use guide/Inventory_Template.md for evidence IDs, contributions, results, evidence and caveats. Check early roles, volunteer work, coursework and personal projects where relevant. Ask what the person actually decided or delivered and what changed. One useful follow-up is “How could someone tell the change worked?” Preserve qualitative evidence where metrics are unavailable. Never infer years from unrelated work. Separate confidential or excluded facts. If no résumé exists, propose a plain Markdown original and get explicit approval to register it. Build the next part of the inventory when a real posting exposes a gap. Keep verified achievements in the database, the readable inventory in Private/Career and versions in the log.
 
+## Turn one story into a reusable example
+
+Ask only for missing information, at most three questions per turn. Extract what the résumé already says and let the applicant correct it. Skip confidential details.
+
+1. Who faced the problem and what was at stake? Which role and project was this?
+2. What did you decide, change or build personally? What belonged to your team?
+3. What changed, and how do you know? For a number, ask for its baseline, time period, units and source. A concrete qualitative outcome is useful. Leave unknown results out.
+4. Once a posting is available, which requirement does this prove? Could another example, including an older one, prove it better? Offer a mapping so the applicant can correct it.
+5. Show two versions using the same facts. Ask “Which sounds like you? Did I overstate anything?” Save only confirmed facts under one evidence ID. Keep each job’s wording separate.
+
+For example, a fictional applicant interviewed 12 customers and chose bulk imports over a dashboard redesign. Engineering built the feature. For a research role, lead with “Interviewed 12 customers to identify problems with manual order entry.” For a prioritization role, lead with “Prioritized bulk imports over a dashboard redesign using feedback from 12 customers.” A claim about time saved would need separate evidence.
+
+Ask what the applicant wants to decide, learn and work on next, which industries appeal and how location or lifestyle affects the choice. Confirm a favorable and unfavorable example for each important preference. Use those answers for the private [personal comparison](Shortlist.md). Keep career preferences separate from proof of experience.
+
+## What would a short rewrite lose?
+
+Use the [evidence questions](Evidence.md) for the first real posting. Ask which design choice, measure of adoption, boundary of ownership or sign of reuse would make the story credible. Show one shortened bullet and ask what it left out or overstated. Record confirmed constraints in the private inventory. Keep transferable writing preferences in Private/Career/Judgment.md and keep role-specific exceptions tied to the opening.
+
 ## Confirm the ranking
 
 Explain the five fit factors, five goal factors and three additional priority inputs. First ask which of three opportunities the applicant would actually take. If real examples are missing, use fictional choices in memory only. One can be a familiar job with good pay, another a growth role with less pay, the last a role with a disqualifying constraint. Show rankings and strongest drivers. Correct missing evidence or eligibility first. Change priorities only if a repeatable preference is behind the disagreement. Never tune automatically to favor a named employer. Preview the new weights and their effects before committing. Check again after five recommendations.

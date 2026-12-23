@@ -2,7 +2,7 @@
 
 For setup, shortlist, tailor, track or insights requests, follow [the five workflows](Shortlist.md) alongside the rules below.
 
-Run from the project root using the selected local Python. Replace placeholders and create all personal inputs under Private. Tests and Examples are synthetic, never import them into the applicant’s live tracker. The commands below are for the assistant. The owner can use plain language.
+Run from the project root using the selected local Python. Run `python tools/jobsnob_home.py` first. Create personal inputs only in the external folder it prints. Shell commands and file editors need that full path. Replace placeholders before use. Tests and Examples are synthetic, never import them into the applicant’s live tracker. The commands below are for the assistant. The owner can use plain language.
 
 ## Personal settings
 

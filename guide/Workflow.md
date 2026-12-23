@@ -181,6 +181,14 @@ Apply these checks to every resume draft and revision, cover letter and written 
 - Flag any claim that could describe almost anyone in the same role. Use verified details about the user’s problem, the applicant’s action or decision, and what changed. Include an outcome only when supported. A specific action can stand on its own.
 - Check the evidence before adding detail. If a material point remains unclear, ask the applicant a focused follow-up, even if the topic came up earlier. Ask only for the missing detail. Never guess what they observed, what they changed, who made a decision, or what caused a result. Until clarified, keep only the supported claim or omit it.
 
+### Preserve critical evidence
+
+Follow [Keep the proof](Evidence.md) during selection, page fitting and independent review. Include verified constraints and relevant private preferences in the working packet. Run the wording checks on structured drafts and resolve flagged details before presentation. Never show the reviewer a prior verdict. Record any new applicant correction privately, with its source, scope and confirmed status. Reuse it only when applicable.
+
+### Which detail should lead?
+
+Keep one verified problem, action and result record per story. For each posting, identify the strongest hiring need each bullet actually proves. Put the part that proves it first, using an active verb. Choose the problem for diagnosis, the action for ownership or a verified result for impact. Skip unknown elements. Keep the evidence ID and a short explanation in review notes only. Ask the reviewer to flag any stronger displaced example or first clause that buries the relevant evidence. Preserve employer chronology.
+
 ### Action verbs and bullet structure
 
 - Choose a specific verb that accurately describes the applicant’s contribution. Use past tense for completed work and present tense for ongoing responsibilities. Avoid introductory clauses, gerund openings and vague phrases such as “Worked on”.

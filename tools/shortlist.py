@@ -10,6 +10,7 @@ import sqlite3
 import tempfile
 import unicodedata
 
+import personal
 import intake
 import jobs
 from policy import need, read, settings
@@ -24,7 +25,7 @@ def words(value):
 
 
 def validate(profile):
-    need(isinstance(profile, dict) and set(profile) == {'roles', 'goals', 'evidence', 'must'},
+    need(isinstance(profile, dict) and set(profile) - {'criteria'} == {'roles', 'goals', 'evidence', 'must'},
          'Use the four fields in Templates/Shortlist.json')
     for name in ('roles', 'goals'):
         need(isinstance(profile[name], list) and profile[name], 'Supply '+name)
@@ -34,7 +35,7 @@ def validate(profile):
     items = [*profile['roles'], *profile['goals'], *profile['evidence'],
              *profile['evidence'].values(), *profile['must'], *profile['must'].values()]
     need(all(isinstance(i, str) and i.strip() for i in items), 'Use nonempty text')
-    for name in profile:
+    for name in ('roles','goals','evidence','must'):
         need(len(set(map(words, profile[name]))) == len(profile[name]), 'Duplicate profile term')
 
 
@@ -43,7 +44,7 @@ def matches(terms, text):
     return [s for s in terms if re.search(r'(?<![\w+#])'+re.escape(words(s))+r'(?![\w+#])', text)]
 
 
-def evaluate(raw, z, profile, priority):
+def evaluate(raw, z, profile, priority, assessment, cfg):
     bad, missing = [], []
     for key, expected in profile['must'].items():
         value = str(raw.get(key) or '').strip()
@@ -58,7 +59,13 @@ def evaluate(raw, z, profile, priority):
     if missing:
         return 'Check details', 'Verify '+', '.join(missing), {}
 
+    if assessment is not None:
+        return personal.assess(assessment, profile, cfg)
     text = z['title']+' '+z['description']
+    for clause in re.split(r'[.!?;\n]', text):
+        if re.search(r"\b(no|not|never|without|cannot|won’t|won't|doesn't|doesn’t)\b", words(clause)):
+            if matches([*profile['goals'], *profile['evidence']], clause):
+                return 'Check details', 'Possible negative match · '+clause.strip(), {}
     goals = matches(profile['goals'], text)
     roles = matches(profile['roles'], z['title'])
     skills = matches(profile['evidence'], text)
@@ -78,13 +85,20 @@ def evaluate(raw, z, profile, priority):
     return 'Consider later', why, dict(points=score, confidence=confidence, evidence=proof)
 
 
-def screen(db, records, profile, top=5):
+def screen(db, records, profile, top=5, sheet=None, prepare=False):
     validate(profile)
     db.row_factory = sqlite3.Row
     need(1 <= top <= 100 and 1 <= len(records) <= 1000, 'Use 1–100 picks and 1–1000 rows')
     cfg = settings(db)
+    need('criteria' not in profile or prepare or sheet is not None,
+         'Personal profile detected. Use --prepare or --assessments.')
+    if prepare or sheet is not None:
+        expected = personal.prepare(records, profile, cfg)
+        if prepare:
+            return expected
+        assessments = personal.validate(sheet, expected)
     priority = cfg['ranking']['priority'][:2]
-    need(sum(priority) > 0, 'Set a nonzero fit or career weight')
+    need(sheet is not None or sum(priority) > 0, 'Set a nonzero fit or career weight')
     need(cfg['limits']['max_jobs_per_run'] > 0, 'Job processing disabled')
     results, seen, pairs = [], {}, {}
     for company, title in db.execute('select c.name,j.title from jobs j join companies c on j.company_id=c.id'):
@@ -145,26 +159,35 @@ def screen(db, records, profile, top=5):
             r.update(group='Check details', reason='Similar title in '+pairs[pair])
             continue
         pairs.setdefault(pair, f'row {n}')
-        group, reason, fields = evaluate(raw,z,profile,priority)
+        group, reason, fields = evaluate(raw, z, profile, priority,
+            assessments[n-1] if sheet is not None else None, cfg)
+        if sheet is not None and 'points' in fields:
+            fields['canonical'] = z['canonical']
         r.update(group=group, reason=reason, **fields)
 
+    def order(r):
+        scores = r.get('scores', {})
+        return (-r.get('points',0), -scores.get('fit',0), -scores.get('career',0),
+                r.get('canonical',''), r['row'])
+
     candidates = sorted((r for r in results if r['group']=='Consider later'),
-                        key=lambda r: (-r['points'],r['row']))
+                        key=order)
     for r in candidates[:top]:
         r['group']='Review first'
-    results.sort(key=lambda r:(GROUPS.index(r['group']),-r.get('points',0),r['row']))
-    return dict(revision=jobs.rev(db), limits=profile['must'], weights=priority, maximum=sum(priority),
+    results.sort(key=lambda r:(GROUPS.index(r['group']),order(r)))
+    return dict(revision=jobs.rev(db), limits=profile['must'], weights=priority, maximum=10 if sheet is not None else sum(priority),
+                personal=sheet is not None, ranking=cfg['ranking'], criteria=profile.get('criteria',{}),
                 batch_limit=cfg['limits']['max_jobs_per_run'],
                 counts=dict(Counter(r['group'] for r in results)), rows=results)
 
 
-def preview(records, profile, top=5):
+def preview(records, profile, top=5, sheet=None, prepare=False):
     need(jobs.DB.is_file() and not jobs.DB.is_symlink() and not jobs.P.is_symlink(),
          'Run setup first or recover your existing tracker')
     with closing(sqlite3.connect(':memory:')) as db:
         with closing(sqlite3.connect(jobs.DB.resolve().as_uri()+'?mode=ro',uri=True)) as src:
             src.backup(db)
-        return screen(db, records, profile, top)
+        return screen(db, records, profile, top, sheet, prepare)
 
 
 def render(report):
@@ -181,19 +204,26 @@ small{display:block;color:#634f62} summary{cursor:pointer;font-weight:bold;paddi
         html.append("<p>Fictional demo · Targeting remote product roles with roadmap ownership and customer interviews. E01 = payments, E02 = product launch.</p>")
     a,b = report['weights']
     html.append(f"<h1>{len(report['rows'])} rows · {report['counts'].get('Review first',0)} to review first</h1>"
-                f"<p>Tracker revision {report['revision']}. Phrase matches only. Up to {a} points for "
-                f"experience and {b} for direction. Verify requirements before applying. "
-                "Only mapped limits are checked. Confidence measures phrase coverage.</p>")
+                f"<p>Tracker revision {report['revision']}.</p>")
+    if report['personal']:
+        html.append("<p>Personal assessment · provisional. Priority weights for fit, career, feasibility, pay and urgency are "
+                    + escape(str(report['ranking']['priority'])) + "%. Verify eligibility before full review.</p>")
+    else:
+        html.append(f"<p>Phrase scan only. Up to {a} points for experience and {b} for direction. "
+                    "Only mapped limits are checked. Confidence measures phrase coverage.</p>")
     limits = ', '.join(f'{k} = {v}' for k,v in report['limits'].items()) or 'none'
-    html.append(f'<p><b>Limits checked</b> · {escape(limits)}</p>')
+    html.append(f'<p><b>Mapped limits</b> · {escape(limits)}</p>')
     picks = [r for r in report['rows'] if r['group']=='Review first']
     later = [r for r in report['rows'] if r['group']=='Consider later']
     for group in GROUPS:
         if group=='Consider later' and picks:
             cutoff = picks[-1]['points']
             ties = sum(r['points']==cutoff for r in later)
+            rule = 'Fit, career then URL break ties.' if report['personal'] else 'Input order breaks ties.'
+            if report['personal']:
+                cutoff = personal.display(cutoff)
             html.append(f'<h2>At the cutoff</h2><p>Last pick · {cutoff} points. '
-                        f'{ties} more at the same score. Input order breaks ties.</p>')
+                        f'{ties} more at the same score. {rule}</p>')
             challenger = next((r for r in later if r['confidence']=='medium' and
                                any(p['confidence']=='low' for p in picks)), None)
             if challenger:
@@ -208,9 +238,18 @@ small{display:block;color:#634f62} summary{cursor:pointer;font-weight:bold;paddi
         for r in report['rows']:
             if r['group']!=group:
                 continue
-            points = f" · {r['points']}/{report['maximum']} · {r['confidence']} confidence" if 'points' in r else ''
+            value = personal.display(r['points']) if 'points' in r and report['personal'] else r.get('points')
+            points = f" · {value}/{report['maximum']} · {r['confidence']} confidence" if 'points' in r else ''
             html.append(f"<article><small>Row {r['row']}{points}</small><b>{escape(r['title'])} · "
                         f"{escape(r['company'])}</b><br>{escape(r['reason'])}</article>")
+            if 'scores' in r and 'points' in r:
+                html.append('<details><summary>Why this score?</summary>')
+                for key in personal.FACTORS:
+                    label = report['criteria'].get(key, key)
+                    rating = r['ratings'][key]
+                    detail = 'Unknown, neutral 5' if rating is None else f"{rating}/10 · {r['support'][key]}"
+                    html.append('<p>'+escape(label+' — '+detail)+'</p>')
+                html.append('</details>')
         if group!='Review first':
             html.append('</details>')
     html.append('<hr><small>Scoring and name normalization adapted from AI Job Search by '
@@ -261,7 +300,10 @@ def main():
     parser.add_argument('file', type=Path, nargs='?')
     parser.add_argument('--profile', type=Path, default=jobs.P/'Career/Shortlist.json')
     parser.add_argument('--top',type=int,default=5)
-    parser.add_argument('--demo',action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--prepare', action='store_true')
+    mode.add_argument('--assessments', type=Path)
+    mode.add_argument('--demo',action='store_true')
     args = parser.parse_args()
     if args.demo:
         need(not args.file, 'Demo uses fictional inputs only')
@@ -274,7 +316,16 @@ def main():
         return
     need(args.file, 'Supply a CSV or JSON path, or --demo')
     records=intake.load(args.file,{})
-    report=preview(records,read(args.profile),args.top)
+    sheet = read(args.assessments) if args.assessments else None
+    need(not args.assessments or isinstance(sheet,dict), 'Expected assessment worksheet')
+    report=preview(records,read(args.profile),args.top,sheet,args.prepare)
+    if args.prepare:
+        base = jobs.P/'Packets'
+        need(base.is_dir() and not base.is_symlink(), 'Check Private/Packets')
+        path = Path(tempfile.mkdtemp(prefix='assessment-',dir=base))/'ratings.json'
+        path.write_text(jobs.enc(report),encoding='utf8')
+        print(path)
+        return
     folder=save_report(records,report)
     print(json.dumps(dict(report=str(folder/'index.html'), counts=report['counts'],
                           picks=[row for row in report['rows'] if row['group']=='Review first']),
@@ -282,6 +333,8 @@ def main():
 
 
 if __name__=='__main__':
+    from jobsnob_home import cli_paths
+    cli_paths()
     try:
         main()
     except (ValueError, OSError, sqlite3.Error) as exc:

@@ -1,3 +1,25 @@
+# JobSnob v8 · Development preview
+
+## New
+
+- **See why a job suits you.** The original shortlist matched phrases. You can now ask your assistant to assess each posting against your experience and what you want next. Expand “Why this score?” to see the evidence and trade-offs behind each provisional rating.
+- **Keep your profile outside Git.** Codex and Claude Code can use the same private folder under your computer login, one at a time. Before upgrading an existing installation, [back up and move your profile](guide/Storage.md#profile-location-in-this-development-build).
+
+## Improvements
+
+- **Build stronger résumé bullets.** Onboarding asks what went wrong, what you did and what changed. Tailoring leads with the detail most relevant to each job. A new wording check flags missing evidence or overstated ownership for review.
+
+## Bug fixes
+
+- **Catch outdated scores.** JobSnob rejects assessment sheets when the postings, inventory, profile or scoring settings have changed.
+- **Avoid an accidental fresh start.** Setup stops if it finds an older in-project profile or personal files without a tracker. Reconcile your records before continuing.
+
+## Known limitation
+
+ChatGPT and Claude on the web don’t automatically sync your local profile or application history. Say **“Save progress”** and bring the latest note and any needed files to the next chat.
+
+---
+
 # JobSnob v8 — 100 saved jobs. Which five should you read first?
 
 With v7, you chose which postings to review in depth. In v8, you can start with a CSV or JSON export and see five jobs worth reading first, before spending time tailoring a résumé.

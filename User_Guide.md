@@ -22,6 +22,8 @@ Send this message in your chosen environment.
 
 > Set up this project as is. Guide me through my own job search, one step at a time.
 
+**Known limitation — no automatic sync.** ChatGPT and Claude on the web can’t access your local JobSnob profile or see each other’s updates automatically. When switching, bring your latest progress note and any résumé files you need. Review changes before adding them to your local tracker.
+
 **Regular chat users** can start with one posting and an example of their work. Say “save progress” and keep the note for the next chat. The rest of this guide describes local mode.
 
 **Local users** should review installation requests. Use one private folder, one active writer and one scheduler. Verify independent reviewers, browser access, PDF generation and schedules separately. [See platform setup and switching](platforms/Hosts.md). No job account is required to begin.
@@ -58,7 +60,9 @@ Paste the complete posting with the second message.
 
 Ask your local assistant to “Pick five jobs to read first and show me who just missed the cut.” Bring up to 1,000 postings in a CSV or JSON file. Include full descriptions and mark complete ones with `full=true`. A folder of links alone won’t give JobSnob enough detail.
 
-**First pass.** Confirm the title phrases, goals, project examples and exact limits to check. The default preview gives up to 45 points for experience and 35 for career direction. Check the ties and any missing details. A phrase match can miss a synonym or overlook a requirement. Your tracker stays unchanged until you choose jobs to import. [See the file format and example](guide/Shortlist.md).
+**Personal comparison.** Tell your assistant what you want to do, own and learn, which sectors interest you and what fits your life. Ask for a provisional fit score and a separate career score backed by examples. Your assistant assesses the work and checks hard limits. The tool calculates the weighted ranking. Ask which roles remain unassessed.
+
+**Optional phrase scan.** Confirm the title phrases, goals, project examples and exact limits to check. The phrase scan gives up to 45 points for experience and 35 for career direction. Check the ties and any missing details. A phrase match can miss a synonym or overlook a requirement. Your tracker stays unchanged until you choose jobs to import. [See the file format and example](guide/Shortlist.md).
 
 **Shortcuts.** In Claude Code, use `/setup`, `/shortlist`, `/tailor`, `/track` or `/insights`. In Codex, use the same names with a dollar sign, such as `$shortlist`. Plain language works if the skills are unavailable.
 
@@ -111,7 +115,7 @@ A writer drafts from verified examples. A separate AI reviewer checks the draft 
 
 ## Keep your working copy private
 
-The tracker stores personal files, applications and backups under `Private/`. The assistant can process information you provide through its service. The package does not encrypt the local folder. Protect it with your device controls. Back up the **entire private folder** because a database checkpoint alone omits attachments and career files.
+Run `python tools/jobsnob_home.py` from the JobSnob folder to see your account’s external `Private/` folder. Use that path for your questionnaire, career files, applications and backups. [See storage and migration](guide/Storage.md). The assistant can process information you provide through its service. The package does not encrypt the local folder. Protect it with your device controls. Back up the **entire private folder** because a database checkpoint alone omits attachments and career files.
 
 **Share only the original ZIP.** Keep the completed questionnaire, private dashboard, application documents and working folder to yourself. A new user supplies their own profile, connections and permissions.
 

@@ -37,6 +37,7 @@ def upgrade(old):
     p.need(not any(f.is_symlink() or (not f.is_file() and not f.is_dir()) for f in src.rglob('*')),'Inspect private links and special files first')
     p.need(not any((src/('Jobs.sqlite'+s)).exists() for s in ('-wal','-shm','-journal')),'Close the source application and resolve open transactions first')
     oldhash=hashlib.sha256((src/'Jobs.sqlite').read_bytes()).digest();files=fingerprint(src)
+    j.P.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
     tmp=j.P.parent/('.import-'+uuid.uuid4().hex)
     original=j.P,j.DB
     try:
@@ -64,5 +65,7 @@ def upgrade(old):
         j.P,j.DB=original
         if tmp.exists():shutil.rmtree(tmp)
 if __name__=='__main__':
+    from jobsnob_home import cli_paths
+    cli_paths()
     p.need(len(sys.argv)==3 and sys.argv[2]=='--confirmed','Supply prior project folder and --confirmed')
     upgrade(sys.argv[1]);print('Verified copy created. Keep the previous release for rollback. Run setup.py and confirm pending assessments.')

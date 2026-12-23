@@ -1,6 +1,6 @@
 # Selecting a host
 
-Use the same local folder on the same computer. The two local routes use the same Python commands and Private/Jobs.sqlite. Stop other writers, including schedules, before changing sessions. A cloud clone or a new checkout does not contain your private state.
+Use the same computer login and confirm both assistants resolve the same external profile with `python tools/jobsnob_home.py`. The two local routes use the same Python commands and Private/Jobs.sqlite. Stop other writers, including schedules, before changing sessions. A cloud clone or a new checkout does not contain your private state.
 
 | Environment | Entry | First installation | Role definitions |
 |---|---|---|---|

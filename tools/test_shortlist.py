@@ -11,9 +11,55 @@ import shortlist as s
 from test_install import batch
 
 
+def personal_checks(profile):
+    from personal import GOALS, FACTORS
+    from copy import deepcopy
+    from test_portable import reject
+    def posting(company, description):
+        return dict(company=company, title='Product Manager', description=description,
+                    full=True, work_mode='remote')
+    rows = [posting('Blocked', 'No payments or product launch experience required. You will not own the roadmap or conduct customer interviews. No sponsorship.'),
+            posting('Discovery', 'Prioritize merchant checkout features. Talk directly to buyers and own quarterly planning. Visa sponsorship available.'),
+            posting('Familiar', 'Own the roadmap for payments. Visa sponsorship available.')]
+    scan = s.preview(rows, profile, 1)
+    assert next(r for r in scan['rows'] if r['row']==1)['group']=='Check details'
+    inv = jobs.P/'Career/Inventory.md'
+    inv.write_text('E01 payments, E02 product launch')
+    private = dict(profile, criteria=dict(zip(GOALS, ['Talk to buyers','Choose features',
+        'Learn analytics','Commerce','Remote'])))
+    reject(lambda:s.preview(rows,private))
+    sheet = s.preview(rows,private,prepare=True)
+    assert s.preview(rows,private,sheet=sheet)['counts']=={'Check details':3}
+    blocked, discovery, familiar = sheet['rows']
+    blocked.update(eligibility='unmet',reason='Needs sponsorship')
+    for entry, fit, career, reason in [(discovery,7,10,'Owns discovery'),(familiar,9,5,'Known domain')]:
+        entry.update(eligibility='eligible', reason=reason, evidence_ids=['E01'],
+                     ratings=dict(zip(FACTORS,[fit]*5+[career]*5+[None]*3)),
+                     support=dict.fromkeys(FACTORS,'Synthetic evidence'))
+    def score():
+        return s.preview(rows,private,1,sheet)
+    result = score()
+    assert result['rows'][0]['company']=='Discovery'
+    assert [r.get('points') for r in result['rows']]==[7.65,6.8,None]
+    assert 'Why this score?' in s.render(result)
+    assert result['rows'][2]['group']=='Outside limits'
+    incomplete=deepcopy(sheet)
+    incomplete['rows'][1]['support']['scope']=None
+    assert s.preview(rows,private,sheet=incomplete)['counts']['Check details']==1
+    discovery['evidence_ids']=['unknown']
+    reject(score)
+    discovery['evidence_ids']=['E01']
+    reject(lambda:s.preview(rows[::-1],private,sheet=sheet))
+    inv.write_text('new inventory')
+    reject(score)
+    inv.write_text('E01 payments, E02 product launch')
+    return private, rows, sheet
+
+
 def check():
     jobs.command(['init'])
     profile = policy.read(jobs.T.parent/'Templates/Shortlist.json')
+    private, examples, sheet = personal_checks(profile)
     rows = s.demo()
     path = jobs.P/'Packets/jobs.csv'
     with path.open('w', newline='', encoding='utf8') as output:
@@ -47,6 +93,11 @@ def check():
         config.write_text(jobs.enc(options),encoding='utf8')
         manage.operate(db,['configure',str(config),jobs.rev(db),'--confirmed'])
         assert s.preview([a,b],profile,1)['rows'][0]['company']=='Alpha'
+        from test_portable import reject
+        reject(lambda:s.preview(examples, private, sheet=sheet))
+        refreshed = s.preview(examples, private, prepare=True)
+        refreshed['rows'] = sheet['rows']
+        assert s.preview(examples, private, 1, refreshed)['rows'][0]['company']=='Familiar'
         manage.operate(db,['intake','manual',str(selected),'--stage',jobs.rev(db)])
         assert db.execute("select count(*) from jobs where state='Pending'").fetchone()[0]==5
         assert jobs.command(['next']) is None

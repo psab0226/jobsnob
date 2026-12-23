@@ -106,5 +106,7 @@ def process(action,data,dest,h,pt):
     result['file_sha256']=hashlib.sha256(Path(dest).read_bytes()).hexdigest()
     return result
 if __name__=='__main__':
+    from jobsnob_home import cli_paths
+    cli_paths()
     op,file,*args=sys.argv[1:];data=read(file)
     print(json.dumps(measure(data) if op=='measure' else process(op,data,*args)))

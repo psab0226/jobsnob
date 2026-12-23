@@ -103,6 +103,7 @@ def transfer(action,location):
         return path.read_bytes()
     if action in ('restore','inspect'):
         data=fetch()
+        j.P.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
         with tempfile.TemporaryDirectory(dir=j.P.parent) as tmp:
             stage=Path(tmp)/'Private'
             stage.mkdir()
@@ -138,6 +139,8 @@ def transfer(action,location):
     return dict(sha256=digest(data),bytes=len(data))
 
 if __name__=='__main__':
+    from jobsnob_home import cli_paths
+    cli_paths()
     parser=argparse.ArgumentParser()
     parser.add_argument('action',choices=['save','restore','inspect'])
     parser.add_argument('location')
