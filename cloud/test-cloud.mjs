@@ -6,7 +6,7 @@ const db=new DatabaseSync(':memory:');db.exec(readFileSync(new URL('./drizzle/00
 const env={DB:{prepare(sql){return {bind(...args){return {async first(){return db.prepare(sql).get(...args)},async run(){return {meta:{changes:db.prepare(sql).run(...args).changes}}}}}}}}};
 const request=async(path,body,owner='qa-a',origin='https://qa.example')=>handle(new Request('https://qa.example'+path,{method:body?'POST':'GET',headers:{...(owner?{'oai-authenticated-user-id':owner}:{}),...(body?{'Content-Type':'application/json','Origin':origin}:{})},...(body?{body:JSON.stringify(body)}:{})}),env,'<h1>QA</h1>');
 const state=async(owner)=>await (await request('/api/state',undefined,owner)).json();
-let s=await state();assert.equal(s.revision,0);
+let s=await state();assert.equal(s.revision,0);assert.equal(s.version,JSON.parse(readFileSync(new URL('./package.json',import.meta.url),'utf8')).version);
 assert.equal((await request('/api/state',undefined,null)).status,401);
 let snap=s.snapshot;snap.openings=[{id:'J1',company:'Example',role:'PM',state:'active',eligibility:'eligible',priority:8},{id:'J2',company:'Other',role:'PM',state:'held',eligibility:'unclear',reason:'Visa check',review_date:'2020-01-01'}];snap.favorites=['Example'];
 let body={kind:'snapshot',base_revision:0,request_id:'r1',snapshot:snap,note:'Fictional test profile'};

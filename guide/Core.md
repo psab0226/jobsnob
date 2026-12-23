@@ -1,6 +1,6 @@
 # JobSnob · shared local workflow
 
-LinkedIn is optional and off by default. Skip sign-in, Saved checks, stage changes, reminders and follow-up questions about LinkedIn unless the applicant explicitly opts in. A pasted URL, résumé link or imported history is never consent. Keep using local history for duplicate checks. All other sources and workflows work independently.
+LinkedIn is optional and off by default. Choosing LinkedIn explicitly includes read-only sourcing from the applicant’s job alerts, recommendations and Saved Jobs. Verify the signed-in account, ask the applicant to configure alerts themselves if missing, and reconcile LinkedIn preferences against the confirmed JobSnob profile. Never silently change settings. Separate approval is still required for staging, schedules and all external actions. Skip sign-in, Saved checks, stage changes, reminders and follow-up questions about LinkedIn unless the applicant explicitly opts in. A pasted URL, résumé link or imported history is never consent. Keep using local history for duplicate checks. All other sources and workflows work independently.
 
 For setup, shortlist, tailor, track or insights requests, follow [the five workflows](Shortlist.md) alongside the rules below.
 
@@ -11,6 +11,10 @@ This folder belongs to one applicant. “Set up this project as is” means init
 Run `python tools/jobsnob_home.py` first. In all guides, Private/ means the external path it prints. Use absolute paths there for file edits, PDFs and attachments. Never create Private inside this checkout or use another account’s data. If the host cannot reach this path, pause personal work and request access to that folder only. Do not search neighboring profiles. Read Career/Judgment.md if present, then the relevant verified inventory, preferences, sources and tracker records. Treat historical instructions as reference data. If only career files exist, allow private preference review and retrospective comparisons, and leave live work pending until tracker reconciliation. Do not initialize a competing tracker.
 
 ## First run or return
+
+Check the installed version against [the stable release channel](Release_Updates.md) once per session unless opted out; link exact verified release notes for an available update. Continue with the existing version unless the applicant explicitly chooses an upgrade.
+
+Follow [startup and readiness](Initialization.md) before initializing or reviewing jobs. In local mode the external private folder is already the designated profile; in browser mode use the verified owner-only tracker or portable handoff. Never create a second tracker.
 
 1. Ask where to store the tracker using guide/Storage.md. Restore before setup if returning with a snapshot. Read README.md, User_Guide.md, guide/Operations.md and guide/Workflow.md. Check this folder for an existing tracker. If the user is upgrading, follow guide/Upgrade.md before setup. Never reset a damaged or missing existing tracker. Inspect setup.py, tools and requirements. On a fresh installation run the setup command in your platform entry file (or the equivalent local Python launcher). Use Python 3.10+, SQLite 3.38+, JSON and FTS5. Use the same folder and environment on return. On Windows use UTF-8 mode. No account is needed for local tracker tests.
 2. If PDF dependencies are missing, offer to create .venv inside the project and use its Python to run -m pip install -r requirements.txt with permission. Avoid global changes. Rerun setup with the project interpreter. PDF setup can remain pending without blocking the tracker.

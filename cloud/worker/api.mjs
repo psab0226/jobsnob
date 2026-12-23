@@ -1,4 +1,4 @@
-const VERSION='1.0.2';
+const VERSION='1.1.0-rc.5';
 const OPEN=['active','pending','held','declined','closed'];
 const ELIG=['eligible','unclear','unmet'];
 const APP=['submitted','interview','offer','rejected','withdrawn','accepted','unknown'];

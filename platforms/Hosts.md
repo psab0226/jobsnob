@@ -18,4 +18,4 @@ Check browser access, PDF dependencies, task scheduling and credentials separate
 
 
 ## Cloud browser dashboard
-Use [Cloud deployment](../guide/Cloud_Deployment.md) for one private cloud database per browser user. Provider eligibility and authenticated browser access are prerequisites. A Claude or ChatGPT conversation without such access can use the same exported JSON and progress note manually. Do not confuse a native artifact with persistent cloud storage.
+Use [Cloud deployment](../guide/Cloud_Deployment.md) for one private cloud database per browser user. Provider eligibility and authenticated browser access are prerequisites. A Claude or ChatGPT conversation without such access can use the same exported JSON and progress note manually. Do not confuse a native artifact with persistent cloud storage. ChatGPT project-only memory disabled cloud Work in live acceptance testing; validate access in the actual conversation. A private default-memory project passed full provisioning with explicit data boundaries. Where cloud tools are unavailable, offer confirmed portable/local mode; never change memory settings or assume access to unrelated private context.

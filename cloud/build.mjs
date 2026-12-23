@@ -8,4 +8,5 @@ const api=readFileSync(p('worker/api.mjs'),'utf8').replace(/export \{validateSna
 mkdirSync(p('dist/server'),{recursive:true});mkdirSync(p('dist/.openai'),{recursive:true});
 writeFileSync(p('dist/server/index.js'),api+'\nconst HTML='+JSON.stringify(html)+';\nexport default {fetch(request,env){return handle(request,env,HTML)}};\n');
 cpSync(p('.openai/hosting.json'),p('dist/.openai/hosting.json'));
+cpSync(p('drizzle'),p('dist/drizzle'),{recursive:true});
 console.log('Built cloud tracker worker');

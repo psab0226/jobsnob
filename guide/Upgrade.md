@@ -1,5 +1,7 @@
 # Update without losing your work
 
+Check [the latest published stable release and its notes](https://github.com/psab0226/jobsnob/releases/latest) using [release awareness](Release_Updates.md). No auto-upgrade or downgrade.
+
 **Returning user** — Keep the old folder intact. Use only your own installation. Do not send the old folder to anyone.
 
 If your profile is already external, verify its location with `python tools/jobsnob_home.py`, back it up and reuse it. Skip the copy in step 3. For an older in-project Private folder, follow all five steps in a separate checkout.

@@ -32,6 +32,16 @@ Imagine moving from delivery into product ownership. A job that fits your past m
 
 You choose what to pursue. JobSnob never treats approval of a résumé as permission to submit an application.
 
+## Updates
+
+JobSnob checks the latest stable release when you start or resume a workspace (where supported). If an update is available it links the exact release notes; your profile and tracker remain unchanged until you approve an upgrade. [Latest release notes](https://github.com/psab0226/jobsnob/releases/latest) · [Update guide](guide/Release_Updates.md)
+
+## Initialize your workspace
+
+Start with [new or returning user setup](guide/Initialization.md). Restore your own verified private profile and existing tracker, or complete the questionnaire/conversational flow. If you choose LinkedIn, read-only sourcing includes your alerts, recommendations and Saved Jobs; sign in and configure alerts yourself. Your confirmed JobSnob preferences stay authoritative.
+
+For a fresh ChatGPT project, paste [project instructions](JobSnob_Project_Instructions.md) into Project settings, attach the version-matched chat starter and questionnaire, and start a new conversation. Check actual host capabilities; portable notes are available if live storage is unavailable.
+
 ## Get started with one job
 
 1. Open the [chat starter](JobSnob_ChatGPT.md). Copy its contents or download the raw file.
@@ -67,6 +77,11 @@ That's enough for a first job review. You don't need LinkedIn, a server or a dat
 
 **Important:** native inline dashboards are not live databases. Use the latest note or cloud snapshot when switching assistants; updates do not synchronize automatically. The tracker includes an unread notification inbox, but automatic push delivery is not included. Optional host schedules require separate setup and verification. Local browser hosting is planned for a later release.
 
+## Known limitations
+
+1. **ChatGPT project-only memory:** In live acceptance testing, ChatGPT reported that cloud Work is unavailable in projects using project-only memory. Full private cloud provisioning passed in a fresh private project with default memory and explicit data boundaries. Check the actual tools in the current conversation; if unavailable, offer a private portable note or local workflow where supported, with the applicant's confirmation. Never change memory settings, silently switch storage, or claim live connectivity.
+2. **LinkedIn Saved count:** The provider badge may include drafts and hidden or flagged postings that cannot be enumerated. Reconcile accessible IDs and report partial coverage; do not invent missing entries or advance the complete-source checkpoint.
+
 ## Optional: run locally with Codex or Claude Code
 
 For batch shortlisting, SQLite persistence and locally checked PDF résumés:
@@ -91,7 +106,7 @@ Open `demo.html`. Review the fifth pick and the close misses. [Bring up to 1,000
 - [Optional private onboarding questionnaire](JobSnob_Onboarding.html) — download the raw HTML and open it locally.
 - [Project stories and evidence](guide/Stories.md) · [Résumé editing examples](guide/Editorial.md)
 - [Optional reminders and schedules](guide/Schedules.md) · [Optional LinkedIn reconciliation](guide/LinkedIn.md)
-- [Release history](https://github.com/psab0226/jobsnob/releases) · [Current release notes](RELEASE_NOTES_1.0.2.md) · [Presentation QA](guide/QA_1.0.2.md) · [1.0.0 release acceptance](guide/QA_1.0.0.md)
+- [Release test suite](guide/Release_QA.md) · [Release history](https://github.com/psab0226/jobsnob/releases) · [Unpublished release candidate notes](RELEASE_NOTES_1.1.0-rc.5.md) · [Current stable release notes](RELEASE_NOTES_1.0.2.md) · [Presentation QA](guide/QA_1.0.2.md) · [1.0.0 release acceptance](guide/QA_1.0.0.md)
 
 Keep personal data, completed questionnaires, working folders and snapshots out of GitHub. Share only the public project link.
 

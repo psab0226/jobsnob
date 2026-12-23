@@ -2,6 +2,8 @@
 
 This is an individually provisioned cloud deployment, not a shared JobSnob SaaS. Each applicant must own their own private Site and its database. This implementation targets ChatGPT Sites Worker hosting with D1 available; it is usable in Claude's browser only where that browser can sign into the applicant's Site. This requires a ChatGPT account with eligible Sites access even if Claude is the primary assistant. If either host cannot access the Site, copy the snapshot and note manually. A standalone, no-hosting dashboard remains available. Local browser hosting is planned for a future release.
 
+**Known host limitation:** ChatGPT project-only memory disabled cloud Work in live acceptance testing. Use a private default-memory project with explicit data boundaries for verified cloud provisioning, or choose the confirmed portable/local fallback when tools are unavailable. Do not silently change memory or storage settings.
+
 ## Set up once (in an environment with Sites creation and deployment capability)
 
 1. Open a new private ChatGPT conversation and provide this repository or its source archive. Request a new owner-only private Site and a separate D1 database binding named `DB`. Confirm it uses custom access limited to you, with no external visitors, groups or collaborators. Do not reuse someone else's Site.
@@ -10,6 +12,8 @@ This is an individually provisioned cloud deployment, not a shared JobSnob SaaS.
 4. Open your new private Site and sign in. The dashboard should load a complete empty cloud tracker at revision 0. Test with fictional data first. Import a fictional complete snapshot and note; save an opening status, record a submission, change it to interview, check the notification inbox and reload in a separate browser tab. Verify each saved revision, counts and status. Verify access is denied when signed out. When testing is complete, use a freshly provisioned private database for real records; do not mix test and real data.
 
 ## Daily workflow in ChatGPT or Claude
+
+On first use in each workspace follow [mandatory initialization](Initialization.md). Do not create a replacement tracker when the applicant already has an authorized one. An existing legacy private tracker requires its verified read adapter; do not write JobSnob snapshots into an incompatible database.
 
 - Attach or paste the [chat starter](../JobSnob_ChatGPT.md) in a private conversation. Tell it you use cloud mode and provide your own Site URL. Open it in the host browser where available.
 - Use **Share current tracker with your assistant** to copy the latest complete JSON, note and event history into chat when direct browser access isn't available.

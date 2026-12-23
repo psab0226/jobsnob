@@ -44,7 +44,7 @@ The remaining walkthrough covers the full local workflow; adapt the prompts and 
 
 ## 2. Tell your assistant what a good job looks like
 
-Answer a few questions in chat, or download the [offline questionnaire](JobSnob_Onboarding.html) using GitHub’s **Download raw file** button and open it locally in your browser. Before closing the worksheet, download `My_Job_Search_Profile.md`. After setup, put it in `Private/Career/` and ask your assistant to review the proposed settings with you. The worksheet grants no permissions.
+First follow [mandatory startup and readiness](guide/Initialization.md). Restore existing verified profile and tracker rather than repeating answers. For new users answer a few questions in chat, or download the [offline questionnaire](JobSnob_Onboarding.html) using GitHub’s **Download raw file** button and open it locally in your browser. Before closing the worksheet, download `My_Job_Search_Profile.md`. After setup, put it in `Private/Career/` and ask your assistant to review the proposed settings with you. The worksheet grants no permissions.
 
 | What to bring | What the assistant should help you decide |
 |---|---|
@@ -87,6 +87,10 @@ The assistant checks past applications and mandatory requirements first. Missing
 The default priority score combines **45% experience fit, 35% career goals, 10% hiring feasibility, 5% pay and 5% urgency**. A separate reviewer checks the job against your evidence without seeing the first score. Its rating helps catch disagreements and adds no points. Résumé quality is assessed separately after drafting.
 
 If two otherwise identical jobs score 9/10 and 5/10 on career goals, the first leads by **1.40 points** because goals carry 35% of the score. Ask your assistant to preview any change to your weights. Affected jobs may need reassessment. Previous scores stay in your history.
+
+## New releases
+
+On startup, the assistant should compare your known installed version with the latest stable [release notes](https://github.com/psab0226/jobsnob/releases/latest). If a newer release exists, review its notes and decide whether to update. No automatic installation or re-onboarding. [Release discovery and safe upgrades](guide/Release_Updates.md).
 
 ## Change your setup later
 
