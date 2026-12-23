@@ -27,7 +27,7 @@ Open `demo.html` and look at the fifth pick. Would you trade some familiar work 
 | Tailor | A résumé draft tied to confirmed examples for one reviewed role |
 | Track | Your application history and latest status |
 | Insights | A summary of outcomes and what you still need to learn |
-| Dashboard | View your tracked jobs, applications and next action in chat |
+| Dashboard | Interactive job and application dashboard, with status updates |
 
 Use plain language, Claude Code’s `/shortlist` or Codex’s `$shortlist` where project skills are enabled. Browser chat can compare a few pasted postings manually. The offline report requires a local copy.
 
@@ -51,7 +51,7 @@ For example, if you’re choosing between a higher-paying job and one with more 
 
 **Known limitation — no automatic sync.** ChatGPT and Claude on the web can’t access your local JobSnob profile or see each other’s updates automatically.
 
-Say **“Show my dashboard”** to see your ranked openings, pending decisions and application history directly inside ChatGPT or Claude. No installation or hosting is required. [Browser dashboard checks](guide/Browser_Dashboard.md). The dashboard reflects your current conversation and latest supplied progress note, not a live local database. A new chat needs the note; an optional local dashboard file can be attached for a read-only snapshot.
+Say **“Show my dashboard”** to open an interactive dashboard of your ranked openings and application history in ChatGPT or Claude, where native previews are supported. Search, filter, select jobs and stage status changes. No installation or hosting is required. [Interactive dashboard template](guide/Browser_Dashboard.html) · [Browser dashboard instructions](guide/Browser_Dashboard.md). Confirm the change patch in chat to update the tracker; the dashboard is not a live local database. If inline previews are unavailable, open the HTML file in your browser. A new chat needs the note; an optional local dashboard file can be attached for a read-only snapshot.
 
 When you finish, say **“Save progress.”** Keep the note and attach it to your next chat. Chat scores are provisional. The note won’t automatically update a local tracker.
 

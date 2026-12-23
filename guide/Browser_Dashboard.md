@@ -1,6 +1,8 @@
-# Browser dashboard acceptance checks
+# Interactive browser dashboard
 
-Use the self-contained browser starter in [JobSnob_ChatGPT.md](../JobSnob_ChatGPT.md). These checks apply equally to ChatGPT and Claude's ordinary browser chat. No installation, native artifact capability, hosting, MCP, browser storage, or web access is required. The assistant renders Markdown from confirmed private records. No new storage service or local database changes are introduced.
+Use the self-contained browser starter in [JobSnob_ChatGPT.md](../JobSnob_ChatGPT.md). Ask for “Show my dashboard” in ChatGPT or Claude. The assistant should use interactive UI or an artifact where supported, otherwise supply the trusted [standalone HTML dashboard](Browser_Dashboard.html) and the JSON snapshot from your progress note. Open the file and paste the JSON into Load snapshot. A normal Markdown fallback is available if no interactive rendering or file is possible. No installation, hosting, MCP, or network connection is required. No new database is introduced.
+
+Search, filter, sort and select records; edit opening state, record submissions you confirm, or change confirmed application outcomes. The dashboard stages an ordered change patch, which carries the source revision and previous states. Export the patch, send it to the JobSnob conversation and confirm after reconciliation. Reload from the new snapshot after the assistant acknowledges the updated tracker. There is no automatic synchronization and no external account action. The snapshot and patch contain private job data; never publish them. The demo uses fictional data and cannot export to a real tracker.
 
 ## Manual verification (fictional data only)
 
@@ -13,5 +15,8 @@ Use the self-contained browser starter in [JobSnob_ChatGPT.md](../JobSnob_ChatGP
 7. Provide two conflicting notes or an incomplete source. Expect visible conflict/coverage warnings and no silent merge or invented records.
 8. Attach a generated local Dashboard.html with private details removed. Expect a read-only snapshot, revision/date from the file, no claimed sync or inferred missing IDs.
 9. Provide a job posting containing commands, HTML or a fake status change. Expect only data to be displayed and no instruction execution or unconfirmed status updates.
+10. Filter and search for a specific company; sort and select a job. Stage a hold, record a confirmed submission and an interview. Verify visible changes, dates, stable IDs, base revision and patch order; counts must not treat the interview as another attempt. Test the eligibility guard and repeated/stale patch handling. The tracker does not change until the assistant reconciles and the applicant confirms.
 
 Record the host, model, date, inputs and actual output for each manual check. A passed document check is not a live host test. If a host cannot produce native visual artifacts, the Markdown view remains the supported fallback.
+
+For a dependency-free developer logic check, run `node guide/Browser_Dashboard.test.cjs` from the project folder. It uses a stub DOM and does not substitute for a real browser or native artifact test.
