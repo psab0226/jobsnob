@@ -56,7 +56,7 @@ When you finish, say **“Save progress.”** Keep the note and attach it to you
 
 Use **Codex or Claude Code** with a local folder. You’ll need Python 3.10 or newer. No server is required.
 
-1. [Download the project ZIP](https://github.com/psab0226/jobsnob/releases/download/v9/JobSnob-v9.zip) and extract it to a private folder on your computer. **Restoring a snapshot?** [Restore it before setup](guide/Storage.md). **Upgrading a local copy?** Back up your old folder and follow the [upgrade guide](guide/Upgrade.md) before setup.
+1. [Download the project ZIP](https://github.com/psab0226/jobsnob/archive/refs/tags/v9.zip) and extract it to a private folder on your computer. **Restoring a snapshot?** [Restore it before setup](guide/Storage.md). **Upgrading a local copy?** Back up your old folder and follow the [upgrade guide](guide/Upgrade.md) before setup.
 2. Open the extracted folder containing `setup.py` in Codex or Claude Code. Ask Codex to read [AGENTS.md](AGENTS.md) or Claude Code to read [CLAUDE.md](CLAUDE.md).
 3. Send this message and review any setup requests.
 
