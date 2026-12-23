@@ -1,53 +1,77 @@
 # JobSnob
 
-## Is this job worth applying for?
+*Be picky. It’s your career.*
 
-JobSnob is a job search assistant for ChatGPT and Claude. It helps you compare openings, tailor your résumé and keep track of applications, even if you’re just exploring a move.
+## 100 saved jobs. Which ones are worth your Sunday?
 
-## How it works
+Another 15 jobs landed in your inbox overnight. You’ve spent the last hour asking AI to fix one résumé.
 
-### Define a good fit
-Tell JobSnob what you want to do more of, what you want to avoid and which conditions are nonnegotiable.
+> “Put the revenue figure back.”
 
-### Compare openings
-JobSnob weighs the job requirements against your experience and goals. It flags gaps and suggests questions to ask before you invest time.
+> “I led the launch, not the whole team.”
 
-### Make your case
-JobSnob draws on projects you’ve described to draft résumé bullets. You can check each claim against your own examples and reuse them for other roles.
+> “Why is there a third page again?”
 
-## Which of 10 applications comes first?
+JobSnob helps you decide which jobs deserve your time. It gives you a way to reuse your best work examples and editing rules in ChatGPT or Claude, from the first draft to the final PDF.
 
-You’ve saved 10 analyst jobs and have time for two applications tonight. You need remote work and want to spend more time automating reports.
+## One Sunday, two applications
 
-**The shortlist**
-Four jobs require office days. Of the six remote roles, four focus on forecasting. JobSnob recommends the two that prioritize automation.
+Say you’ve spent eight years delivering software projects. Now you want to decide what gets built. You have time for two applications. Which roles come first?
 
-**First choice**
-The Operations Analyst role closes tonight. It asks for exactly what you did when you cut weekly reporting from four hours to one.
+### The shortlist
 
-**Résumé bullet**
-“Automated weekly sales reporting, saving three hours a week.”
+A senior delivery job fits your résumé perfectly. JobSnob ranks two product roles higher because both let you decide which features to build.
+
+### The evidence
+
+One role calls for setting priorities. You tell JobSnob how interviews with 12 customers led you to put bulk imports ahead of a dashboard redesign. It drafts this bullet.
+
+> “Used feedback from 12 customer interviews to prioritize bulk imports over a dashboard redesign.”
+
+### The follow-up
+
+Six weeks later, a recruiter calls. You open the local tracker to see the posting and the exact résumé you sent. You know which story to prepare.
+
+## How JobSnob works
+
+### Set your priorities
+
+Choose your dealbreakers and adjust how much job fit, career goals, hiring feasibility, pay and deadlines count. Where available, a second AI reviewer assesses fit without seeing the first score.
+
+### Build a work history
+
+Save examples of what you did and what changed. JobSnob draws on [Harvard’s résumé guidance](https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/) to write concrete, active bullets using only results you can support.
+
+### Set editing rules
+
+Choose a layout, page limit and details to keep fixed. The writer picks examples for each posting and preserves your original résumé.
+
+### Limit revisions
+
+Where supported, a separate AI reviewer checks the draft. Review stops on a pass, a repeated issue or your limit (two rounds by default). Unresolved questions come back to you.
+
+### Check the PDF
+
+After you approve the text, the local tools generate a PDF and check the page count and margins. Save it with the application.
 
 ## Frequently asked questions
 
-### How is this different from asking AI to rewrite my résumé?
-JobSnob starts with whether a role fits your goals. It keeps your priorities, work examples and past decisions together so you can compare several jobs on the same terms.
+### Could I do this myself in Claude or ChatGPT?
 
-### What do I need to get started?
-You can begin with one posting and a project you know well. You’ll need access to ChatGPT or Claude. Available features and usage limits depend on your plan.
+Yes. For one rewrite, a chat may be enough. JobSnob gives you a reusable way to compare jobs, check drafts and track versions without building it yourself.
 
-### Will it tell me my chances of getting hired?
-No. A ranking helps you decide where to spend your time. It reflects factors such as experience, career goals and pay. You can change their importance. Chat scores are provisional.
+### Can I switch chats or assistants?
 
-### Will it apply for me?
-You decide what to send. A job review or résumé draft won’t contact an employer or submit an application.
+In a browser, save a progress note and attach it next time. For the full tracker and PDF tools, open the same local folder in Codex or Claude Code, one at a time.
 
-### How do I pick up where I left off?
-In a browser, ask for a progress note and bring it to your next chat. For a dashboard with saved applications and follow-ups, use Claude Code or Codex with the same folder on your computer.
+### What if agents already find jobs for me?
 
-### Who can see my information?
-Your AI service processes what you share. The local tracker keeps files on your computer without encrypting them. Remove confidential details and keep your working folder and backups private.
+Bring the postings or import a CSV export. With permission, local tools can check for duplicates. Scheduled searches depend on your setup.
 
-## Try it with one opening
+### Does JobSnob apply for me?
 
-Copy the [chat starter](https://github.com/psab0226/jobsnob/blob/main/JobSnob_ChatGPT.md) into ChatGPT or Claude, paste a job description and ask “What’s my strongest match, and what should I check before applying?”
+You choose what to send. Reviewing a job or generating a PDF won’t submit an application. Keep your tracker private and share only what you’re comfortable giving an AI service.
+
+## Try it with two postings
+
+[Chat starter](https://github.com/psab0226/jobsnob/blob/main/JobSnob_ChatGPT.md) · [Local setup](https://github.com/psab0226/jobsnob#readme)
