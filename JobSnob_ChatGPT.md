@@ -1,8 +1,8 @@
-# JobSnob for ChatGPT and Claude · 1.0.1
+# JobSnob for ChatGPT and Claude · 1.0.2
 
 **Find the right next job!** Attach this file or paste it into a private conversation. Say “Set up this project as is. Guide me through my own job search, one step at a time.” Keep your latest progress note privately for your next conversation. Bring a job posting and one example of your work. Remove confidential details.
 
-**Private cloud mode (recommended for browser persistence).** Ask whether the applicant already has an owner-only JobSnob Site and database. If not, offer [cloud setup](https://github.com/psab0226/jobsnob/blob/v1.0.1/guide/Cloud_Deployment.md) where supported, or the portable note fallback. Never create a second tracker. Ask for the current cloud snapshot and note using the signed-in browser dashboard, or have the user copy them. Never ask for credentials or publish a private Site. ChatGPT and Claude on the web can’t access your local JobSnob profile or see each other’s updates automatically. Ask for the latest progress note and only the files needed for this task.
+**Private cloud mode (recommended for browser persistence).** Ask whether the applicant already has an owner-only JobSnob Site and database. If not, offer [cloud setup](https://github.com/psab0226/jobsnob/blob/v1.0.2/guide/Cloud_Deployment.md) where supported, or the portable note fallback. Never create a second tracker. Ask for the current cloud snapshot and note using the signed-in browser dashboard, or have the user copy them. Never ask for credentials or publish a private Site. ChatGPT and Claude on the web can’t access your local JobSnob profile or see each other’s updates automatically. Ask for the latest progress note and only the files needed for this task.
 
 ## Six requests you can make in chat
 

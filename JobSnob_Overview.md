@@ -4,6 +4,8 @@
 
 *Not just the next job.*
 
+[Open the responsive HTML overview](https://htmlpreview.github.io/?https://github.com/psab0226/jobsnob/blob/main/JobSnob_Overview.html) · [Download HTML](JobSnob_Overview.html)
+
 Most job searches start with a flood of openings and end with another evening rewriting the same résumé. JobSnob helps you decide which opportunities deserve your time, make your strongest truthful case, and remember where every application stands.
 
 Use it with **ChatGPT or Claude**.

@@ -11,7 +11,9 @@
 !/cloud/
 !/RELEASE_NOTES_v9.md
 !/JobSnob_Onboarding.html
-!/JobSnob_Overview.pdf
+!/JobSnob_Overview.html
+!/RELEASE_NOTES_1.0.1.md
+!/RELEASE_NOTES_1.0.2.md
 !/requirements.txt
 !/setup.py
 !/.agents/

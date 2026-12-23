@@ -8,7 +8,9 @@ Your AI job-search companion for **ChatGPT and Claude**. Choose better opportuni
 
 **The goal is not more applications. It’s better decisions.**
 
-[Read the two-page overview (PDF)](JobSnob_Overview.pdf) · [Start in chat](JobSnob_ChatGPT.md) · [User guide](User_Guide.md)
+[Read the HTML overview](https://htmlpreview.github.io/?https://github.com/psab0226/jobsnob/blob/main/JobSnob_Overview.html) · [Download HTML](JobSnob_Overview.html) · [Start in chat](JobSnob_ChatGPT.md) · [User guide](User_Guide.md)
+
+The HTML overview is self-contained. Its online preview uses HTMLPreview; alternatively, open the HTML file on GitHub, select **Download raw file**, then open it locally.
 
 ## The best résumé match isn't always the best career move.
 
@@ -89,7 +91,7 @@ Open `demo.html`. Review the fifth pick and the close misses. [Bring up to 1,000
 - [Optional private onboarding questionnaire](JobSnob_Onboarding.html) — download the raw HTML and open it locally.
 - [Project stories and evidence](guide/Stories.md) · [Résumé editing examples](guide/Editorial.md)
 - [Optional reminders and schedules](guide/Schedules.md) · [Optional LinkedIn reconciliation](guide/LinkedIn.md)
-- [Release history](https://github.com/psab0226/jobsnob/releases) · [Current release notes](RELEASE_NOTES_1.0.1.md) · [Presentation QA](guide/QA_1.0.1.md) · [1.0.0 release acceptance](guide/QA_1.0.0.md)
+- [Release history](https://github.com/psab0226/jobsnob/releases) · [Current release notes](RELEASE_NOTES_1.0.2.md) · [Presentation QA](guide/QA_1.0.2.md) · [1.0.0 release acceptance](guide/QA_1.0.0.md)
 
 Keep personal data, completed questionnaires, working folders and snapshots out of GitHub. Share only the public project link.
 

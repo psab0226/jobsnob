@@ -15,4 +15,4 @@ With v7, you chose which postings to review in depth. In v8, you can start with 
 
 - **Conflicting copies get flagged together.** If two copies of a posting disagree on key details, the shortlist now holds both for review so the first copy cannot take a top spot by mistake.
 
-[Try the shortlist](guide/Shortlist.md) · [Upgrade from v7](guide/Upgrade.md) · [Two-page overview and FAQs](JobSnob_Overview.pdf) · [Credits and license](guide/THIRD_PARTY.md)
+[Try the shortlist](guide/Shortlist.md) · [Upgrade from v7](guide/Upgrade.md) · [Two-page overview and FAQs](https://github.com/psab0226/jobsnob/blob/v8/JobSnob_Overview.pdf) · [Credits and license](guide/THIRD_PARTY.md)

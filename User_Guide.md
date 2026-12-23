@@ -4,9 +4,9 @@ Find the **right** next job! Not just the next job.
 
 **Which job is worth my time, and what evidence should I put on my résumé?** JobSnob helps you answer both questions. You get a shortlist with reasons, a tailored draft and a private record of what you sent. You decide whether to apply.
 
-[See the project overview](JobSnob_Overview.pdf) · [Read the text version](JobSnob_Overview.md) · [Download the optional questionnaire](JobSnob_Onboarding.html)
+[Read the HTML overview](https://htmlpreview.github.io/?https://github.com/psab0226/jobsnob/blob/main/JobSnob_Overview.html) · [Download HTML](JobSnob_Overview.html) · [Read the text version](JobSnob_Overview.md) · [Download the optional questionnaire](JobSnob_Onboarding.html)
 
-In [1.0.1](RELEASE_NOTES_1.0.1.md), start by pasting a posting. [Save a project story](guide/Stories.md) to reuse it across roles. [Carry your context forward](guide/Handoff.md) when you switch assistants. [LinkedIn](guide/LinkedIn.md) stays off unless you choose it.
+In [1.0.2](RELEASE_NOTES_1.0.2.md), start by pasting a posting. [Save a project story](guide/Stories.md) to reuse it across roles. [Carry your context forward](guide/Handoff.md) when you switch assistants. [LinkedIn](guide/LinkedIn.md) stays off unless you choose it.
 
 > **Already using JobSnob?** Keep your old folder intact. Read the [upgrade instructions](guide/Upgrade.md) before running setup in the new folder.
 
@@ -137,5 +137,5 @@ Run `python tools/jobsnob_home.py` from the JobSnob folder to see your account�
 
 [Design decisions](guide/Design_Decisions.md) · [Onboarding](guide/Onboarding.md) · [Experience inventory](guide/Inventory_Template.md) · [Screening and review](guide/Screening.md) · [Job sources](guide/Sources.md) · [Schedules](guide/Schedules.md) · [Country and layout guidance](guide/Markets.md) · [Upgrade](guide/Upgrade.md) · [QA and limits](guide/QA.md)
 
-Release 1.0.1 · One applicant per private cloud database or local installation
+Release 1.0.2 · One applicant per private cloud database or local installation
 

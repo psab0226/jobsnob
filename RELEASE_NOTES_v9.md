@@ -2,7 +2,7 @@
 
 In v8, you could narrow a long list of postings to five. In v9, you can see how each job fits your goals and reuse what you’ve already explained when tailoring your résumé.
 
-[Two-page overview](JobSnob_Overview.pdf) · [Getting started](README.md) · [Upgrade safely](guide/Upgrade.md)
+[Two-page overview](https://github.com/psab0226/jobsnob/blob/v9/JobSnob_Overview.pdf) · [Getting started](README.md) · [Upgrade safely](guide/Upgrade.md)
 
 ## New
 

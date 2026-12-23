@@ -1,1 +1,1 @@
-{"name":"jobsnob-cloud","version":"1.0.1","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node test-cloud.mjs"}}
+{"name":"jobsnob-cloud","version":"1.0.2","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node test-cloud.mjs"}}

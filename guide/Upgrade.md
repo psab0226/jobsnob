@@ -16,6 +16,6 @@ Supported sources include the previous local package with schema 1 and this rele
 ## Browser cloud mode
 Existing local installations are unchanged by 1.0.0. To adopt cloud mode, create a separate owner-only Site and D1 database, then reconcile a complete dashboard export and portable note before importing. Keep your original local profile and attachments; cloud mode does not replace or automatically migrate the SQLite database. See [Cloud deployment](Cloud_Deployment.md).
 
-## 1.0.1 documentation patch
+## 1.0.x documentation patches
 
-No storage or dashboard protocol migration is required for this patch. Existing installations and private cloud data remain compatible. You can keep using 1.0.0 with the updated guides, or update package files after a private backup.
+No storage or dashboard protocol migration is required for the 1.0.1 or 1.0.2 patches. Existing installations and private cloud data remain compatible. You can keep using 1.0.0 with the updated guides, or update package files after a private backup.
