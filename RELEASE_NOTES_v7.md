@@ -16,3 +16,5 @@ In v5, you worked in Claude Code on one computer. With v7, you can switch betwee
 - **More accurate setup checks.** V5 could mark a résumé writer file as ready just because it existed. V7 checks its contents and flags changes so you can review them before using it.
 
 **Upgrading from v5?** Back up your old folder, extract v7 separately and follow `guide/Upgrade.md` before setup.
+
+[Two-page overview and FAQs (PDF)](JobSnob_Overview.pdf) · [Read online](JobSnob_Overview.md)

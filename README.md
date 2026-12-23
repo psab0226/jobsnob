@@ -4,6 +4,8 @@
 
 JobSnob helps you decide which jobs deserve your time, tailor your résumé and keep track of applications. It works with ChatGPT and Claude. Start with one job posting and a project you’re proud of.
 
+[Two-page overview and FAQs (PDF)](JobSnob_Overview.pdf) · [Read online](JobSnob_Overview.md)
+
 ## What can I do with JobSnob?
 
 - **Decide whether to apply.** Compare a role with your goals, experience and dealbreakers. See where you’re a strong match, what’s missing and what to ask the recruiter.
@@ -38,4 +40,4 @@ You can switch between Codex and Claude Code by opening the same folder. Close t
 
 **Keep your search private.** Remove sensitive details before sharing material with an AI service. Keep your working folder, snapshots and completed questionnaire out of GitHub. Share the public project link instead.
 
-[Two-page guide](JobSnob_v7_Guide.pdf) · [Full walkthrough and troubleshooting](User_Guide.md) · [Version 7 release notes](RELEASE_NOTES_v7.md) · [Archived v5 files](https://github.com/psab0226/jobsnob/tree/v5)
+[Full walkthrough and troubleshooting](User_Guide.md) · [Version 7 release notes](RELEASE_NOTES_v7.md) · [Archived v5 files](https://github.com/psab0226/jobsnob/tree/v5)

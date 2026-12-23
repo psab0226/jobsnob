@@ -4,7 +4,7 @@
 
 **Which job is worth my time, and what evidence should I put on my résumé?** JobSnob helps you answer both questions. You get a shortlist with reasons, a tailored draft and a private record of what you sent. You decide whether to apply.
 
-[See the two-page guide](JobSnob_v7_Guide.pdf) · [Read the text version](JobSnob_v7_Guide.md) · [Open the optional questionnaire](JobSnob_Onboarding.html)
+[See the project overview and FAQs](JobSnob_Overview.pdf) · [Read the text version](JobSnob_Overview.md) · [Open the optional questionnaire](JobSnob_Onboarding.html)
 
 > **Already using JobSnob?** Keep your old folder intact. Read the [upgrade instructions](guide/Upgrade.md) before running setup in the new folder.
 
@@ -22,7 +22,7 @@ Send this message in your chosen environment.
 
 > Set up this project as is. Guide me through my own job search, one step at a time.
 
-**Regular chat users** can start with one posting and an example of their work. Say “save progress” and keep the note for the next chat. The rest of this guide and the illustrated tour describe local mode.
+**Regular chat users** can start with one posting and an example of their work. Say “save progress” and keep the note for the next chat. The rest of this guide describes local mode.
 
 **Local users** should review installation requests. Use one private folder, one active writer and one scheduler. Verify independent reviewers, browser access, PDF generation and schedules separately. [See platform setup and switching](platforms/Hosts.md). No job account is required to begin.
 
