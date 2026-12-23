@@ -2,7 +2,7 @@
 
 LinkedIn is optional and off by default. Skip sign-in, Saved checks, stage changes, reminders and follow-up questions about LinkedIn unless the applicant explicitly opts in. A pasted URL, résumé link or imported history is never consent. Keep using local history for duplicate checks. All other sources and workflows work independently.
 
-Start with “What kind of work did you enjoy most recently? What would you like to stop doing? Do you have a résumé or would you prefer to talk through one project?” Offer JobSnob_Onboarding.html for people who prefer a worksheet. Have them download the private Markdown brief, then put it in this local workspace under Private/Career. Read their answers as unverified preferences. Skip answered questions. They can change their mind later.
+Start with “What kind of work did you enjoy most recently? What would you like to stop doing? Do you have a résumé or would you prefer to talk through one project?” Offer [JobSnob_Onboarding.html](../JobSnob_Onboarding.html) for people who prefer a worksheet. Use GitHub’s Download raw file button and open the downloaded file locally in the browser. Have them download the private Markdown brief, then put it in this local workspace under Private/Career. Read their answers as unverified preferences. Skip answered questions. They can change their mind later.
 
 ## Start small
 

@@ -16,6 +16,8 @@ Imagine moving from delivery into product ownership. A job that fits your past m
 
 ![Illustrative opportunity map: Product Manager (8/10 experience, 9/10 career) review first; Product Operations (7/10 experience, 8/10 career) review next; Delivery Lead (9/10 experience, 5/10 career) hold.](guide/assets/opportunity-map.png)
 
+**Example:** Product Manager (8/10 experience, 9/10 career) comes before Delivery Lead (9/10 experience, 5/10 career). Product Operations (7/10 experience, 8/10 career) is next.
+
 *Illustrative scores and decisions. Actual ranking also considers eligibility, hiring feasibility, pay and urgency.* [Explore personal shortlisting](guide/Shortlist.md).
 
 ## Make every application count
@@ -57,7 +59,7 @@ That's enough for a first job review. You don't need LinkedIn, a server or a dat
 | Private cloud tracker | Persistent browser tracking | Deploy one authenticated owner-only dashboard and database per applicant. Confirm changes in the Site or import reviewed chat patches. |
 | Local tools | Batch review and PDF résumé generation | Run the project with Codex or Claude Code and a private SQLite profile. No server required. |
 
-- [Browser dashboard demo and instructions](guide/Browser_Dashboard.md) · [Standalone HTML](guide/Browser_Dashboard.html)
+- [Browser dashboard demo and instructions](guide/Browser_Dashboard.md) · [Standalone HTML](guide/Browser_Dashboard.html) — click **Download raw file**, then open the downloaded file locally in your browser.
 - [Private cloud deployment](guide/Cloud_Deployment.md) — requires eligible ChatGPT Sites access, even for Claude-primary users.
 - [Storage and model handoff](guide/Storage.md) · [Switch assistants without losing context](guide/Handoff.md)
 
@@ -84,10 +86,10 @@ Open `demo.html`. Review the fifth pick and the close misses. [Bring up to 1,000
 ## Learn more
 
 - [Full walkthrough and troubleshooting](User_Guide.md)
-- [Optional private onboarding questionnaire](JobSnob_Onboarding.html)
+- [Optional private onboarding questionnaire](JobSnob_Onboarding.html) — download the raw HTML and open it locally.
 - [Project stories and evidence](guide/Stories.md) · [Résumé editing examples](guide/Editorial.md)
 - [Optional reminders and schedules](guide/Schedules.md) · [Optional LinkedIn reconciliation](guide/LinkedIn.md)
-- [Release history](https://github.com/psab0226/jobsnob/releases) · [Current release notes](RELEASE_NOTES_1.0.1.md) · [1.0.0 release acceptance](guide/QA_1.0.0.md)
+- [Release history](https://github.com/psab0226/jobsnob/releases) · [Current release notes](RELEASE_NOTES_1.0.1.md) · [Presentation QA](guide/QA_1.0.1.md) · [1.0.0 release acceptance](guide/QA_1.0.0.md)
 
 Keep personal data, completed questionnaires, working folders and snapshots out of GitHub. Share only the public project link.
 

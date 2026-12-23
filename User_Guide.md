@@ -4,7 +4,7 @@ Find the **right** next job! Not just the next job.
 
 **Which job is worth my time, and what evidence should I put on my résumé?** JobSnob helps you answer both questions. You get a shortlist with reasons, a tailored draft and a private record of what you sent. You decide whether to apply.
 
-[See the project overview and FAQs](JobSnob_Overview.pdf) · [Read the text version](JobSnob_Overview.md) · [Open the optional questionnaire](JobSnob_Onboarding.html)
+[See the project overview](JobSnob_Overview.pdf) · [Read the text version](JobSnob_Overview.md) · [Download the optional questionnaire](JobSnob_Onboarding.html)
 
 In [1.0.1](RELEASE_NOTES_1.0.1.md), start by pasting a posting. [Save a project story](guide/Stories.md) to reuse it across roles. [Carry your context forward](guide/Handoff.md) when you switch assistants. [LinkedIn](guide/LinkedIn.md) stays off unless you choose it.
 
@@ -44,7 +44,7 @@ The remaining walkthrough covers the full local workflow; adapt the prompts and 
 
 ## 2. Tell your assistant what a good job looks like
 
-Answer a few questions in chat, or use the [offline questionnaire](JobSnob_Onboarding.html). Before closing the worksheet, download `My_Job_Search_Profile.md`. After setup, put it in `Private/Career/` and ask your assistant to review the proposed settings with you. The worksheet grants no permissions.
+Answer a few questions in chat, or download the [offline questionnaire](JobSnob_Onboarding.html) using GitHub’s **Download raw file** button and open it locally in your browser. Before closing the worksheet, download `My_Job_Search_Profile.md`. After setup, put it in `Private/Career/` and ask your assistant to review the proposed settings with you. The worksheet grants no permissions.
 
 | What to bring | What the assistant should help you decide |
 |---|---|
