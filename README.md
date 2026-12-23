@@ -49,9 +49,9 @@ For example, if you’re choosing between a higher-paying job and one with more 
 
 > Help me decide whether to apply. Ask me about my goals and one relevant project. Then show me my strongest match, my biggest gap and one résumé bullet I can back up. Don’t apply for me.
 
-**New in 1.0.0: private cloud tracker.** Set up one owner-only cloud dashboard and database per applicant using the [cloud deployment guide](guide/Cloud_Deployment.md). Both assistants can use the same latest cloud snapshot; when browser access is unavailable, copy the snapshot and progress note manually. Native inline views do not automatically synchronize.
+**New in 1.0.0: private cloud tracker.** Set up one owner-only cloud dashboard and database per applicant using the [cloud deployment guide](guide/Cloud_Deployment.md). Cloud hosting requires eligible ChatGPT Sites access even for Claude users. Both assistants can use the same latest cloud snapshot; when browser access is unavailable, copy the snapshot and progress note manually. Native inline views do not automatically synchronize.
 
-Say **“Show my dashboard”** to open an interactive dashboard of your ranked openings and application history in ChatGPT or Claude, where native previews are supported. Search, filter, select jobs and stage status changes. The notification inbox includes unread alerts, hold reviews and application events; optional scheduled delivery depends on the host and must be explicitly enabled and verified. No installation or hosting is required for the portable HTML fallback; a private cloud deployment is required for persistent browser saves. [Interactive dashboard template](guide/Browser_Dashboard.html) · [Browser dashboard instructions](guide/Browser_Dashboard.md). Confirm the change patch in chat to update the tracker; the portable dashboard is not a live database. In the deployed cloud dashboard, confirm Save staged changes for direct persistence and verified readback. If inline previews are unavailable, open the HTML file in your browser. A new chat needs the note; an optional local dashboard file can be attached for a read-only snapshot.
+Say **“Show my dashboard”** to open an interactive dashboard of your ranked openings and application history in ChatGPT or Claude, where native previews are supported. Search, filter, select jobs and stage status changes. The notification inbox includes unread alerts, hold reviews and application events; optional scheduled delivery depends on the host and must be explicitly enabled and verified. No installation or hosting is required for the portable HTML fallback; a private cloud deployment is required for persistent browser saves. [Interactive dashboard template](guide/Browser_Dashboard.html) · [Browser dashboard instructions](guide/Browser_Dashboard.md). Confirm the change patch in chat to update the portable tracker; the portable dashboard is not a live database. For cloud users, review and confirm the exported patch under Import staged change patch from chat. In the deployed cloud dashboard, confirm Save staged changes for direct persistence and verified readback. If inline previews are unavailable, open the HTML file in your browser. A new chat needs the note; an optional local dashboard file can be attached for a read-only snapshot.
 
 When you finish, say **“Save progress.”** Keep the note and attach it to your next chat. Chat scores are provisional. The note won’t automatically update a local tracker.
 
@@ -59,7 +59,7 @@ When you finish, say **“Save progress.”** Keep the note and attach it to you
 
 Use **Codex or Claude Code** with a local folder. You’ll need Python 3.10 or newer. No server is required.
 
-1. [Download the project ZIP](https://github.com/psab0226/jobsnob/archive/refs/heads/dev.zip) and extract it to a private folder on your computer. **Restoring a snapshot?** [Restore it before setup](guide/Storage.md). **Upgrading a local copy?** Back up your old folder and follow the [upgrade guide](guide/Upgrade.md) before setup.
+1. [Download the project ZIP](https://github.com/psab0226/jobsnob/archive/refs/tags/v1.0.0.zip) and extract it to a private folder on your computer. **Restoring a snapshot?** [Restore it before setup](guide/Storage.md). **Upgrading a local copy?** Back up your old folder and follow the [upgrade guide](guide/Upgrade.md) before setup.
 2. Open the extracted folder containing `setup.py` in Codex or Claude Code. Ask Codex to read [AGENTS.md](AGENTS.md) or Claude Code to read [CLAUDE.md](CLAUDE.md).
 3. Send this message and review any setup requests.
 
@@ -71,7 +71,7 @@ You can switch between Codex and Claude Code by using the same local profile wit
 
 **Keep your search private.** Remove sensitive details before sharing material with an AI service. Keep your working folder, snapshots and completed questionnaire out of GitHub. Share the public project link instead.
 
-[Full walkthrough and troubleshooting](User_Guide.md) · [What’s new in 1.0.0](RELEASE_NOTES_1.0.0.md) · [Release history](https://github.com/psab0226/jobsnob/releases)
+[Full walkthrough and troubleshooting](User_Guide.md) · [What’s new in 1.0.0](RELEASE_NOTES_1.0.0.md) · [Download stable release](https://github.com/psab0226/jobsnob/releases/tag/v1.0.0) · [Release history](https://github.com/psab0226/jobsnob/releases)
 
 [Switch models with your private context](guide/Handoff.md) and reuse eligibility answers, verified examples and review rules.
 

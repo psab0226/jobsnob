@@ -21,3 +21,4 @@ Verify assistant skills, independent reviewers, browser access, PDF layout for y
 
 ## 1.0.0 cloud release gate
 Run `cd cloud && npm test` and the standalone dashboard tests. A passing SQLite/D1 mock test does not establish live deployment or host compatibility. Verify private Site sign-in, clean onboarding and actual commit/readback, persistent status changes, notification actions and a fresh-chat handoff in each of ChatGPT and Claude. Record failures and exact limitations before merging to main.
+[1.0.0 acceptance results](QA_1.0.0.md).

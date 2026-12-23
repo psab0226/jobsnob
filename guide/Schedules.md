@@ -1,5 +1,7 @@
 # Optional schedules
 
+Cloud browser mode: the inbox persists confirmed alerts in the private database; **Check due notifications** refreshes due alerts on demand. No unattended scheduler or push transport is built into the cloud worker. Host reminders require separate consent and confirmed delivery; if the host cannot authenticate and read the current cloud revision, use a reminder to open the dashboard rather than a live digest.
+
 Ask whether to paste jobs, run searches on demand, schedule intake, or combine these. Start with no running tasks. Ask for target markets, time zone, cadence, budget, notification preferences and specific permissions. Verify every selected job in the host after installation, including folder, source access, last success and next run. Use the selected scheduler only after checking platforms/Hosts.md and its runtime requirements. A browser login in chat may be unavailable to a scheduled session. Never promise unattended access without a test.
 
 ## Shared instructions for every task
