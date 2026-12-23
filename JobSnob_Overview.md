@@ -1,4 +1,4 @@
-# JobSnob v9
+# JobSnob 1.0.0
 
 *Be picky. It’s your career.*
 
@@ -62,7 +62,7 @@ Yes. For one rewrite, a chat may be enough. JobSnob gives you a reusable way to 
 
 ### Can I switch chats or assistants?
 
-In a browser, save a progress note and attach it next time. For the full tracker and PDF tools, open the same local folder in Codex or Claude Code, one at a time.
+Use your own private cloud dashboard and database for verified browser saves, or save a portable progress note and attach it next time. Both ChatGPT and Claude can work with the same exported snapshot. Local browser hosting is planned for a future release. For the full tracker and PDF tools, open the same local folder in Codex or Claude Code, one at a time.
 
 ### Do I need LinkedIn?
 
@@ -70,8 +70,9 @@ No. Paste a posting or bring up to 1,000 in CSV or JSON. LinkedIn stays off unle
 
 ### Does JobSnob apply for me?
 
-No. You decide what to send. The local tracker lives outside the code folder. Share only the details you want your AI service to see.
+No. You decide what to send. The local tracker lives outside the code folder; the cloud mode uses one owner-only database per applicant. Share only the details you want your AI service to see.
 
 ## Try it with two postings
 
 [Chat starter](https://github.com/psab0226/jobsnob/blob/main/JobSnob_ChatGPT.md) · [Local setup](https://github.com/psab0226/jobsnob#readme)
+

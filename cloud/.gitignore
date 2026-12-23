@@ -1,0 +1,3 @@
+.openai/hosting.json
+dist/
+worker/dashboard.html

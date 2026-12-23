@@ -1,0 +1,11 @@
+import {readFileSync,writeFileSync,mkdirSync,cpSync,existsSync} from 'node:fs';
+import {join} from 'node:path';
+const root=new URL('.',import.meta.url),p=x=>new URL(x,root);
+const dashboard=existsSync(p('worker/dashboard.html'))?p('worker/dashboard.html'):p('../guide/Browser_Dashboard.html');
+const ui=readFileSync(p('worker/cloud-ui.js'),'utf8');
+const html=readFileSync(dashboard,'utf8').replace("connect-src 'none'","connect-src 'self'").replace('</body>', '<script>'+ui.replaceAll('</script','<\\/script')+'</script></body>');
+const api=readFileSync(p('worker/api.mjs'),'utf8').replace(/export \{validateSnapshot,transition,empty,handle\};\s*$/,'');
+mkdirSync(p('dist/server'),{recursive:true});mkdirSync(p('dist/.openai'),{recursive:true});
+writeFileSync(p('dist/server/index.js'),api+'\nconst HTML='+JSON.stringify(html)+';\nexport default {fetch(request,env){return handle(request,env,HTML)}};\n');
+cpSync(p('.openai/hosting.json'),p('dist/.openai/hosting.json'));
+console.log('Built cloud tracker worker');

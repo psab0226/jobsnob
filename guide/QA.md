@@ -1,4 +1,4 @@
-# JobSnob v9 verification
+# JobSnob 1.0.0 verification
 
 Run these checks from the project root in a fresh, disposable copy. Set JOBSNOB_HOME to a new, empty, owner-only temporary directory outside Git for the entire test session. Verify the path with `python tools/jobsnob_home.py` before setup creates a local tracker. Keep fictional inputs out of your own working folder.
 
@@ -17,3 +17,7 @@ python -B tools/shortlist.py --demo > demo.html
 ## What still needs a live check
 
 Verify assistant skills, independent reviewers, browser access, PDF layout for your own résumé, scheduled tasks and any optional sync service in your environment. Synthetic examples cannot measure how well the ranking predicts your preferences or interview outcomes.
+
+
+## 1.0.0 cloud release gate
+Run `cd cloud && npm test` and the standalone dashboard tests. A passing SQLite/D1 mock test does not establish live deployment or host compatibility. Verify private Site sign-in, clean onboarding and actual commit/readback, persistent status changes, notification actions and a fresh-chat handoff in each of ChatGPT and Claude. Record failures and exact limitations before merging to main.

@@ -11,3 +11,7 @@ If your profile is already external, verify its location with `python tools/jobs
 5. Confirm schedules on the new folder. Reauthorize only previously chosen features. Verify a single active scheduler. Keep the old folder read-only. To roll back before any new activity, pause the new tasks and reopen the old folder. After new activity, first reconcile changes with the owner to prevent loss or duplicate applications.
 
 Supported sources include the previous local package with schema 1 and this release with schema 2. A hosted personal project, arbitrary SQLite file or someone else's data is never an upgrade source.
+
+
+## Browser cloud mode
+Existing local installations are unchanged by 1.0.0. To adopt cloud mode, create a separate owner-only Site and D1 database, then reconcile a complete dashboard export and portable note before importing. Keep your original local profile and attachments; cloud mode does not replace or automatically migrate the SQLite database. See [Cloud deployment](Cloud_Deployment.md).

@@ -2,6 +2,13 @@
 /*
 !/.gitignore
 !/.gitattributes
+!/README.md
+!/User_Guide.md
+!/JobSnob_ChatGPT.md
+!/JobSnob_Overview.md
+!/VERSION
+!/RELEASE_NOTES_1.0.0.md
+!/cloud/
 !/RELEASE_NOTES_v9.md
 !/JobSnob_Onboarding.html
 !/JobSnob_Overview.pdf
@@ -30,3 +37,4 @@ __pycache__/
 My_Job_Search_Profile.md
 .claude/settings.local.json
 .codex/config.toml
+

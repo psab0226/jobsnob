@@ -15,3 +15,7 @@ After switching local hosts, ask the assistant to run python3 tools/manage.py he
 Check browser access, PDF dependencies, task scheduling and credentials separately in each environment. A local Claude Desktop task needs the machine awake and the app open. For Codex check the automation's actual working directory and access. Use only the original local folder for writes. If unsupported, run on demand. Never enable a second scheduler for the same source. No local setup creates a hosted database or connects to another account.
 
 [Claude Code](https://code.claude.com/docs/en/desktop) · [Codex project instructions](https://developers.openai.com/codex/guides/agents-md/) · [Codex agents](https://developers.openai.com/codex/subagents/)
+
+
+## Cloud browser dashboard
+Use [Cloud deployment](../guide/Cloud_Deployment.md) for one private cloud database per browser user. Provider eligibility and authenticated browser access are prerequisites. A Claude or ChatGPT conversation without such access can use the same exported JSON and progress note manually. Do not confuse a native artifact with persistent cloud storage.

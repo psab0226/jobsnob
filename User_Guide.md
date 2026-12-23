@@ -6,13 +6,13 @@
 
 [See the project overview and FAQs](JobSnob_Overview.pdf) · [Read the text version](JobSnob_Overview.md) · [Open the optional questionnaire](JobSnob_Onboarding.html)
 
-In [v9](RELEASE_NOTES_v9.md), start by pasting a posting. [Save a project story](guide/Stories.md) to reuse it across roles. [Carry your context forward](guide/Handoff.md) when you switch assistants. [LinkedIn](guide/LinkedIn.md) stays off unless you choose it.
+In [1.0.0](RELEASE_NOTES_1.0.0.md), start by pasting a posting. [Save a project story](guide/Stories.md) to reuse it across roles. [Carry your context forward](guide/Handoff.md) when you switch assistants. [LinkedIn](guide/LinkedIn.md) stays off unless you choose it.
 
 > **Already using JobSnob?** Keep your old folder intact. Read the [upgrade instructions](guide/Upgrade.md) before running setup in the new folder.
 
 ## 1. Choose where to start
 
-**Where should your tracker live?** Keep SQLite on your computer by default, transfer a verified snapshot through your own synced folder, carry a progress note between chats or use the optional hosted database. [Storage and migration instructions](guide/Storage.md). No server is required. Restore an existing snapshot before setup.
+**Where should your tracker live?** For browser users, [deploy a private cloud dashboard](guide/Cloud_Deployment.md) with one separately provisioned database per applicant. Local browser hosting is planned for a later release. For existing local users, Keep SQLite on your computer by default, transfer a verified snapshot through your own synced folder, carry a progress note between chats or use the optional hosted database. [Storage and migration instructions](guide/Storage.md). No server is required. Restore an existing snapshot before setup.
 
 | Your setup | What to do | What you get |
 |---|---|---|
@@ -24,9 +24,9 @@ Send this message in your chosen environment.
 
 > Set up this project as is. Guide me through my own job search, one step at a time.
 
-**Known limitation — no automatic sync.** ChatGPT and Claude on the web can’t access your local JobSnob profile or see each other’s updates automatically. When switching, bring your latest progress note and any résumé files you need. Review changes before adding them to your local tracker.
+**Browser handoff.** The private cloud dashboard lets you save confirmed status changes and read them back. Use the same signed-in Site in either host if browser access is available; otherwise copy its latest snapshot and progress note to the new chat. ChatGPT and Claude on the web can’t access your local JobSnob profile or see each other’s updates automatically. When switching, bring your latest progress note and any résumé files you need. Review changes before adding them to your local tracker.
 
-**Regular chat users** can start with one posting and an example of their work. Say “Show my dashboard” to open a native interactive view where supported: search, sort, filter, inspect jobs, review notifications and stage status changes. The browser inbox is on by default; scheduled reminders/digests are optional and require host support and owner confirmation. Confirm the exported change patch in chat to update your tracker. The [portable HTML dashboard](guide/Browser_Dashboard.html) works in an ordinary browser with no server. If interactive rendering is unavailable, the inline Markdown view remains the fallback. It reflects the current chat and latest supplied progress note, not a live database or website. Say “Save progress” and keep the note for the next chat. Attach that note in ChatGPT or Claude and ask for the dashboard again. Local users can attach their generated Dashboard.html for a read-only snapshot, not synchronization. The rest of this guide describes local mode.
+**Regular chat users** can start with one posting and an example of their work. Say “Show my dashboard” to open a native interactive view where supported: search, sort, filter, inspect jobs, review notifications and stage status changes. The browser inbox is on by default; scheduled reminders/digests are optional and require host support and owner confirmation. Confirm the exported change patch in chat to update your tracker. The [portable HTML dashboard](guide/Browser_Dashboard.html) works in an ordinary browser with no server. If interactive rendering is unavailable, the inline Markdown view remains the fallback. It reflects the current chat and latest supplied progress note, not a live database or website unless you deploy the private cloud dashboard. Say “Save progress” and keep the note for the next chat. Attach that note in ChatGPT or Claude and ask for the dashboard again. Local users can attach their generated Dashboard.html for a read-only snapshot, not synchronization. The rest of this guide describes local mode.
 
 **Local users** should review installation requests. Use one private folder, one active writer and one scheduler. Verify independent reviewers, browser access, PDF generation and schedules separately. [See platform setup and switching](platforms/Hosts.md). No job account is required to begin.
 
@@ -125,4 +125,5 @@ Run `python tools/jobsnob_home.py` from the JobSnob folder to see your account�
 
 [Design decisions](guide/Design_Decisions.md) · [Onboarding](guide/Onboarding.md) · [Experience inventory](guide/Inventory_Template.md) · [Screening and review](guide/Screening.md) · [Job sources](guide/Sources.md) · [Schedules](guide/Schedules.md) · [Country and layout guidance](guide/Markets.md) · [Upgrade](guide/Upgrade.md) · [QA and limits](guide/QA.md)
 
-Public release 7 · Workflow revision 62 · One applicant per local installation
+Release 1.0.0 · One applicant per private cloud database or local installation
+
