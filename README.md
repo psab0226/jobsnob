@@ -2,33 +2,21 @@
 
 **Be picky. It’s your career.**
 
-JobSnob helps you decide whether a role is worth your time, whether you're actively applying or just curious about a better opportunity. It runs in a local Claude Code session and keeps your job tracker in your own folder.
+Compare opportunities, tailor your résumé to a posting and keep a private application history. Start with one job description and one example of your work.
 
-[Download JobSnob v5](https://github.com/psab0226/jobsnob/raw/refs/heads/main/JobSnob_Public_v5.zip) · [Read the two-page guide](JobSnob_v5_Guide.pdf)
+[Download JobSnob v7](https://github.com/psab0226/jobsnob/raw/refs/heads/main/JobSnob_Public_v7.zip) · [Two-page guide](JobSnob_v7_Guide.pdf) · [Release notes](RELEASE_NOTES_v7.md)
 
 ## Start here
 
-1. Download **JobSnob_Public_v5.zip** above and unzip it on your computer. The package includes the full source, setup instructions, optional questionnaire and examples.
-2. In Claude Desktop, open **Code**, choose a local session and select the extracted **JobSnob** folder containing CLAUDE.md and setup.py.
-3. Send this message and review the setup permissions Claude requests.
+- **ChatGPT or Claude in a browser** — Attach [the standalone starter](JobSnob_ChatGPT.md) in a private conversation. Save your dated tracker note for next time.
+- **Codex or Claude Code** — Unzip the full package and open the JobSnob folder locally. Use AGENTS.md for Codex or CLAUDE.md for Claude Code. If upgrading, keep the old folder and follow guide/Upgrade.md before setup.
+
+Send this message to your assistant.
 
 > Set up this project as is. Guide me through my own job search, one step at a time.
 
-Bring one job description and a résumé, or describe a project you worked on. You can start without connecting a job board or email account.
+## Where your work lives
 
-## How it works
+Local SQLite is the default. No server is required. For multiple devices, transfer private snapshots through your own synced folder. Keep one active writer and wait for synchronization. Advanced users can run a private versioned database service. See guide/Storage.md inside the ZIP.
 
-| You provide | JobSnob helps you build |
-| --- | --- |
-| Goals, preferences and dealbreakers | A search profile and ranking rules you can adjust |
-| Projects, contributions and outcomes | A reusable inventory of verified experience |
-| Job postings from your preferred sources | A ranked shortlist with tradeoffs and missing information |
-| A target role and preferred résumé style | A tailored draft for review and an application record |
-
-You decide what gets sent. Scheduled searches are optional and start disabled.
-
-## Keep your information private
-
-Share this repository link or the original release ZIP. Keep your working folder, completed questionnaire, employment history and backups private. Review Claude's data settings before providing personal information.
-
-If you're upgrading, keep your old folder intact and read guide/Upgrade.md in the new package before setup. The README inside the ZIP includes troubleshooting and a first-job walkthrough.
+You decide what gets sent. Schedules are optional. Independent reviews depend on your assistant's capabilities and permissions. Protect your working folder, snapshots, career documents and backups. Share only the public package.
