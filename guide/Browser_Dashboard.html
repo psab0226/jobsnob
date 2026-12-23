@@ -29,7 +29,7 @@ function parse(raw){
  const attempts=s.attempts.map(a=>{if(!ids.has(a.opening_id)||!attemptStates.includes(a.status)||!dateOk(a.submitted_date)||!(dateOk(a.status_date)||!a.status_date)||a.status_date&&a.status_date<a.submitted_date)throw Error('Invalid confirmed attempt '+a.id);return {id:a.id,opening_id:a.opening_id,status:a.status,submitted_date:a.submitted_date,status_date:clean(a.status_date),resume_version:clean(a.resume_version)}});
  return {format:s.format,revision:s.revision,as_of:clean(s.as_of),coverage:s.coverage,openings,attempts};
 }
-function load(raw,demo=false){if(changes.length&&!window.confirm('Discard unexported changes and load another snapshot?'))return;try{const next=parse(raw);data=next;changes=[];selected=null;demoMode=demo;tab='next';$('filter').value='';$('search').value='';$('importError').textContent='';$('importPanel').open=false;$('exportPanel').classList.add('hidden');render()}catch(e){$('importError').textContent=e.message}}
+function load(raw,demo=false){if(changes.length&&!window.confirm('Discard unexported changes and load another snapshot?'))return;try{const next=parse(raw);data=next;changes=[];selected=null;demoMode=demo;tab='next';$('sort').value='priority';$('filter').value='';$('search').value='';$('importError').textContent='';$('importPanel').open=false;$('exportPanel').classList.add('hidden');render()}catch(e){$('importError').textContent=e.message}}
 function opening(id){return data.openings.find(j=>j.id===id)}
 function hasAttempt(id){return data.attempts.some(a=>a.opening_id===id)}
 function opts(node,values){node.replaceChildren();for(const [value,label] of values){const o=el('option',label,node);o.value=value}}
@@ -44,7 +44,7 @@ function render(resetFilter=false){
  const q=$('search').value.trim().toLowerCase(), f=$('filter').value, mode=$('sort').value;
  let list=(apps?data.attempts: data.openings.filter(j=>tab==='all'||tab==='next'&&j.state==='active'&&j.eligibility==='eligible'&&!hasAttempt(j.id)||tab==='attention'&&['pending','held'].includes(j.state))).map(x=>({x,j:apps?opening(x.opening_id):x}));
  list=list.filter(({x,j})=>(!f||(apps?x.status:j.state)===f)&&(!q||[j.company,j.role,j.location].join(' ').toLowerCase().includes(q)));
- list.sort((a,b)=>mode==='company'?a.j.company.localeCompare(b.j.company):mode==='date'||apps?(b.x.submitted_date||b.j.updated).localeCompare(a.x.submitted_date||a.j.updated):((b.j.priority??-1)-(a.j.priority??-1)||a.j.company.localeCompare(b.j.company)));
+ list.sort((a,b)=>mode==='company'?a.j.company.localeCompare(b.j.company):mode==='date'?(b.x.submitted_date||b.j.updated).localeCompare(a.x.submitted_date||a.j.updated):((b.j.priority??-1)-(a.j.priority??-1)||a.j.company.localeCompare(b.j.company)));
  $('resultCount').textContent=list.length+' result(s)';
  $('thead').replaceChildren();$('rows').replaceChildren();const h=el('tr',undefined,$('thead'));for(const col of apps?['Company / role','Status','Submitted','Résumé']:['Company / role','Location','Priority','State'])el('th',col,h);
  for(const {x,j} of list){const r=el('tr',undefined,$('rows')),td=el('td',undefined,r),b=el('button',j.company+' · '+j.role,td);b.addEventListener('click',()=>{selected={opening:j.id,attempt:apps?x.id:null};showDetail()});for(const v of apps?[x.status,x.submitted_date,x.resume_version]:[j.location,j.priority,j.state])el('td',fmt(v),r)}
@@ -67,7 +67,7 @@ function showDetail(){
 }
 function writePatch(){$('patch').value=JSON.stringify({format:'jobsnob-dashboard-patch-v1',base_revision:data.revision,changes},null,2)}
 $('load').addEventListener('click',()=>load($('incoming').value));$('demo').addEventListener('click',()=>load(JSON.stringify({format:'jobsnob-dashboard-v1',revision:'fictional-demo',as_of:'2026-01-01',coverage:'complete',openings:[{id:'J1',company:'Example Labs',role:'Product Manager',location:'Remote',state:'active',eligibility:'eligible',priority:8.3,fit:8,career:9,next_action:'Read the posting'},{id:'J2',company:'Demo Works',role:'AI Product Lead',location:'Berlin',state:'pending',eligibility:'unclear',reason:'Work authorization needs confirmation'}],attempts:[]}),true));
-for(const b of $('tabs').querySelectorAll('button'))b.addEventListener('click',()=>{tab=b.dataset.tab;selected=null;render(true)});
+for(const b of $('tabs').querySelectorAll('button'))b.addEventListener('click',()=>{tab=b.dataset.tab;$('sort').value=tab==='applications'?'date':'priority';selected=null;render(true)});
 $('search').addEventListener('input',()=>render());$('filter').addEventListener('change',()=>render());$('sort').addEventListener('change',()=>render());
 $('export').addEventListener('click',()=>{if(!changes.length||demoMode)return;writePatch();$('exportPanel').classList.remove('hidden');$('exportPanel').scrollIntoView({behavior:'smooth'})});$('selectPatch').addEventListener('click',()=>{$('patch').focus();$('patch').select()});
 $('downloadPatch').addEventListener('click',()=>{if(demoMode||!changes.length)return;const url=URL.createObjectURL(new Blob([$('patch').value],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='JobSnob_Dashboard_Changes.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
