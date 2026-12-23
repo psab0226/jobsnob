@@ -27,6 +27,7 @@ Open `demo.html` and look at the fifth pick. Would you trade some familiar work 
 | Tailor | A résumé draft tied to confirmed examples for one reviewed role |
 | Track | Your application history and latest status |
 | Insights | A summary of outcomes and what you still need to learn |
+| Dashboard | View your tracked jobs, applications and next action in chat |
 
 Use plain language, Claude Code’s `/shortlist` or Codex’s `$shortlist` where project skills are enabled. Browser chat can compare a few pasted postings manually. The offline report requires a local copy.
 
@@ -49,6 +50,8 @@ For example, if you’re choosing between a higher-paying job and one with more 
 > Help me decide whether to apply. Ask me about my goals and one relevant project. Then show me my strongest match, my biggest gap and one résumé bullet I can back up. Don’t apply for me.
 
 **Known limitation — no automatic sync.** ChatGPT and Claude on the web can’t access your local JobSnob profile or see each other’s updates automatically.
+
+Say **“Show my dashboard”** to see your ranked openings, pending decisions and application history directly inside ChatGPT or Claude. No installation or hosting is required. [Browser dashboard checks](guide/Browser_Dashboard.md). The dashboard reflects your current conversation and latest supplied progress note, not a live local database. A new chat needs the note; an optional local dashboard file can be attached for a read-only snapshot.
 
 When you finish, say **“Save progress.”** Keep the note and attach it to your next chat. Chat scores are provisional. The note won’t automatically update a local tracker.
 

@@ -16,7 +16,7 @@ In [v9](RELEASE_NOTES_v9.md), start by pasting a posting. [Save a project story]
 
 | Your setup | What to do | What you get |
 |---|---|---|
-| ChatGPT or Claude in a browser | Upload or paste [the chat starter](JobSnob_ChatGPT.md) in a private chat | Guided intake, provisional job comparisons, résumé drafts and a progress note you save |
+| ChatGPT or Claude in a browser | Upload or paste [the chat starter](JobSnob_ChatGPT.md) in a private chat | Guided intake, provisional job comparisons, résumé drafts, an inline dashboard and a progress note you save |
 | Codex on your computer | Open the extracted JobSnob folder locally and ask Codex to read AGENTS.md | Local SQLite tracker, dashboard and Python tools |
 | Claude Desktop | Open Code in a local session, select JobSnob and ask it to read CLAUDE.md | The same local tools and tracker |
 
@@ -26,7 +26,7 @@ Send this message in your chosen environment.
 
 **Known limitation — no automatic sync.** ChatGPT and Claude on the web can’t access your local JobSnob profile or see each other’s updates automatically. When switching, bring your latest progress note and any résumé files you need. Review changes before adding them to your local tracker.
 
-**Regular chat users** can start with one posting and an example of their work. Say “save progress” and keep the note for the next chat. The rest of this guide describes local mode.
+**Regular chat users** can start with one posting and an example of their work. Say “Show my dashboard” to view ranked eligible jobs, pending or held roles, confirmed applications, and the next action. The inline Markdown view works without an artifact renderer. It reflects the current chat and your latest supplied progress note; it is not a live database or a website. Say “Save progress” and keep the note for the next chat. Attach that note in ChatGPT or Claude and ask for the dashboard again. Local users can attach their generated Dashboard.html for a read-only snapshot, not synchronization. The rest of this guide describes local mode.
 
 **Local users** should review installation requests. Use one private folder, one active writer and one scheduler. Verify independent reviewers, browser access, PDF generation and schedules separately. [See platform setup and switching](platforms/Hosts.md). No job account is required to begin.
 
@@ -51,7 +51,7 @@ Paste the complete posting with the second message.
 
 | Say this | Look for this result |
 |---|---|
-| “Open my dashboard and tell me what works, what is untested and what needs access.” | A local dashboard. An empty list is normal before your first job. |
+| “Open my dashboard and tell me what works, what is untested and what needs access.” | An inline dashboard in browser chat or the generated HTML dashboard in local mode. An empty list is normal before your first job. |
 | “Add this job. Explain the strongest match, the biggest gap and why it ranks here. Do not apply.” | One opening with a score and an independent check, or a specific reason it is pending. |
 | “Here’s the same posting again. Check whether I already have it.” | Still one opening. If the job appeared on a second website, the tracker can retain both links. |
 | “Show me one tailored bullet and the evidence behind it. Then give me the recruiter’s and hiring manager’s concerns.” | A supported rewrite and simulated feedback. Nobody at the company is contacted. |

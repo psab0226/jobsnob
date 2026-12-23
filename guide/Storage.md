@@ -22,7 +22,7 @@ Run setup.py from the code folder. Keep the external data folder outside sync se
 
 **Known limitation — no automatic sync.** ChatGPT and Claude on the web can’t access your local JobSnob profile or see each other’s updates automatically.
 
-Use JobSnob_ChatGPT.md in ChatGPT or Claude. Keep a private copy of the latest dated progress note. This is a manual tracker. To resume, attach it to your next chat and check the revision. Compare divergent copies yourself. To move into local mode, confirm the note against existing records first. A note cannot restore a database or prove an application was submitted.
+Use JobSnob_ChatGPT.md in ChatGPT or Claude. Keep a private copy of the latest dated progress note. This is a manual tracker. Say “Show my dashboard” for a read-only inline view from the latest reconciled note and confirmed conversation events. To resume, attach the note to your next chat and check the revision. You can separately attach your local Dashboard.html for a read-only snapshot; this is not a local database connection. Compare divergent copies yourself. To move into local mode, confirm the note against existing records first. A note cannot restore a database or prove an application was submitted.
 
 With Python and file access you can instead upload the clean package and a trusted .js7 file if you agree to share its full contents with that service. Follow the restore instructions below in temporary storage before setup. Save to a new filename, download and verify the returned snapshot before closing. Without working Python, use the manual note.
 
