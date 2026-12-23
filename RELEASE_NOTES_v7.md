@@ -1,7 +1,18 @@
-# JobSnob v7 — Take your job search with you
+# JobSnob v7 — Keep your job search going across apps and devices
 
-Claude Code and Codex can now share one local tracker. In ChatGPT or Claude, save a portable progress note to pick up where you left off.
+In v5, you worked in Claude Code on one computer. With v7, you can switch between Claude Code and Codex in the same local folder and keep your shortlist, résumé drafts and application history.
 
-Move your tracker between devices with verified snapshots. Local storage is the default, and hosting is optional.
+## New
 
-**Upgrading?** Back up your existing folder and follow `guide/Upgrade.md` before setup.
+- **Start in a browser.** Use the chat starter in ChatGPT or Claude without installing JobSnob. Save a progress note and attach it to your next chat to pick up where you left off.
+- **Move to another computer.** Save your tracker and documents in one snapshot, then restore it on the new device. No server required.
+
+## Improvements
+
+- **Protect newer work.** JobSnob checks snapshots for damage and stops a save if it detects that another session changed the file. Let cloud sync finish before switching devices.
+
+## Bug fixes
+
+- **More accurate setup checks.** V5 could mark a résumé writer file as ready just because it existed. V7 checks its contents and flags changes so you can review them before using it.
+
+**Upgrading from v5?** Back up your old folder, extract v7 separately and follow `guide/Upgrade.md` before setup.
