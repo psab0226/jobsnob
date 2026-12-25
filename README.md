@@ -46,7 +46,7 @@ For a fresh ChatGPT project, paste [project instructions](JobSnob_Project_Instru
 
 ## Get started with one job
 
-1. Open the [chat starter](JobSnob_ChatGPT.md). Copy its contents or download the raw file.
+1. Open the [simple project starter](JobSnob_Simple_Start.md) (or [full instructions](JobSnob_ChatGPT.md) for advanced workflows). Copy its contents or download the raw file.
 2. Paste or attach it in a new private conversation in [ChatGPT](https://chatgpt.com/) or [Claude](https://claude.ai/).
 3. Paste a full job description and send:
 
