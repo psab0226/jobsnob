@@ -112,10 +112,14 @@ const {pathToFileURL}=require('node:url');
   // A real local timer dispatches a job using the authenticated QA fixture.
   const scheduled=await p.evaluate(async()=>{const r=await fetch('/__qa/schedule',{method:'POST'});return r.status});
   assert.equal(scheduled,202);
-  await p.waitForFunction(async()=>{
-   const r=await fetch('/__qa/schedule-status');return (await r.json()).state==='completed';
-  },null,{timeout:10000});
-  const receipt=await (await fetch(qa.base+'/__qa/schedule-status')).json();
+  let receipt;
+  const deadline=Date.now()+10000;
+  do{
+   receipt=await (await fetch(qa.base+'/__qa/schedule-status',{cache:'no-store'})).json();
+   if(receipt.state==='completed'||receipt.state==='failed')break;
+   await new Promise(resolve=>setTimeout(resolve,50));
+  }while(Date.now()<deadline);
+  if(receipt.state!=='completed')throw Error('Local timed dispatch failed: '+JSON.stringify(receipt));
   console.log('QA scheduled dispatch state:',JSON.stringify(receipt));
   assert.equal(receipt.attempts,1);assert.equal(receipt.state,'completed');
   assert.ok(receipt.finished_at>receipt.started_at);
