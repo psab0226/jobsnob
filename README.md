@@ -5,7 +5,9 @@
 
 JobSnob is a reusable **ChatGPT or Claude job-search project**, not a hosted SaaS. It helps a candidate discover worthwhile jobs, assess company and salary, make decisions on a dashboard, tailor a truthful résumé, review the application, and track what happened.
 
-**[Start here: simple project instructions](JobSnob_Simple_Start.md)** · [Detailed chat workflow](JobSnob_ChatGPT.md) · [User guide](User_Guide.md) · [HTML overview](JobSnob_Overview.html)
+**[Start here: simple project instructions](JobSnob_Simple_Start.md)** · [Detailed chat workflow](JobSnob_ChatGPT.md) · [User guide](User_Guide.md) · [View overview on GitHub](JobSnob_Overview.md) · [Download standalone HTML](https://github.com/psab0226/jobsnob/raw/refs/heads/main/JobSnob_Overview.html)
+
+The standalone HTML overview is designed to be **downloaded and opened locally in a browser**. GitHub's file viewer shows HTML source, and third-party preview websites may be unavailable. Use the Markdown overview above to read everything directly on GitHub.
 
 ### What it does
 
