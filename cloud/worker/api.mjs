@@ -42,7 +42,7 @@ function validateDiscovery(p){
  }
  return p;
 }
-function importDiscovery(s,p,events){
+function importDiscovery(s,p,events,at){
  validateDiscovery(p);
  const outcomes=[],seen=new Set();
  for(const j of p.openings){
@@ -62,7 +62,7 @@ function importDiscovery(s,p,events){
   const opening={id,company:j.company,role:j.title,location:j.location||'',state:'pending',eligibility:'unclear',fit:null,career:null,priority:null,reason:'Discovery lead; eligibility and independent review pending',next_action:'Review full posting and verify requirements',updated:p.created_at.slice(0,10),source_url:url,req_id:req||null,description_summary:j.description_summary||'',discovery_batch:p.batch_id};
   s.openings.push(opening);outcomes.push({url:j.url,result:'added_pending',opening_id:id});
  }
- events.push({kind:'discovery_import',batch_id:p.batch_id,outcomes});
+ events.push({kind:'discovery_import',batch_id:p.batch_id,at,outcomes});
 }
 
 function day(s,now=new Date()){let p=new Intl.DateTimeFormat('en-CA',{timeZone:s.timezone||'UTC',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);const get=t=>p.find(x=>x.type===t).value;return get('year')+'-'+get('month')+'-'+get('day')}
@@ -93,7 +93,7 @@ function transition(cur,body,rev,at){
   for(const n of s.notices){let p=find(incoming.notices,n.id);requireThat(p&&equal(p,n),'Existing notices must be preserved; use notification actions.')}
   next.snapshot=incoming;next.note=body.note;events.push({kind:'snapshot_import',at});
  }else if(body.kind==='discovery'){
-  importDiscovery(s,body.packet,events);
+  importDiscovery(s,body.packet,events,at);
  }else if(body.kind==='patch'){
   const p=body.patch;requireThat(p&&p.format==='jobsnob-dashboard-patch-v1'&&p.base_revision===String(rev)&&Array.isArray(p.changes)&&p.changes.length>0&&p.changes.length<=100,'Invalid or stale change patch');
   for(const e of p.changes){const j=find(s.openings,e.opening_id);requireThat(j,'Unknown opening');
