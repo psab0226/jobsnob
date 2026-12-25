@@ -2,7 +2,7 @@
 
 The dashboard is a way to **review decisions**. In a browser-only ChatGPT/Claude project it is a preview of the user's latest supplied private progress note or exported snapshot; **it does not write to an unseen database**.
 
-Use a native interactive view where supported or the standalone [Browser_Dashboard.html](Browser_Dashboard.html) for a local display. Download the raw HTML from GitHub and open it locally. Load the trusted private JSON snapshot when asked. Markdown/table rendering is an acceptable fallback when a visual control is unavailable.
+Use a native interactive view where supported or the standalone [Browser_Dashboard.html](Browser_Dashboard.html) for local display. In GitHub, open this file and click **Download raw file**, then open the saved `.html` locally in a browser. Do not rely on HTMLPreview or expect GitHub to execute HTML; those services may display errors or source text. This page contains its own styles and scripts and works offline. Load a trusted private JSON snapshot when asked. Markdown/table rendering is an acceptable fallback when a visual control is unavailable.
 
 ## What it shows
 

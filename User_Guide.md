@@ -12,6 +12,10 @@ JobSnob is a reusable ChatGPT or Claude project for choosing better opportunitie
 6. For a role you want, request company and hiring-team research and a tailored résumé. An independent reviewer and checked PDF are used where actual tools permit. Review the entire application before approving any submission.
 7. Optionally connect Gmail for receipts, interviews and employer rejections. This does not change your preferences automatically.
 
+## Open the visual HTML files
+
+The [visual overview](JobSnob_Overview.html), [optional onboarding worksheet](JobSnob_Onboarding.html) and [interactive dashboard](guide/Browser_Dashboard.html) are self-contained HTML. To view any of them: open the file on GitHub, select **Download raw file**, then open the downloaded `.html` in your browser. No HTMLPreview service or server is required. GitHub's code viewer does not execute them. Keep any exported questionnaire or dashboard data private.
+
 ## Where your data lives
 
 **Browser-only project:** Keep an exported dated progress note and dashboard JSON. A dashboard preview is not a database, and ChatGPT and Claude do not automatically share user files between conversations. Status is **Exported, not synced**.

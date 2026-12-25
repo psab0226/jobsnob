@@ -7,7 +7,13 @@ JobSnob is a reusable **ChatGPT or Claude job-search project**, not a hosted Saa
 
 **[Start here: simple project instructions](JobSnob_Simple_Start.md)** · [Detailed chat workflow](JobSnob_ChatGPT.md) · [User guide](User_Guide.md) · [View overview on GitHub](JobSnob_Overview.md) · [Download standalone HTML](https://github.com/psab0226/jobsnob/raw/refs/heads/main/JobSnob_Overview.html)
 
-The standalone HTML overview is designed to be **downloaded and opened locally in a browser**. GitHub's file viewer shows HTML source, and third-party preview websites may be unavailable. Use the Markdown overview above to read everything directly on GitHub.
+**All three HTML files are standalone and work offline.** On GitHub, open a file and select **Download raw file** (download icon), then open the downloaded `.html` in Chrome, Safari, Firefox or Edge. Do **not** open HTMLPreview or expect GitHub's source-code viewer to render interactive HTML. The HTML needs no website, account or server to open. The dashboard changes remain local until exported.
+
+- [Visual overview (HTML)](JobSnob_Overview.html)
+- [Optional onboarding worksheet (HTML)](JobSnob_Onboarding.html)
+- [Interactive dashboard (HTML)](guide/Browser_Dashboard.html)
+
+If a browser displays source code, save the file with a `.html` extension and open that saved file. The GitHub-rendered [text overview](JobSnob_Overview.md) is an alternative when downloads are unavailable.
 
 ### What it does
 
