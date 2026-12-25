@@ -4,7 +4,7 @@ Check the [latest stable release](https://github.com/psab0226/jobsnob/releases/l
 
 ## Browser-only ChatGPT / Claude project
 
-Keep the last dated progress note, user preferences, dashboard export and approved resume copies privately. Review the new [simple project starter](../JobSnob_Simple_Start.md) and update the project instructions if you want the new workflow. Reattach the latest note and reconcile any newer application events. A past chat's output is not an automatically synchronized tracker.
+Keep the newest private progress JSON (or your prior dated note and dashboard export), preferences and approved résumé copies privately. Review the new [simple project starter](../JobSnob_Simple_Start.md) and update the project instructions if you want the new workflow. Reattach the latest progress JSON or note and reconcile staged decisions and newer application events. A past chat's output is not an automatically synchronized tracker.
 
 ## Local Codex / Claude Code
 

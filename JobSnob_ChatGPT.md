@@ -1,5 +1,7 @@
 # JobSnob — full chat workflow for ChatGPT and Claude
 
+Version: 1.2.2 · [Release notes](https://github.com/psab0226/jobsnob/releases/tag/v1.2.2)
+
 **Find the right next job, not just the next job.** Use as private project instructions or alongside [the shorter starter](JobSnob_Simple_Start.md). This guide is for ordinary ChatGPT/Claude conversations; an authenticated local tracker requires separate verified file access.
 
 ## Onboard only as needed
