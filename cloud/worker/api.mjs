@@ -125,13 +125,25 @@ async function handle(request,env,html){
   const raw=await request.text();if(new TextEncoder().encode(raw).length>1100000)return json({error:'Request too large'},413);
   let body;try{body=JSON.parse(raw)}catch{return json({error:'Invalid JSON'},400)}
   if(!body||!Number.isInteger(body.base_revision)||body.base_revision<0||!ID(body.request_id))return json({error:'Base revision and request ID required'},400);
-  const hash=await digest(raw),oldRequest=await env.DB.prepare('SELECT revision,request_hash FROM tracker_versions WHERE owner=? AND request_id=?').bind(owner,body.request_id).first();
-  if(oldRequest){if(oldRequest.request_hash!==hash)return json({error:'Request ID already used for different data'},409);return json({ok:true,revision:oldRequest.revision,replayed:true})}
+  const hash=await digest(raw);
+  const findRequest=()=>env.DB.prepare('SELECT revision,request_hash,body FROM tracker_versions WHERE owner=? AND request_id=?').bind(owner,body.request_id).first();
+  function replay(saved){
+   if(saved.request_hash!==hash)return json({error:'Request ID already used for different data'},409);
+   const receipt={ok:true,revision:saved.revision,replayed:true};
+   if(body.kind==='discovery'){
+    const event=JSON.parse(saved.body).events.find(e=>e.kind==='discovery_import'&&e.batch_id===body.packet?.batch_id&&e.revision===saved.revision);
+    if(!event||!Array.isArray(event.outcomes))return json({error:'Discovery receipt unavailable; reconcile with live history'},500);
+    receipt.delivery=event;
+   }
+   return json(receipt);
+  }
+  const oldRequest=await findRequest();
+  if(oldRequest)return replay(oldRequest);
   const row=await latest();const rev=row?.revision||0;if(body.base_revision!==rev)return json({error:'Stale revision',revision:rev},409);
   let next;try{next=transition(row?JSON.parse(row.body):empty(),body,rev,new Date().toISOString())}catch(e){return json({error:e.message},400)}
   const sql='INSERT OR IGNORE INTO tracker_versions(owner,revision,request_id,request_hash,body,created_at) SELECT ?,?,?,?,?,? WHERE COALESCE((SELECT MAX(revision) FROM tracker_versions WHERE owner=?),0)=?';
   const result=await env.DB.prepare(sql).bind(owner,rev+1,body.request_id,hash,JSON.stringify(next),new Date().toISOString(),owner,rev).run();
-  if(result.meta?.changes!==1){const rr=await latest();return json({error:'Concurrent change; reload and reconcile',revision:rr?.revision||0},409)}
+  if(result.meta?.changes!==1){const raced=await findRequest();if(raced)return replay(raced);const rr=await latest();return json({error:'Concurrent change; reload and reconcile',revision:rr?.revision||0},409)}
   return json({ok:true,revision:rev+1,...(body.kind==='discovery'?{delivery:next.events[next.events.length-1]}:{})},201);
  }catch(e){return json({error:'Database operation failed; reload before retrying.'},500)}
 }
