@@ -36,7 +36,9 @@ The `live-site-acceptance` GitHub Actions job uses a separate **trusted self-hos
 
 **One-time operator prerequisites:** Provision a separate owner-only QA Site named with `qa` in the `*.chatgpt.site` hostname, with a dedicated D1 binding and an **exclusively fictional QA identity**. Configure a second independent fictional identity with no access. Never reuse the applicant's account/session or production DB. Provision the runner on a locked-down host with no access to real applicant records; profiles exist **outside** the checkout and are restricted to the QA accounts. Configure GitHub Environment protection to allow only approved owner-controlled branches and require review of code before it runs. Restrict outbound access and redact network logs; regularly rotate QA profiles.
 
-Set the following repository environment variables (values are paths / QA metadata, **not** session contents):
+Set the following repository environment variables (values are paths / QA metadata, **not** session contents). Keep `JOBSNOB_QA_RUNNER_READY` unset until the owner has actually provisioned and tested the trusted runner; the live job then skips and the release gate fails promptly instead of remaining indefinitely queued:
+
+- `JOBSNOB_QA_RUNNER_READY`: `true` only after the dedicated runner, restricted QA Site and environment protection are verified.
 
 - `JOBSNOB_QA_SITE_URL`: exact isolated QA Site HTTPS URL.
 - `JOBSNOB_QA_OWNER_PROFILE_PATH`: restricted browser profile for QA Site owner, local to trusted runner.
