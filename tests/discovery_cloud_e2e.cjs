@@ -116,6 +116,7 @@ const {pathToFileURL}=require('node:url');
    const r=await fetch('/__qa/schedule-status');return (await r.json()).state==='completed';
   },null,{timeout:10000});
   const receipt=await (await fetch(qa.base+'/__qa/schedule-status')).json();
+  console.log('QA scheduled dispatch state:',JSON.stringify(receipt));
   assert.equal(receipt.attempts,1);assert.equal(receipt.state,'completed');
   assert.ok(receipt.finished_at>receipt.started_at);
   const final=await get('fictional-a');
