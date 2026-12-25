@@ -66,3 +66,18 @@ const receipts=await Promise.all(race.map(r=>r.json()));assert.deepEqual(receipt
 assert.equal((await state('qa-a')).revision,nowState.revision+1);
 assert.equal((await state('qa-a')).snapshot.openings.filter(j=>j.company==='Race').length,1);
 console.log('PASS: full discovery replay receipt, delayed retry, changed-payload conflict, concurrent identical retry');
+
+// Simulate another identical transaction committing between receipt lookup and latest-state read.
+const lateBase=(await state('qa-a')).revision;
+const latePacket={...discovery,batch_id:'fictional-late-race',openings:[{company:'Late Race',title:'PM',url:'https://example.org/late-race'}]};
+const lateBody={kind:'discovery',base_revision:lateBase,request_id:'discovery:fictional-late-race',packet:latePacket};
+const normalPrepare=env.DB.prepare.bind(env.DB);let injected=false,winning;
+env.DB.prepare=(sql)=>{const query=normalPrepare(sql);
+ if(!injected&&sql.startsWith('SELECT revision,body FROM tracker_versions'))return {bind(...args){return {async first(){injected=true;winning=await request('/api/commit',lateBody);return query.bind(...args).first()}}}};
+ return query;};
+const lateRetry=await request('/api/commit',lateBody);
+env.DB.prepare=normalPrepare;
+assert.equal(winning.status,201);assert.equal(lateRetry.status,200);
+assert.deepEqual((await winning.json()).delivery,(await lateRetry.json()).delivery);
+assert.equal((await state('qa-a')).revision,lateBase+1);
+console.log('PASS: replay recovery when an identical concurrent commit advances the revision before the read');
