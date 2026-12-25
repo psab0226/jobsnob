@@ -17,6 +17,13 @@
  const reviewBtn=el('button','Review imported patch',patchPanel),patchBtn=el('button','Confirm imported patch to cloud',patchPanel);patchBtn.disabled=true;
  let reviewed=null;
  patchIn.addEventListener('input',()=>{reviewed=null;patchBtn.disabled=true;preview.textContent='Review the edited patch before saving.'});
+ const discoveryPanel=el('details',undefined,panel);el('summary','Import discovered jobs (review required)',discoveryPanel);
+ el('p','Paste a private jobsnob.discovery.v1 batch from your assistant. This saves new job leads as pending and unranked; it does not submit applications or change existing job decisions. Review the destinations and duplicates before confirming.',discoveryPanel);
+ const discoveryIn=el('textarea',undefined,discoveryPanel);discoveryIn.setAttribute('aria-label','Discovery batch JSON');
+ const discoveryPreview=el('pre','No discovery batch reviewed.',discoveryPanel);
+ const discoveryReview=el('button','Review discovered jobs',discoveryPanel),discoverySave=el('button','Save reviewed jobs to this tracker',discoveryPanel);discoverySave.disabled=true;discoverySave.className='primary';
+ let discoveryReviewed=null;
+ discoveryIn.addEventListener('input',()=>{discoveryReviewed=null;discoverySave.disabled=true;discoveryPreview.textContent='Review changed batch before saving.'});
  const exportPanel=el('details',undefined,panel);el('summary','Share current tracker with your assistant',exportPanel);
  el('p','Copy the current JSON and note into your private ChatGPT or Claude conversation when the assistant cannot directly operate this signed-in dashboard. No service tokens are needed.',exportPanel);
  const out=el('textarea',undefined,exportPanel);out.readOnly=true;out.setAttribute('aria-label','Current cloud snapshot JSON');
@@ -27,9 +34,31 @@
  let current=null,busy=false;
  const say=t=>info.textContent=t;
  async function get(){const r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)throw Error('Cloud read failed: '+r.status);return r.json()}
- function display(s){current=s;changes=[];selected=null;reviewed=null;patchIn.value='';preview.textContent='No patch reviewed.';patchBtn.disabled=true;load(JSON.stringify(s.snapshot));inp.value=out.value=JSON.stringify(s.snapshot,null,2);note.value=noteOut.value=s.note||'';eventOut.value=JSON.stringify(s.events||[],null,2);say('Connected · JobSnob '+s.version+' · cloud revision '+s.revision+' · changes are saved only after confirmation.');}
- async function operation(fn){if(busy)return;busy=true;for(const b of [reload,save,check,importBtn,reviewBtn,patchBtn])b.disabled=true;try{await fn()}catch(e){say(e.message+' No success assumed. Reload to reconcile before retrying.')}finally{busy=false;for(const b of [reload,save,check,importBtn,reviewBtn])b.disabled=false;patchBtn.disabled=!reviewed;}}
+ function display(s){current=s;changes=[];selected=null;reviewed=null;discoveryReviewed=null;discoveryIn.value='';discoveryPreview.textContent='No discovery batch reviewed.';discoverySave.disabled=true;patchIn.value='';preview.textContent='No patch reviewed.';patchBtn.disabled=true;load(JSON.stringify(s.snapshot));inp.value=out.value=JSON.stringify(s.snapshot,null,2);note.value=noteOut.value=s.note||'';eventOut.value=JSON.stringify(s.events||[],null,2);say('Connected · JobSnob '+s.version+' · cloud revision '+s.revision+' · changes are saved only after confirmation.');}
+ async function operation(fn){if(busy)return;busy=true;for(const b of [reload,save,check,importBtn,reviewBtn,patchBtn,discoveryReview,discoverySave])b.disabled=true;try{await fn()}catch(e){say(e.message+' No success assumed. Reload to reconcile before retrying.')}finally{busy=false;for(const b of [reload,save,check,importBtn,reviewBtn,discoveryReview])b.disabled=false;patchBtn.disabled=!reviewed;discoverySave.disabled=!discoveryReviewed;}}
  async function commit(body){if(!current)throw Error('Load cloud state first');const payload={...body,base_revision:current.revision,request_id:crypto.randomUUID()};const r=await fetch('/api/commit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const res=await r.json();if(!r.ok)throw Error(res.error||'Cloud save failed');const fresh=await get();if(fresh.revision<res.revision)throw Error('Cloud readback did not confirm the saved revision');display(fresh);say('Saved and verified · cloud revision '+fresh.revision);}
+ discoveryReview.onclick=()=>operation(async()=>{
+  discoveryReviewed=null;if(changes.length)throw Error('Save or discard staged dashboard changes first');if(!current)throw Error('Load cloud state first');
+  let p;try{p=JSON.parse(discoveryIn.value)}catch{throw Error('Paste valid discovery batch JSON')}
+  if(p.format!=='jobsnob.discovery.v1'||!p.batch_id||!Array.isArray(p.openings)||!p.openings.length||p.openings.length>100)throw Error('Invalid discovery batch; expected jobsnob.discovery.v1 with 1–100 openings');
+  for(const j of p.openings)if(!j.company||!j.title||!j.url||!/^https:\/\//.test(j.url))throw Error('Every opening needs company, title and HTTPS job URL');
+  discoveryReviewed={raw:discoveryIn.value,packet:p,revision:current.revision};
+  discoveryPreview.textContent=p.openings.map((j,i)=>String(i+1)+'. '+j.company+' — '+j.title+' | '+(j.location||'location unknown')+' | '+j.url).join('\\n')+'\\n\\nAll new records will be pending and unranked. Existing records remain unchanged.';
+  say('Reviewed '+p.openings.length+' discovery leads. Nothing saved yet.');
+ });
+ discoverySave.onclick=()=>operation(async()=>{
+  if(!discoveryReviewed||discoveryReviewed.raw!==discoveryIn.value||discoveryReviewed.revision!==current?.revision||changes.length)throw Error('Discovery batch changed or tracker revision is stale; review again');
+  if(!confirm('Import '+discoveryReviewed.packet.openings.length+' reviewed job leads into your private tracker? New jobs remain pending and unranked.'))return;
+  const p=discoveryReviewed.packet;
+  const payload={kind:'discovery',packet:p,base_revision:current.revision,request_id:'discovery:'+p.batch_id};
+  const r=await fetch('/api/commit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const res=await r.json();if(!r.ok)throw Error(res.error||'Discovery save failed');
+  const fresh=await get();if(fresh.revision<res.revision)throw Error('No verified discovery readback');
+  const outcomes=res.delivery?.outcomes||[];
+  const added=outcomes.filter(o=>o.result==='added_pending').length;
+  for(const item of outcomes.filter(o=>o.result==='added_pending'))if(!fresh.snapshot.openings.some(o=>o.id===item.opening_id))throw Error('Added job not found on live readback');
+  display(fresh);say('Saved and verified '+added+' pending job(s) · '+(outcomes.length-added)+' duplicate/existing · cloud revision '+fresh.revision);
+ });
  reload.onclick=()=>operation(async()=>{if(changes.length&&!confirm('Discard unsaved dashboard changes and reload cloud records?'))return;display(await get())});
  save.onclick=()=>operation(async()=>{if(!changes.length){say('No staged changes to save.');return}if(demoMode||!current||data.revision!==String(current.revision))throw Error('Dashboard revision is not the cloud revision');if(!confirm('Save '+changes.length+' staged changes to this private cloud tracker?'))return;await commit({kind:'patch',patch:{format:'jobsnob-dashboard-patch-v1',base_revision:data.revision,changes}})});
  check.onclick=()=>operation(async()=>{if(changes.length)throw Error('Save staged changes before checking due alerts');if(!confirm('Check hold review dates in your private tracker?'))return;await commit({kind:'check_due'})});
