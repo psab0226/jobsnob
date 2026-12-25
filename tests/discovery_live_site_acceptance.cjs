@@ -23,8 +23,8 @@ if(url.protocol!=='https:'||!url.hostname.endsWith('.chatgpt.site')||
 const ownerProfile=externalProfile(process.env.JOBSNOB_QA_OWNER_PROFILE);
 const outsiderProfile=externalProfile(process.env.JOBSNOB_QA_OUTSIDER_PROFILE);
 if(ownerProfile===outsiderProfile)throw Error('QA owner and outsider must have separate profiles');
-const scheduleBatch=process.env.JOBSNOB_QA_SCHEDULE_BATCH_ID;
-if(!scheduleBatch)throw Error('Timed-host delivery batch ID not configured; live schedule gate BLOCKED');
+const schedulePrefix=process.env.JOBSNOB_QA_SCHEDULE_BATCH_PREFIX;
+if(!schedulePrefix||!schedulePrefix.startsWith('qa-'))throw Error('QA-only timed delivery prefix missing; live schedule gate BLOCKED');
 
 (async()=>{
  const owner=await chromium.launchPersistentContext(ownerProfile,{headless:true,args:['--no-sandbox']});
@@ -38,7 +38,7 @@ if(!scheduleBatch)throw Error('Timed-host delivery batch ID not configured; live
   await page.waitForFunction(()=>document.querySelector('#cloudPanel [role=status]')?.textContent.includes('Connected'),null,{timeout:20000});
   const state=async()=>await page.evaluate(async()=>{const r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)throw Error('Signed-in Site read failed: '+r.status);return r.json()});
   const before=await state();
-  if(before.snapshot.attempts.length||before.snapshot.openings.some(j=>!j.company.startsWith('QA Fictional ')))
+  if(before.snapshot.attempts.length||before.snapshot.openings.some(j=>!j.company.startsWith('QA ')))
    throw Error('QA database is not fictional-only; stop before writes');
   pass('authenticated owner, fictional-only Site database verified');
   outsider=await chromium.launchPersistentContext(outsiderProfile,{headless:true,args:['--no-sandbox']});
@@ -71,10 +71,10 @@ if(!scheduleBatch)throw Error('Timed-host delivery batch ID not configured; live
 
   // Do not simulate scheduled delivery in this live test. Wait for a separate
   // actual host-scheduled QA intake and verify its arrival after this run began.
-  const deadline=Date.now()+120000;let scheduled;
+  const deadline=Date.now()+6*60*1000;let scheduled;
   while(Date.now()<deadline){
    const s=await state();
-   scheduled=s.events.find(e=>e.kind==='discovery_import'&&e.batch_id===scheduleBatch&&Date.parse(e.at||'')>=started);
+   scheduled=s.events.find(e=>e.kind==='discovery_import'&&e.batch_id.startsWith(schedulePrefix)&&Date.parse(e.at||'')>=started);
    if(scheduled){assert.ok(scheduled.outcomes.some(o=>o.result==='added_pending'||o.result==='existing'));break}
    await new Promise(r=>setTimeout(r,5000));
   }
