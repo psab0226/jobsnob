@@ -44,7 +44,12 @@ if(!schedulePrefix||!schedulePrefix.startsWith('qa-'))throw Error('QA-only timed
   outsider=await chromium.launchPersistentContext(outsiderProfile,{headless:true,args:['--no-sandbox']});
   const outsiderPage=outsider.pages()[0]||await outsider.newPage();
   const outsiderResult=await outsiderPage.goto(site+'api/state',{waitUntil:'domcontentloaded',timeout:30000});
-  if(outsiderResult.status()===200)throw Error('Owner-only Site leaked a 200 response to outsider QA identity');
+  if(outsiderResult.status()===200){
+   const type=outsiderResult.headers()['content-type']||'';
+   if(type.includes('json')||outsiderPage.url().startsWith(site))
+    throw Error('QA outsider got a potentially accessible Site state response');
+   // A redirect to the provider login page returning HTML 200 is an access denial.
+  }
   pass('different signed-in identity cannot access owner-only Site');
 
   const id=randomUUID();
