@@ -45,3 +45,7 @@ Preview input: `rows, known_ids, selected_channels, coverage`. Each row has post
 ## Acceptance
 
 Record exact capability evidence and dates privately. Only claim the paths that were actually tested. Account sign-in, availability, live reads, profile reconciliation, new-user onboarding, duplicate prevention, approvals and handoffs are separate tests. A release candidate is not a release until the automated suite and applicable live gates pass.
+
+## Verify discovery can reach this applicant's tracker
+
+During new and returning user readiness, perform an owner-scoped discovery-to-tracker delivery check following [Discovery → tracker delivery](Discovery_Tracker_Delivery.md) before advertising automated sourcing. The project starter or GitHub repository is not the database. Confirm the designated live tracker identity and revision, an authorized intake adapter, and whether the discovery runtime can deliver a batch to the refresh writer. If any check fails, label **Blocked, not saved**, preserve reviewable leads privately where supported, and keep automatic feed disabled. Do not create or replace a tracker, reuse another user's Site or claim automatic synchronization from documentation alone.
