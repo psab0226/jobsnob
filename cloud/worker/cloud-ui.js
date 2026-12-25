@@ -43,7 +43,7 @@
   if(p.format!=='jobsnob.discovery.v1'||!p.batch_id||!Array.isArray(p.openings)||!p.openings.length||p.openings.length>100)throw Error('Invalid discovery batch; expected jobsnob.discovery.v1 with 1–100 openings');
   for(const j of p.openings)if(!j.company||!j.title||!j.url||!/^https:\/\//.test(j.url))throw Error('Every opening needs company, title and HTTPS job URL');
   discoveryReviewed={raw:discoveryIn.value,packet:p,revision:current.revision};
-  discoveryPreview.textContent=p.openings.map((j,i)=>String(i+1)+'. '+j.company+' — '+j.title+' | '+(j.location||'location unknown')+' | '+j.url).join('\\n')+'\\n\\nAll new records will be pending and unranked. Existing records remain unchanged.';
+  discoveryPreview.textContent=p.openings.map((j,i)=>String(i+1)+'. '+j.company+' — '+j.title+' | '+(j.location||'location unknown')+' | '+j.url).join('\n')+'\n\nAll new records will be pending and unranked. Existing records remain unchanged.';
   say('Reviewed '+p.openings.length+' discovery leads. Nothing saved yet.');
  });
  discoverySave.onclick=()=>operation(async()=>{
