@@ -32,7 +32,7 @@ const discovery={format:'jobsnob.discovery.v1',batch_id:'fictional-first',create
  {company:'New Robotics',title:'Forward Deployed PM',location:'Singapore',req_id:'R-1',url:'https://robotics.example.org/jobs/r1?utm_source=test'}]};
 const discoveryReq={kind:'discovery',base_revision:freshBefore.revision,request_id:'discovery:fictional-first',packet:discovery};
 const imported=await request('/api/commit',discoveryReq);assert.equal(imported.status,201);
-const delivery=(await imported.json()).delivery;assert.equal(delivery.outcomes.filter(x=>x.result==='added_pending').length,1);assert.equal(delivery.outcomes.filter(x=>x.result==='possible_duplicate').length,1);
+const delivery=(await imported.json()).delivery;assert.ok(!Number.isNaN(Date.parse(delivery.at)),'Discovery event needs server commit timestamp');assert.equal(delivery.outcomes.filter(x=>x.result==='added_pending').length,1);assert.equal(delivery.outcomes.filter(x=>x.result==='possible_duplicate').length,1);
 assert.equal(delivery.outcomes.filter(x=>x.result==='duplicate_in_batch').length,1);
 let withLeads=await state('qa-a');assert.equal(withLeads.snapshot.attempts.length,beforeHistory);
 assert.equal(withLeads.snapshot.openings.find(j=>j.company==='New Robotics').state,'pending');
