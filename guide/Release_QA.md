@@ -1,23 +1,31 @@
-# Release gates
+# JobSnob local-first release acceptance
 
-Run from a full version-controlled checkout of the candidate commit. No test may use real applicant records. `python -B tools/release_qa.py` is the repeatable automated gate; it creates a disposable external profile for existing local tests, runs startup/source unit and regression tests, the existing local setup and storage/shortlist regressions, and cloud integration tests/build and a stub-DOM questionnaire/dashboard regression. For the required real-browser gate install Playwright 1.62.1 and its Chromium browser in a test environment, then run the same command with `--browser` (CI does this automatically). A blocked browser is not a pass. Fail missing prerequisites and nonzero exits. Required: Python 3.10+, SQLite 3.38+ and Node 24+. Install documented dependencies in a project test environment before running. Use a clean checkout.
+Run from the exact candidate commit in a disposable checkout with **fictional records only**. No private applicant files, Gmail messages, access tokens or browser profiles may enter CI.
 
-| Gate | Coverage | Evidence required |
-|---|---|---|
-| Release discovery | Numeric versions, stable-only metadata, exact release note link, unavailable/offline handling, no automatic upgrades | Automated unit tests plus real public endpoint read |
-| Unit | Startup routing, profile ownership, missing answers, opt-in, login, alerts, scope, coverage, identity conflicts | Automated test output |
-| Regression | Existing local setup, approvals, intake, records, scoring, holds, notifications, shortlisting, storage, LinkedIn reconciliation, PDF where installed | Automated test output and dependency readiness |
-| Cloud integration | Owner isolation, auth, revision conflicts, readback, idempotency, history, eligibility, notices | Automated cloud test and successful build |
-| UI regression | Questionnaire navigation/export, desktop/mobile dashboard filter/search/stage, legacy link compatibility | Automated DOM logic test plus real-browser responsive checks on candidate source; record failures |
-| New user live | Fresh private chat, offer questionnaire, select manual or LinkedIn, missing-login/alerts prompts, no duplicate tracker, profile confirmation, one posting | Observed UI and revisions on isolated fictional account/data |
-| Returning user live | Existing owner-approved private profile, revision-verified tracker, skip known questions, resume queue, fail closed if unavailable | Read-only profile and tracker check; redact private details |
-| Discovery and email readiness | Existing feed, alerts/search/hybrid, manual only, opt-in authentication, outcome matching, source and schedule failure | Fictional fixture and browser tests; optional real-provider access verified only with user permission |
-| Scheduled delivery | Actual permitted scheduled read, successful run and delivery, no writes, disable temporary task | Host receipt and run evidence; a configured schedule alone is not a pass |
-| LinkedIn live | Chosen source, verified owner login, existing alert query, recommendations, Saved coverage, preference conflicts, exact posting IDs, duplicate check, pending incomplete JD | Read-only real account tests only with owner permission; no settings changes |
-| E2E | One posting full JD, eligibility/duplicate checks, independent review (if supported), staged proposal, approved test commit and readback on fictional tracker, handoff to fresh chat/host | Actual evidence for each stage; never simulate reviewer or submit an application |
+## Mandatory automated gate
 
-For every release record the candidate hash/tag, commands, pass/fail/blocked by test, evidence, and remediation. All applicable core gates must pass before release. With explicit release-owner approval, optional real LinkedIn and email provider tests may be deferred and accurately identified as not live-verified; do not imply readiness for an untested user account. A temporary scheduler quota failure or missing timed dispatch/delivery is blocked, not a pass. With explicit release-owner approval, the optional scheduled-delivery gate may be deferred when a host limitation is documented and manual intake remains available; mark the actual timed gate blocked and never claim autonomous readiness. Record all three known limitations in the current release notes and README. For a stable documented LinkedIn provider count discrepancy, record visible reconciliation and partial provider coverage separately; do not fail the release solely for hidden or draft postings if all accessible IDs reconcile and no checkpoint or outcome was invented. For the known ChatGPT project-only memory limitation, test the fallback without claiming a live cloud pass; full new-user cloud provisioning was verified in a private default-memory project. Record tool availability and do not switch memory or storage without confirmation. Blocked/unavailable is not PASS. Do not use private data in CI or public logs. Use a release candidate tag locally until the user authorizes publishing; no public tag or release before acceptance. Re-run automated gates after every change.
+Run `python -B tools/release_qa.py --browser` with Python 3.10+, Node 24+, SQLite 3.38+, and the documented PDF and Playwright prerequisites. The existing GitHub Actions workflow runs this suite on pull requests.
 
-## Simplified local/project release scope
+- Startup/new and returning user: profile continuity, missing answers, source choices and no unintended second tracker.
+- Source intake, job duplicate matching, approval/status safeguards, holds and applications.
+- Local SQLite storage/backup integrity and private path safety.
+- JD and résumé evidence constraints, independent-review capability checks and failure states.
+- Optional Gmail/LinkedIn/schedule **simulation only**; a real integration requires separately authorized live host evidence.
+- Dashboard browser behavior at mobile/tablet/desktop widths, safe HTML, search/filter, status staging, and patch/export continuity.
+- PDF layout/integrity tests where included in the existing suite. Missing dependencies remain blocked, not passed.
 
-For the core JobSnob project, gate changes on the existing fictional local tests and browser dashboard regression (`python -B tools/release_qa.py --browser`). Add contract checks for source intake, database/portable status labeling, application history, Gmail outcome ambiguity and learning from user-declined opportunities. A separate authenticated Sites deployment, private D1, self-hosted QA runner or timed cloud import is **not required** for a local/project-only release. Those are optional hosted features, and must not be advertised as supported without their own successful acceptance. When verifying a real connected Gmail/LinkedIn or scheduler, distinguish capability/readiness from integration simulation. Any release needs the normal local regression and documented unresolved feature-specific limitations; never imply that simulated host access is live.
+## Scope boundary
+
+No hosted Site, D1 database, self-hosted QA runner or server integration is part of this local-first release. Legacy cloud-specific tests are not required after the cloud implementation is removed. Historical QA notes remain available as history; do not read a previous version's cloud acceptance as a promise in the current distribution.
+
+**An isolated simulated integration is not a live Gmail, LinkedIn or ChatGPT scheduler test.** If those integrations are unavailable, keep them opt-in and label them unverified, without blocking the user's manual project workflow. The project must never invent an independent reviewer outcome or a database save.
+
+## Release checklist
+
+1. Verify current branch, source versions and full change list.
+2. Run automated suite and browser/PDF checks on fictional data; inspect errors and regressions.
+3. Check all README/starter/overview/user-guide links and copy to ensure no mandatory hosting or misleading persistence claims.
+4. Run a private fresh-chat new-user and returning-user workflow where supported; missing host capability is explicitly blocked, not passed.
+5. Preserve prior stable releases and their notes for rollback. Do not publish new stable artifacts without release-specific approval. Merge only after the appropriate code gates pass.
+
+The current public GitHub repository is reusable code and instructions. No user's personal Job Apps database or external integrations should be changed during repository QA.
