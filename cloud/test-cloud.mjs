@@ -37,7 +37,12 @@ assert.equal(delivery.outcomes.filter(x=>x.result==='duplicate_in_batch').length
 let withLeads=await state('qa-a');assert.equal(withLeads.snapshot.attempts.length,beforeHistory);
 assert.equal(withLeads.snapshot.openings.find(j=>j.company==='New Robotics').state,'pending');
 assert.equal(withLeads.snapshot.openings.find(j=>j.company==='New Robotics').priority,null);
-assert.equal((await request('/api/commit',discoveryReq)).status,200);
+const replayResponse=await request('/api/commit',discoveryReq);assert.equal(replayResponse.status,200);
+const replayReceipt=await replayResponse.json();assert.equal(replayReceipt.replayed,true);
+assert.equal(replayReceipt.revision,withLeads.revision);assert.deepEqual(replayReceipt.delivery,delivery);
+assert.deepEqual(await state('qa-a'),withLeads);
+assert.equal((await request('/api/commit',{...discoveryReq,base_revision:withLeads.revision})).status,409);
+assert.equal((await request('/api/commit',{...discoveryReq,packet:{...discovery,openings:[{...discovery.openings[0],title:'Edited'}]}})).status,409);
 assert.equal((await state('qa-b')).revision,0);
 const nextPacket={...discovery,batch_id:'fictional-repeat',openings:[discovery.openings[1]]};
 const repeat=await request('/api/commit',{kind:'discovery',base_revision:withLeads.revision,request_id:'discovery:fictional-repeat',packet:nextPacket});
@@ -47,3 +52,17 @@ assert.equal((await request('/api/commit',{kind:'discovery',base_revision:withLe
 assert.equal((await request('/api/commit',{kind:'discovery',base_revision:nowState.revision,request_id:'invalid-lead',packet:{...discovery,openings:[{company:'X',title:'PM',url:'http://example.org'}]}})).status,400);
 assert.equal((await state('qa-a')).snapshot.attempts.length,beforeHistory);
 console.log('PASS: discovery import readback, pending/unranked, duplicate batch, owner separation, idempotency, stale revision, bad URLs, and preserved applications');
+
+// A delayed exact retry recovers the original receipt after unrelated commits.
+const delayed=await request('/api/commit',discoveryReq);
+assert.equal(delayed.status,200);assert.deepEqual((await delayed.json()).delivery,delivery);
+assert.deepEqual(await state('qa-a'),nowState);
+// Two identical in-flight requests get a single committed revision and the same receipt.
+const racePacket={...discovery,batch_id:'fictional-race',openings:[{company:'Race',title:'PM',url:'https://example.org/race'}]};
+const raceBody={kind:'discovery',base_revision:nowState.revision,request_id:'discovery:fictional-race',packet:racePacket};
+const race=await Promise.all([request('/api/commit',raceBody),request('/api/commit',raceBody)]);
+assert.deepEqual(race.map(r=>r.status).sort(),[200,201]);
+const receipts=await Promise.all(race.map(r=>r.json()));assert.deepEqual(receipts[0].delivery,receipts[1].delivery);
+assert.equal((await state('qa-a')).revision,nowState.revision+1);
+assert.equal((await state('qa-a')).snapshot.openings.filter(j=>j.company==='Race').length,1);
+console.log('PASS: full discovery replay receipt, delayed retry, changed-payload conflict, concurrent identical retry');
