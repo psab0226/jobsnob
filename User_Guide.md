@@ -10,6 +10,10 @@ Start by pasting a posting or follow the new/returning user [initialization flow
 
 > **Already using JobSnob?** Keep your old folder intact. Read the [upgrade instructions](guide/Upgrade.md) before running setup in the new folder.
 
+## Start with a private project, not a server
+
+For most users, the quickest route is to create a private ChatGPT or Claude project, attach [JobSnob_ChatGPT.md](JobSnob_ChatGPT.md), and ask JobSnob to evaluate one job. JobSnob guides sourcing, screening, salary and company research, dashboard decisions, resume drafting/review, and optional Gmail outcomes. A friend should use their own resume and accounts, never the creator's Job Apps records. To save state across browser chats, export and keep the dated private progress note and dashboard snapshot. A verified local SQLite tracker is the optional persistent no-server route when using Codex or Claude Code. See [the plain-English workflow](guide/Simple_Project_Workflow.md). The chat dashboard does not itself guarantee automatic cross-chat synchronization.
+
 ## 1. Choose where to start
 
 Choose a mode based on how you want to keep your progress.
