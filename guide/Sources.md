@@ -38,3 +38,7 @@ Use public employer postings, permitted feeds or exports, an authorized user-con
 4. Save checkpoints under source.sync.SOURCE in preferences with verified boundary, visible IDs, date of last complete pass, pending checks and coverage gaps. Advance only after successful reads and receipts. Disable duplicate tasks, preserve completed assessments, and keep the same canonical job on source changes.
 
 For LinkedIn Save, Unsave, Applied and Saved checkpoints, follow [LinkedIn reconciliation](LinkedIn.md).
+
+## Delivery guarantee and failure visibility
+
+Every shortlist or discovery output follows [Discovery → tracker delivery](Discovery_Tracker_Delivery.md). Authorized source discovery and authorized tracker storage are separate capabilities. Use a private, provenance-bearing, deduplicable handoff and require the receiving importer to verify the live owner, revision, receipt and readback. Without a verifiable receiver, say **Blocked, not saved** even if links were found. A provisional lead is unranked until all mandatory checks and independent review pass; never silently turn a public shortlist into a database record.
