@@ -32,7 +32,7 @@ jobs:
   # configured QA-only runner can access preauthenticated *fictional* identities.
   # Untrusted fork PRs never receive the live Site test environment.
   live-site-acceptance:
-    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login == 'psab0226' }}
+    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login == 'psab0226' && vars.JOBSNOB_QA_RUNNER_READY == 'true' }}
     needs: regression
     runs-on: [self-hosted, Linux, jobsnob-qa]
     environment: jobsnob-isolated-qa
