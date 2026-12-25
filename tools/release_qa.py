@@ -37,6 +37,7 @@ def main():
         assert (ROOT/"VERSION").read_text().strip() in (cloud/"dist"/"server"/"index.js").read_text()
         if args.browser:
             run(["node","tests/test_browser.cjs"],ROOT,env)
+            run(["node","tests/discovery_cloud_e2e.cjs"],ROOT,env)
             run(["node","tests/discovery_onboarding_acceptance.cjs"],ROOT,{**env,"JOBSNOB_TEST_PYTHON":py})
         else:
             print("REAL BROWSER GATE NOT RUN — use --browser before release")
