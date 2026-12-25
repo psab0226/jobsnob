@@ -15,7 +15,7 @@ JobSnob is a reusable job-search workflow for a **private ChatGPT or Claude proj
 | Product Operations | 7/10 | 8/10 | Review next |
 | Delivery Lead | 9/10 | 5/10 | Hold |
 
-Illustrative data only. Real rankings require full job descriptions, evidence, mandatory-criteria checks and salary/company research.
+Illustrative data only. Real rankings require full job descriptions, evidence, mandatory-criteria checks and salary/company research. Provisional rankings are useful before independent review; verified rankings are distinct. Try the [worked example](Examples/Applicant_Journey.md).
 
 ### What JobSnob does
 
@@ -28,6 +28,6 @@ Illustrative data only. Real rankings require full job descriptions, evidence, m
 
 ### Privacy and persistence
 
-A browser chat exports a **private dated progress note and dashboard snapshot**; it does not automatically synchronize to other conversations. For optional persistent local tracking and PDF tools, use the same owner-specific SQLite folder with Codex or Claude Code. No hosted service or ChatGPT Sites setup is needed for core functionality.
+A browser chat exports **one private current progress JSON**; it does not automatically synchronize to other conversations. For optional persistent local tracking and PDF tools, use the same owner-specific SQLite folder with Codex or Claude Code. No hosted service or ChatGPT Sites setup is needed for core functionality.
 
 Start by adding [JobSnob_Simple_Start.md](JobSnob_Simple_Start.md) to a private project and providing a resume or first job posting. Never copy another person's job history into the public repository.

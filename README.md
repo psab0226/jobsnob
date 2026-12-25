@@ -15,6 +15,12 @@ JobSnob is a reusable **ChatGPT or Claude job-search project**, not a hosted Saa
 
 If a browser displays source code, save the file with a `.html` extension and open that saved file. The GitHub-rendered [text overview](JobSnob_Overview.md) is an alternative when downloads are unavailable.
 
+### Why JobSnob instead of another job-search tool?
+
+If you mainly want a job board, autofill or a synchronized application tracker, dedicated tools such as Simplify or self-hosted JobOps may be a better fit. JobSnob is designed for a different question: **is this job worth pursuing for my particular career?** It separates proven qualification from career direction, makes trade-offs visible, and learns (with approval) from why you actually pass on opportunities. It uses the assistant you already have and your own evidence rather than requiring a new service.
+
+No separate JobSnob fee; your AI provider's plan, usage limits, tools and optional external services determine availability and cost. There is no claim that JobSnob produces better hiring outcomes without a real comparison.
+
 ### What it does
 
 1. **Understand the candidate.** Restore their private history or ask only missing questions about experience, goals, pay, location, visas, work-life balance and dealbreakers.
@@ -35,8 +41,10 @@ For advanced workflows, add [JobSnob_ChatGPT.md](JobSnob_ChatGPT.md) and follow 
 
 | Mode | Persistence | Requirement |
 | --- | --- | --- |
-| **ChatGPT or Claude project** | Private dated progress note and exportable dashboard snapshot | User retains the export. **No automatic database synchronization across chats or assistants.** |
+| **ChatGPT or Claude project** | One private current progress JSON (with optional human-readable summary) | User retains the export. **No automatic database synchronization across chats or assistants.** |
 | **Local Codex or Claude Code** | One SQLite tracker, verified reads and writes | User grants the assistant access to the same private local folder. |
+
+Use [the worked fictional example](Examples/Applicant_Journey.md) to try the workflow before using real data. The dashboard opens a private JSON file and **Save progress** downloads one portable file with decisions; attach it to your private project or keep it locally.
 
 A dashboard displayed in chat is **not** proof of a database write. Every workflow explicitly says **Saved and verified**, **Exported, not synced**, or **Not saved**. Scheduling is optional and needs a verified run plus a storage handoff before claiming jobs appear in a dashboard.
 

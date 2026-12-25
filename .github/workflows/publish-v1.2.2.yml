@@ -1,0 +1,55 @@
+name: Publish JobSnob 1.2.2
+
+# One-time, opt-in release: only the v1.2.2 release note change merged to main
+# can start this workflow. No personal tracker data is ever read.
+on:
+  push:
+    branches: [main]
+    paths:
+      - RELEASE_NOTES_1.2.2.md
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jobsnob-release-v1.2.2
+  cancel-in-progress: false
+
+jobs:
+  verify-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate release version and notes
+        run: |
+          test "$(cat VERSION)" = "1.2.2"
+          test -s RELEASE_NOTES_1.2.2.md
+          test -s JobSnob_Simple_Start.md
+          test ! -e cloud/worker/api.mjs
+          if gh release view v1.2.2 >/dev/null 2>&1; then
+            echo "::error::v1.2.2 already exists; refuse a duplicate release"
+            exit 1
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python -m pip install -r requirements.txt
+      - run: npm install --prefix tests --no-save --package-lock=false playwright@1.62.1
+      - run: node tests/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Verify local and browser acceptance
+        run: python -B tools/release_qa.py --browser
+      - name: Publish stable GitHub release from verified main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.2.2 \
+            --target "$GITHUB_SHA" \
+            --title "JobSnob 1.2.2 — Better career decisions and simpler local progress" \
+            --notes-file RELEASE_NOTES_1.2.2.md \
+            --latest
+          gh release view v1.2.2 --json tagName,url,isDraft,isPrerelease
