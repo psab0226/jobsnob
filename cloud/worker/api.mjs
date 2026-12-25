@@ -28,9 +28,9 @@ function validateSnapshot(s){
  return s;
 }
 
-const httpsUrl=x=>{try{const u=new URL(x);return u.protocol==='https:'&&!u.username&&!u.password&&u.hostname.length>3&&!/^(localhost|127\\.|10\\.|192\\.168\\.)/.test(u.hostname)}catch{return false}};
-const canonicalUrl=x=>{const u=new URL(x);u.hash='';for(const k of [...u.searchParams.keys()])if(/^(utm_|fbclid|gclid)/i.test(k))u.searchParams.delete(k);return u.href.replace(/\\/$/,'')};
-const norm=x=>x.trim().toLowerCase().replace(/\\s+/g,' ');
+const httpsUrl=x=>{try{const u=new URL(x);return u.protocol==='https:'&&!u.username&&!u.password&&u.hostname.length>3&&!/^(localhost|127\.|10\.|192\.168\.)/.test(u.hostname)}catch{return false}};
+const canonicalUrl=x=>{const u=new URL(x);u.hash='';for(const k of [...u.searchParams.keys()])if(/^(utm_|fbclid|gclid)/i.test(k))u.searchParams.delete(k);return u.href.replace(/\/$/,'')};
+const norm=x=>x.trim().toLowerCase().replace(/\s+/g,' ');
 const leadId=x=>{let h=2166136261;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)}return 'lead:'+((h>>>0).toString(36))};
 function validateDiscovery(p){
  requireThat(p&&p.format==='jobsnob.discovery.v1'&&ID(p.batch_id)&&STAMP(p.created_at)&&Array.isArray(p.openings)&&p.openings.length>0&&p.openings.length<=100,'Invalid discovery packet');
