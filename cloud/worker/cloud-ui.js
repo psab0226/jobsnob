@@ -50,14 +50,20 @@
   if(!discoveryReviewed||discoveryReviewed.raw!==discoveryIn.value||discoveryReviewed.revision!==current?.revision||changes.length)throw Error('Discovery batch changed or tracker revision is stale; review again');
   if(!confirm('Import '+discoveryReviewed.packet.openings.length+' reviewed job leads into your private tracker? New jobs remain pending and unranked.'))return;
   const p=discoveryReviewed.packet;
-  const payload={kind:'discovery',packet:p,base_revision:current.revision,request_id:'discovery:'+p.batch_id};
+  // An already committed batch must replay the exact original request, not a new base revision.
+  const prior=(current.events||[]).find(e=>e.kind==='discovery_import'&&e.batch_id===p.batch_id);
+  const payload={kind:'discovery',packet:p,base_revision:prior?prior.revision-1:current.revision,request_id:'discovery:'+p.batch_id};
   const r=await fetch('/api/commit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   const res=await r.json();if(!r.ok)throw Error(res.error||'Discovery save failed');
   const fresh=await get();if(fresh.revision<res.revision)throw Error('No verified discovery readback');
-  const outcomes=res.delivery?.outcomes||[];
+  const event=res.delivery;
+  if(!event||event.kind!=='discovery_import'||event.batch_id!==p.batch_id||event.revision!==res.revision||!Array.isArray(event.outcomes)||event.outcomes.length!==p.openings.length)throw Error('Missing or invalid discovery receipt');
+  const savedEvent=(fresh.events||[]).find(e=>e.kind==='discovery_import'&&e.batch_id===p.batch_id&&e.revision===res.revision);
+  if(!savedEvent||JSON.stringify(savedEvent)!==JSON.stringify(event))throw Error('Discovery receipt not confirmed in live history');
+  const outcomes=event.outcomes;
   const added=outcomes.filter(o=>o.result==='added_pending').length;
-  for(const item of outcomes.filter(o=>o.result==='added_pending'))if(!fresh.snapshot.openings.some(o=>o.id===item.opening_id))throw Error('Added job not found on live readback');
-  display(fresh);say('Saved and verified '+added+' pending job(s) · '+(outcomes.length-added)+' duplicate/existing · cloud revision '+fresh.revision);
+  for(const item of outcomes.filter(o=>o.opening_id))if(!fresh.snapshot.openings.some(o=>o.id===item.opening_id))throw Error('Receipt opening not found on live readback');
+  display(fresh);say((res.replayed?'Recovered original receipt; no new write · ':'Saved and verified ')+added+' pending job(s) · '+(outcomes.length-added)+' duplicate/existing · receipt revision '+res.revision+' · cloud revision '+fresh.revision);
  });
  reload.onclick=()=>operation(async()=>{if(changes.length&&!confirm('Discard unsaved dashboard changes and reload cloud records?'))return;display(await get())});
  save.onclick=()=>operation(async()=>{if(!changes.length){say('No staged changes to save.');return}if(demoMode||!current||data.revision!==String(current.revision))throw Error('Dashboard revision is not the cloud revision');if(!confirm('Save '+changes.length+' staged changes to this private cloud tracker?'))return;await commit({kind:'patch',patch:{format:'jobsnob-dashboard-patch-v1',base_revision:data.revision,changes}})});
