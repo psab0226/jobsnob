@@ -27,6 +27,42 @@ function validateSnapshot(s){
  if(s.timezone!==undefined){requireThat(STR(s.timezone,100),'Invalid timezone');try{new Intl.DateTimeFormat('en-US',{timeZone:s.timezone}).format()}catch{throw new Error('Invalid timezone')}}
  return s;
 }
+
+const httpsUrl=x=>{try{const u=new URL(x);return u.protocol==='https:'&&!u.username&&!u.password&&u.hostname.length>3&&!/^(localhost|127\\.|10\\.|192\\.168\\.)/.test(u.hostname)}catch{return false}};
+const canonicalUrl=x=>{const u=new URL(x);u.hash='';for(const k of [...u.searchParams.keys()])if(/^(utm_|fbclid|gclid)/i.test(k))u.searchParams.delete(k);return u.href.replace(/\\/$/,'')};
+const norm=x=>x.trim().toLowerCase().replace(/\\s+/g,' ');
+const leadId=x=>{let h=2166136261;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)}return 'lead:'+((h>>>0).toString(36))};
+function validateDiscovery(p){
+ requireThat(p&&p.format==='jobsnob.discovery.v1'&&ID(p.batch_id)&&STAMP(p.created_at)&&Array.isArray(p.openings)&&p.openings.length>0&&p.openings.length<=100,'Invalid discovery packet');
+ for(const j of p.openings){
+  requireThat(j&&ID(j.company)&&ID(j.title)&&STR(j.location||'',250)&&httpsUrl(j.url),'Invalid discovery opening');
+  requireThat(j.req_id===undefined||j.req_id===null||STR(j.req_id,250),'Invalid requisition');
+  requireThat(j.description_summary===undefined||j.description_summary===null||STR(j.description_summary,6000),'Description too long');
+  requireThat(j.assessment_state===undefined||['unreviewed','provisional','independently_reviewed'].includes(j.assessment_state),'Invalid assessment state');
+ }
+ return p;
+}
+function importDiscovery(s,p,events){
+ validateDiscovery(p);
+ const outcomes=[],seen=new Set();
+ for(const j of p.openings){
+  const company=norm(j.company),req=(j.req_id||'').trim(),url=canonicalUrl(j.url);
+  const key=company+'|'+(req?'req:'+norm(req):'url:'+url);
+  if(seen.has(key)){outcomes.push({url:j.url,result:'duplicate_in_batch'});continue}
+  seen.add(key);
+  const same=s.openings.find(o=>norm(o.company)===company&&(
+    (req&&o.req_id&&norm(o.req_id)===norm(req))||
+    (o.source_url&&canonicalUrl(o.source_url)===url)
+  ));
+  if(same){outcomes.push({url:j.url,result:'existing',opening_id:same.id});continue}
+  const id=leadId(key);
+  requireThat(!s.openings.some(o=>o.id===id),'Lead ID collision; manual reconciliation required');
+  const opening={id,company:j.company,role:j.title,location:j.location||'',state:'pending',eligibility:'unclear',fit:null,career:null,priority:null,reason:'Discovery lead; eligibility and independent review pending',next_action:'Review full posting and verify requirements',updated:p.created_at.slice(0,10),source_url:url,req_id:req||null,description_summary:j.description_summary||'',discovery_batch:p.batch_id};
+  s.openings.push(opening);outcomes.push({url:j.url,result:'added_pending',opening_id:id});
+ }
+ events.push({kind:'discovery_import',batch_id:p.batch_id,outcomes});
+}
+
 function day(s,now=new Date()){let p=new Intl.DateTimeFormat('en-CA',{timeZone:s.timezone||'UTC',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);const get=t=>p.find(x=>x.type===t).value;return get('year')+'-'+get('month')+'-'+get('day')}
 function empty(){return {snapshot:{format:'jobsnob-dashboard-v1',revision:'0',as_of:'',coverage:'complete',openings:[],attempts:[],notices:[],favorites:[],timezone:'UTC'},note:'',events:[]}}
 function notice(s,id,j,kind,label,reason,date,due){if(!find(s.notices,id))s.notices.push({id,opening_id:j.id,kind,label,reason:reason||'',date,read:false,decision:null,ended:false,...(due?{due}:{})})}
@@ -54,6 +90,8 @@ function transition(cur,body,rev,at){
   for(const a of s.attempts){let n=find(incoming.attempts,a.id);requireThat(n&&equal(n,a),'Existing attempts must be preserved; use status changes.')}
   for(const n of s.notices){let p=find(incoming.notices,n.id);requireThat(p&&equal(p,n),'Existing notices must be preserved; use notification actions.')}
   next.snapshot=incoming;next.note=body.note;events.push({kind:'snapshot_import',at});
+ }else if(body.kind==='discovery'){
+  importDiscovery(s,body.packet,events);
  }else if(body.kind==='patch'){
   const p=body.patch;requireThat(p&&p.format==='jobsnob-dashboard-patch-v1'&&p.base_revision===String(rev)&&Array.isArray(p.changes)&&p.changes.length>0&&p.changes.length<=100,'Invalid or stale change patch');
   for(const e of p.changes){const j=find(s.openings,e.opening_id);requireThat(j,'Unknown opening');
@@ -92,7 +130,7 @@ async function handle(request,env,html){
   const sql='INSERT OR IGNORE INTO tracker_versions(owner,revision,request_id,request_hash,body,created_at) SELECT ?,?,?,?,?,? WHERE COALESCE((SELECT MAX(revision) FROM tracker_versions WHERE owner=?),0)=?';
   const result=await env.DB.prepare(sql).bind(owner,rev+1,body.request_id,hash,JSON.stringify(next),new Date().toISOString(),owner,rev).run();
   if(result.meta?.changes!==1){const rr=await latest();return json({error:'Concurrent change; reload and reconcile',revision:rr?.revision||0},409)}
-  return json({ok:true,revision:rev+1},201);
+  return json({ok:true,revision:rev+1,...(body.kind==='discovery'?{delivery:next.events[next.events.length-1]}:{})},201);
  }catch(e){return json({error:'Database operation failed; reload before retrying.'},500)}
 }
 export {validateSnapshot,transition,empty,handle};
