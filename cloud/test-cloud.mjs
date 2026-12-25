@@ -81,3 +81,17 @@ assert.equal(winning.status,201);assert.equal(lateRetry.status,200);
 assert.deepEqual((await winning.json()).delivery,(await lateRetry.json()).delivery);
 assert.equal((await state('qa-a')).revision,lateBase+1);
 console.log('PASS: replay recovery when an identical concurrent commit advances the revision before the read');
+
+
+// Atomicity: a valid lead followed by an invalid one must not save the valid lead.
+const atomicBefore=await state('qa-a');
+const atomicPacket={format:'jobsnob.discovery.v1',batch_id:'fictional-atomic',created_at:'2026-12-25T11:30:00Z',
+ openings:[{company:'Atomic Fiction',title:'PM',url:'https://example.org/jobs/atomic-good'},
+           {company:'Atomic Fiction',title:'PM',url:'http://example.org/jobs/atomic-invalid'}]};
+const atomicResponse=await request('/api/commit',{kind:'discovery',base_revision:atomicBefore.revision,request_id:'qa-atomic',
+ packet:atomicPacket});
+assert.equal(atomicResponse.status,400);
+const atomicAfter=await state('qa-a');
+assert.deepEqual(atomicAfter,atomicBefore);
+assert.equal(atomicAfter.snapshot.openings.some(x=>x.company==='Atomic Fiction'),false);
+console.log('PASS: invalid mixed batch is atomic; no partial job write, event or revision bump');
