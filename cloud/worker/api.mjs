@@ -55,6 +55,8 @@ function importDiscovery(s,p,events){
     (o.source_url&&canonicalUrl(o.source_url)===url)
   ));
   if(same){outcomes.push({url:j.url,result:'existing',opening_id:same.id});continue}
+  const uncertain=s.openings.find(o=>norm(o.company)===company&&norm(o.role)===norm(j.title)&&!o.req_id&&!o.source_url);
+  if(uncertain){outcomes.push({url:j.url,result:'possible_duplicate',opening_id:uncertain.id});continue}
   const id=leadId(key);
   requireThat(!s.openings.some(o=>o.id===id),'Lead ID collision; manual reconciliation required');
   const opening={id,company:j.company,role:j.title,location:j.location||'',state:'pending',eligibility:'unclear',fit:null,career:null,priority:null,reason:'Discovery lead; eligibility and independent review pending',next_action:'Review full posting and verify requirements',updated:p.created_at.slice(0,10),source_url:url,req_id:req||null,description_summary:j.description_summary||'',discovery_batch:p.batch_id};
