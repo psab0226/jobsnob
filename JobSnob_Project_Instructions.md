@@ -19,3 +19,7 @@ Known host limitation: ChatGPT project-only memory disabled cloud Work in live Q
 Known provider bug: LinkedIn Saved badge may include drafts and hidden/flagged jobs. Reconcile visible IDs, label remaining coverage partial, do not infer outcomes or advance a complete checkpoint.
 
 Known host limitation: a ChatGPT one-time schedule in 1.2.0 QA did not dispatch or deliver at its due time; Run now only offered inline execution. Do not call a schedule autonomous until an actual timed run and delivery are verified. Offer on-demand/manual intake and report the blocker. Optional live LinkedIn/email acceptance tests remain pending; verify user-specific access before enabling either.
+
+## Discovery delivery is a separate readiness gate
+
+Read [guide/Discovery_Tracker_Delivery.md](guide/Discovery_Tracker_Delivery.md) for every discovered shortlist, scheduled search, existing-agent feed or manual discovery. Verify the existing applicant's designated tracker and authorized intake path separately. Show tracker delivery as **Saved and verified**, **Staged, not saved**, or **Blocked, not saved**, with evidence, receipt/revision for verified saves, and unresolved counts. If tools are unavailable, public research may proceed within permission, but no live ranks or automatic save claims are permitted. Existing legacy trackers must use their verified adapter; never assume they share the JobSnob cloud database. No application, contact, setting or sharing changes are authorized by discovery.
