@@ -46,3 +46,7 @@ Check closure against the exact official listing and look for another active app
 
 See platforms/Hosts.md for the host checklist.
 
+
+## Required discovery-to-dashboard delivery
+
+For every scheduled search or intake, follow [Discovery → tracker delivery](Discovery_Tracker_Delivery.md). Report exactly **Saved and verified**, **Staged, not saved**, **Blocked, not saved**, or **No qualifying openings**. A job mentioned in a task result does not appear in a dashboard automatically. Check an authorized receiving refresh actually obtained each private batch, and verify the live write receipt, revision and readback before claiming delivery. If a scheduled task lacks authenticated tracker access, it must not infer that another task can see its findings or silently create another tracker. No user-specific job data goes into public GitHub.
