@@ -42,7 +42,7 @@ jobs:
       JOBSNOB_QA_SITE_URL: ${{ vars.JOBSNOB_QA_SITE_URL }}
       JOBSNOB_QA_OWNER_PROFILE: ${{ vars.JOBSNOB_QA_OWNER_PROFILE_PATH }}
       JOBSNOB_QA_OUTSIDER_PROFILE: ${{ vars.JOBSNOB_QA_OUTSIDER_PROFILE_PATH }}
-      JOBSNOB_QA_SCHEDULE_BATCH_ID: ${{ vars.JOBSNOB_QA_SCHEDULE_BATCH_ID }}
+      JOBSNOB_QA_SCHEDULE_BATCH_PREFIX: ${{ vars.JOBSNOB_QA_SCHEDULE_BATCH_PREFIX }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
