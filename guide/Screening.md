@@ -2,6 +2,10 @@
 
 One person may have several approved originals or just one. Always use all of them and the confirmed master inventory, including earlier employers. A job description (JD) is evidence about the employer and never a source of facts about the applicant.
 
+## Learn from the user's decisions, not employer rejections
+
+Separate a personal decision to **pass** on a role from an employer's **rejection of an application**. Log personal-pass reason, source, date and exact requisition so the same posting isn't repeatedly recommended, while allowing a later explicit reconsideration. Cluster comparable *verified* personal reasons and propose screening improvements; explain affected examples and require approval before altering eligibility rules, weights or company restrictions. Employer rejection remains application history only: do not infer it is the user's preference or penalize the whole company. See [Simple Project Workflow](Simple_Project_Workflow.md).
+
 ## Before investing time
 
 1. Check current status, all addresses and aliases, employer requisition, posting IDs and alternate URLs, flags, holds, applications and candidate decisions. For ambiguous receipts check the authorized employer history once. Preserve an unresolved possible duplicate outside rankings. A different role at the employer can proceed. A new source cannot reopen the same rejection. Store an explicit personal pass as Rejected in deferred with reason, source and date. Keep employer outcomes in events. Reopen only on new evidence or owner decision. A job update that reopens a decision needs reopen_evidence on the operation.
