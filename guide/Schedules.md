@@ -46,3 +46,7 @@ Check closure against the exact official listing and look for another active app
 
 See platforms/Hosts.md for the host checklist.
 
+
+## Simple-project scheduler policy
+
+Scheduled discovery is an **optional input**, not the source of truth and not a prerequisite to using JobSnob. Reuse an existing task/alert feed first. If none exists, suggest alerts or periodic searches and ask before creating schedules. A task result must reach the user's chosen tracker through a verified authorized importer; absent that connection, present the found roles and export a portable note. Label them **Not saved** or **Exported, not synced**, and do not require an external Sites QA runner. The user may run searches manually without losing the rest of the workflow.
