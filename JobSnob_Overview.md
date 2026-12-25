@@ -3,7 +3,9 @@
 ## Find the **right** next job.
 *Not just the next job.*
 
-[Open the HTML overview](JobSnob_Overview.html) · [Simple starter](JobSnob_Simple_Start.md) · [User guide](User_Guide.md)
+[Download HTML for offline viewing](https://github.com/psab0226/jobsnob/raw/refs/heads/main/JobSnob_Overview.html) · [Simple starter](JobSnob_Simple_Start.md) · [User guide](User_Guide.md)
+
+**Viewing note:** This Markdown page opens directly in GitHub. For the visual HTML overview, download the file and open it in Chrome, Safari, Edge or Firefox. Third-party HTML preview services are not required.
 
 JobSnob is a reusable job-search workflow for a **private ChatGPT or Claude project**. It helps people choose roles that fit where they want their careers to go, not just where they have worked before.
 
