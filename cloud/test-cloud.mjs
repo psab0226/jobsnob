@@ -22,3 +22,28 @@ assert.equal((await request('/api/commit',bad)).status,400);assert.equal((await 
 const good={kind:'patch',base_revision:2,request_id:'notice',patch:{format:'jobsnob-dashboard-patch-v1',base_revision:'2',changes:[{kind:'notice_action',notice_id:notice.id,opening_id:'J2',action:'review',prior_read:false,prior_decision:null,at:new Date().toISOString()}]}};
 assert.equal((await request('/api/commit',good)).status,201);s=await state();assert.equal(s.snapshot.notices.find(n=>n.id===notice.id).decision,'review');assert.equal(s.snapshot.openings.find(x=>x.id==='J2').state,'held');assert.equal(s.note,'Fictional test profile');
 assert.equal(db.prepare('SELECT COUNT(*) AS n FROM tracker_versions').get().n,3);console.log('PASS: owner isolation, auth, origin checks, DB persistence, idempotency, revision conflict, due alerts, submission/outcome, eligibility guard, notice action, history');
+
+
+const freshBefore=await state('qa-a');
+const beforeHistory=freshBefore.snapshot.attempts.length;
+const discovery={format:'jobsnob.discovery.v1',batch_id:'fictional-first',created_at:'2026-12-25T11:00:00Z',openings:[
+ {company:'Example',title:'PM',location:'Europe',url:'https://example.org/jobs/pm'},
+ {company:'New Robotics',title:'Forward Deployed PM',location:'Singapore',req_id:'R-1',url:'https://robotics.example.org/jobs/r1'},
+ {company:'New Robotics',title:'Forward Deployed PM',location:'Singapore',req_id:'R-1',url:'https://robotics.example.org/jobs/r1?utm_source=test'}]};
+const discoveryReq={kind:'discovery',base_revision:freshBefore.revision,request_id:'discovery:fictional-first',packet:discovery};
+const imported=await request('/api/commit',discoveryReq);assert.equal(imported.status,201);
+const delivery=(await imported.json()).delivery;assert.equal(delivery.outcomes.filter(x=>x.result==='added_pending').length,2);
+assert.equal(delivery.outcomes.filter(x=>x.result==='duplicate_in_batch').length,1);
+let withLeads=await state('qa-a');assert.equal(withLeads.snapshot.attempts.length,beforeHistory);
+assert.equal(withLeads.snapshot.openings.find(j=>j.company==='New Robotics').state,'pending');
+assert.equal(withLeads.snapshot.openings.find(j=>j.company==='New Robotics').priority,null);
+assert.equal((await request('/api/commit',discoveryReq)).status,200);
+assert.equal((await state('qa-b')).revision,0);
+const nextPacket={...discovery,batch_id:'fictional-repeat',openings:[discovery.openings[1]]};
+const repeat=await request('/api/commit',{kind:'discovery',base_revision:withLeads.revision,request_id:'discovery:fictional-repeat',packet:nextPacket});
+assert.equal(repeat.status,201);assert.equal((await repeat.json()).delivery.outcomes[0].result,'existing');
+const nowState=await state('qa-a');assert.equal(nowState.snapshot.openings.length,withLeads.snapshot.openings.length);
+assert.equal((await request('/api/commit',{kind:'discovery',base_revision:withLeads.revision,request_id:'old',packet:discovery})).status,409);
+assert.equal((await request('/api/commit',{kind:'discovery',base_revision:nowState.revision,request_id:'invalid-lead',packet:{...discovery,openings:[{company:'X',title:'PM',url:'http://example.org'}]}})).status,400);
+assert.equal((await state('qa-a')).snapshot.attempts.length,beforeHistory);
+console.log('PASS: discovery import readback, pending/unranked, duplicate batch, owner separation, idempotency, stale revision, bad URLs, and preserved applications');
