@@ -120,3 +120,7 @@ The shortlist adapts name matching and weighted scoring from [AI Job Search](htt
 ### Does a shortlist automatically reach my dashboard?
 
 **Only when your actual tracker connection and intake have been verified.** JobSnob separates discovery from storage. A job found in chat is not automatically persisted. Each discovery run reports **Saved and verified**, **Staged, not saved**, or **Blocked, not saved**. An assistant without authenticated access can still give you a reviewable shortlist; it must not claim to have synced it. Existing trackers are reused, not silently migrated or duplicated. See [Discovery → tracker delivery](guide/Discovery_Tracker_Delivery.md) for the handoff, privacy controls and tests. Automatic cross-chat or scheduled synchronization must pass an actual owner-scoped delivery and readback test before it is called ready.
+
+### Automated discovery import readiness
+
+A new discovery importer is being validated in [PR #1](https://github.com/psab0226/jobsnob/pull/1). The code can save reviewed discoveries to the same verified private cloud tracker and provide per-job results, but **automatic scheduled delivery is not a supported claim until real host authentication and timed readback pass**. Isolated browser regression and live Sites testing are separate. See [the acceptance plan](guide/Automated_Discovery_QA.md) and [draft release notes](RELEASE_NOTES_DISCOVERY_QA_DRAFT.md). No change to a user's private tracker occurs merely by opening a release or reading a shortlist.
