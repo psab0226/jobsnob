@@ -139,7 +139,7 @@ async function handle(request,env,html){
   }
   const oldRequest=await findRequest();
   if(oldRequest)return replay(oldRequest);
-  const row=await latest();const rev=row?.revision||0;if(body.base_revision!==rev)return json({error:'Stale revision',revision:rev},409);
+  const row=await latest();const rev=row?.revision||0;if(body.base_revision!==rev){const raced=await findRequest();if(raced)return replay(raced);return json({error:'Stale revision',revision:rev},409)}
   let next;try{next=transition(row?JSON.parse(row.body):empty(),body,rev,new Date().toISOString())}catch(e){return json({error:e.message},400)}
   const sql='INSERT OR IGNORE INTO tracker_versions(owner,revision,request_id,request_hash,body,created_at) SELECT ?,?,?,?,?,? WHERE COALESCE((SELECT MAX(revision) FROM tracker_versions WHERE owner=?),0)=?';
   const result=await env.DB.prepare(sql).bind(owner,rev+1,body.request_id,hash,JSON.stringify(next),new Date().toISOString(),owner,rev).run();
