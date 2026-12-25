@@ -7,13 +7,13 @@ A public repository or project starter is **instructions**, not a connected user
 1. Ask **new or returning** only when unknown. On return, use the person's confirmed previous progress note or verified local tracker; preserve its revision, decisions and applications and skip answered questions.
 2. Ask what work they seek, what makes an opportunity worth considering, main dealbreakers, locations/pay/visas and one achievement or existing résumé. Ask at most three missing questions per turn. Offer the optional questionnaire, but do not require it.
 3. Reuse their existing job alerts, saved postings, searches and scheduled tasks if authorized. If none, offer manual job listings, a suggested alert configuration, or optional searches. Do not automatically create schedules, change account settings or connect LinkedIn/Gmail.
-4. Select storage: **portable progress note** for ordinary ChatGPT/Claude browser use, or the existing verified **local SQLite tracker** for supported Codex/Claude Code. Never provision a hosted Site or competing database.
+4. Select storage: **one current portable progress JSON** for ordinary ChatGPT/Claude browser use, or the existing verified **local SQLite tracker** for supported Codex/Claude Code. Never provision a hosted Site or competing database.
 5. Verify readiness separately for sourcing, tracker/export, employer research, JD review, salary research, independent reviewer, résumé/PDF and application ability. No unavailable capability should be marked passed.
 6. Start with one real full job description, produce a shortlist, show the dashboard or export, and ask for the next decision. Do not apply or contact anyone without exact approval.
 
 ## Returning or switching assistants
 
-Private project memory and local files may be unavailable in a new conversation or another platform. Reattach the latest dated progress note or verified export; compare versions and continue from the last confirmed decision. If the live local tracker cannot be read, avoid claiming current ranks or statuses. Never import a fake snapshot as real.
+Private project memory and local files may be unavailable in a new conversation or another platform. Reattach the latest progress JSON or verified export; compare versions and continue from the last confirmed decision. If the live local tracker cannot be read, avoid claiming current ranks or statuses. Never import a fake snapshot as real.
 
 ## Storage and capability labels
 

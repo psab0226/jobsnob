@@ -2,6 +2,7 @@ from html import escape
 from pathlib import Path
 from decimal import Decimal,ROUND_HALF_UP
 import os,tempfile,notices,policy
+from urllib.parse import urlsplit
 def refresh(d,p):
     revision,stamp=d.execute("select rev,updated from live_state").fetchone()
     def txt(v):
@@ -15,18 +16,26 @@ def refresh(d,p):
     cfg=policy.settings(d)
     parts.append('<p><b>Priority weights</b> · '+txt(' / '.join(str(k)+'%' for k in cfg['ranking']['priority']))+' · Fit / goals / feasibility / pay / urgency. Reviewer fit is diagnostic only.</p>')
     parts.append('<p><b>Enabled sources</b> · '+txt(', '.join(k for k,v in cfg['sources'].items() if v['enabled']))+'</p>')
+    def cell(v,col):
+        if col=='Posting' and isinstance(v,str):
+            try:
+                u=urlsplit(v)
+                if u.scheme in ('http','https') and u.netloc and not any(c.isspace() or c=='\\' for c in v):
+                    return '<a href="'+escape(v,quote=True)+'" target="_blank" rel="noopener noreferrer">Original posting</a>'
+            except ValueError:pass
+        return txt(v)
     def table(title,query,cols,opened=False):
         data=list(d.execute(query))
         parts.append('<details'+(' open' if opened else '')+'><summary>'+title+' &nbsp; '+str(len(data))+'</summary>')
         if data:
             parts.append('<div><table><thead><tr>'+''.join('<th>'+c+'</th>' for c in cols.split('|'))+'</tr></thead><tbody>')
-            for r in data:parts.append('<tr>'+''.join('<td>'+txt(v)+'</td>' for v in r)+'</tr>')
+            for r in data:parts.append('<tr>'+''.join('<td>'+cell(v,c)+'</td>' for v,c in zip(r,cols.split('|')))+'</tr>')
             parts.append('</tbody></table></div>')
         else:parts.append('<p>No records yet.</p>')
         parts.append('</details>')
     for title,q in [('Next jobs','main'),('United States','US'),('India','India')]:
         if q!='main' and q not in policy.settings(d)['ranking']['regions'] and not d.execute('select 1 from next_jobs where queue=?',(q,)).fetchone():continue
-        table(title,"select n.rank,n.job_id,n.company,n.title,n.location,n.fit,n.reviewer,n.career,n.priority,json_extract(s.review,'$.reason'),json_extract(s.review,'$.gap'),n.notes from next_jobs n join scores s on s.id=n.score_id where n.queue='"+q+"' order by rank","Rank|ID|Company|Role|Location|Fit|Reviewer|Goals|Priority|Why|Check first|Notes",q=='main')
+        table(title,"select n.rank,n.job_id,n.company,n.title,n.location,n.req_id,n.url,n.fit,n.reviewer,n.career,n.priority,json_extract(s.review,'$.reason'),json_extract(s.review,'$.gap'),n.notes from next_jobs n join scores s on s.id=n.score_id where n.queue='"+q+"' order by rank","Rank|ID|Company|Role|Location|Requisition|Posting|Experience fit|Reviewer|Career alignment|Priority|Why|Check first|Notes",q=='main')
     if d.execute("select 1 from sqlite_master where type='table' and name='imported_queue'").fetchone():
         table('Imported openings awaiting review',"select i.job_id,i.company,i.title,i.queue,i.priority,i.recheck from imported_queue i join jobs j on j.id=i.job_id where j.state='Pending' order by i.priority desc",'ID|Company|Role|Queue|Prior priority|Next check')
     if d.execute("select 1 from documents where kind='historical_reference'").fetchone():
@@ -34,7 +43,8 @@ def refresh(d,p):
     if any(v['enabled'] and v['kind']=='linkedin' for v in cfg['sources'].values()):
         table('LinkedIn readbacks',"""select json_extract(value,'$.after.observed'),json_extract(value,'$.after.posting_id'),json_extract(value,'$.after.action'),case json_extract(value,'$.verified') when 1 then 'Verified' else 'Check again' end from preferences where name glob 'public.history.linkedin.*' and name not glob 'public.history.linkedin.scan.*' order by 1 desc""",'Observed|Posting|Change|Result')
     table('On hold','select distinct p.company,p.title,h.scope,h.reason,h.review_date,h.review_trigger from job_holds h join pipeline p using(job_id)','Company|Role|Scope|Reason|Review|Trigger')
-    table('Pending and deferred',"select job_id,company,title,location,state,notes from pipeline where (queue in ('deferred','pending') or state='Pending') and state!='Held'",'ID|Company|Role|Location|Status|Notes')
+    table('Pending and deferred',"select job_id,company,title,location,req_id,url,state,notes from pipeline where (queue in ('deferred','pending') or state='Pending') and state!='Held'",'ID|Company|Role|Location|Requisition|Posting|Status|Notes')
+    table('Current application outcomes (not cumulative conversion)',"select status,count(*) from application_history group by status order by status",'Outcome|Attempts')
     table('Applications','select application_id,company,title,applied_date,status,status_date from application_history order by applied_date desc','ID|Company|Role|Applied|Outcome|Updated',True)
     table('Favorite employers','select c.name,f.why from favorites f join companies c on f.company_id=c.id','Company|Interest')
     table('Résumé checks','select job_id,family,step,agent,result,tags from resume_agent_calls order by called_at desc','Job|Base|Step|Role|Result|Findings')

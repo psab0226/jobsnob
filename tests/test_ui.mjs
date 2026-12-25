@@ -63,3 +63,31 @@ function fixture(name){
  assert.throws(()=>vm.runInContext('parse(JSON.stringify({...JSON.parse(raw),openings:[...JSON.parse(raw).openings,JSON.parse(raw).openings[0]]}))',context),/duplicate/);
  console.log('PASS dashboard duplicate, revision, stage, submission/outcome and eligibility regression (stub DOM)');
 }
+
+{
+ const {get,context}=fixture('../guide/Browser_Dashboard.html');
+ const original=JSON.parse(fs.readFileSync(new URL('../Examples/Applicant_Progress.json',import.meta.url),'utf8'));
+ context.raw=JSON.stringify(original);
+ vm.runInContext('load(raw);selected={opening:"J1",attempt:null};showDetail()',context);
+ const find=(e,t)=>e.children.flatMap(x=>[x,...find(x,t)]).filter(x=>x.textContent===t);
+ assert.equal(find(get('detail'),'Open original posting')[0].href,original.openings[0].url);
+ const why=find(get('detail'),'Decision reason (required for Pass)')[0].parentElement.children[1];
+ find(get('detail'),'Pass')[0].handlers.click();
+ assert.equal(vm.runInContext('changes.length',context),0);
+ why.value='Fictional reason';find(get('detail'),'Pass')[0].handlers.click();
+ const progress=JSON.parse(vm.runInContext('JSON.stringify(progress())',context));
+ assert.equal(progress.snapshot.openings[0].state,'declined');
+ assert.equal(progress.snapshot.openings[0].reason,'Fictional reason');
+ assert.deepEqual(progress.snapshot.achievements,original.achievements);
+ assert.deepEqual(progress.snapshot.attempts[0].events,original.attempts[0].events);
+ context.progressRaw=JSON.stringify(progress);
+ vm.runInContext('load(progressRaw)',context);
+ assert.equal(vm.runInContext('changes.length',context),1);
+ assert.equal(vm.runInContext('data.openings[0].state',context),'declined');
+ context.bad=JSON.stringify({...progress,base_revision:'wrong'});
+ vm.runInContext('load(bad)',context);assert.match(get('importError').textContent,/Invalid progress journal/);
+ context.badUrl=JSON.stringify({...original,openings:[{...original.openings[0],url:'javascript:alert(1)'},...original.openings.slice(1)]});
+ vm.runInContext('load(badUrl);selected={opening:"J1",attempt:null};showDetail()',context);
+ assert.equal(find(get('detail'),'Open original posting').length,0);
+ console.log('PASS one-file progress roundtrip, preserved evidence and attempt events, quick Pass reason, unsafe URL refusal and revision consistency');
+}

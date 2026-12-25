@@ -19,7 +19,7 @@ There are two realistic no-new-server choices, depending on actual host capabili
 | Mode | Where records live | What works | Important limitation |
 | --- | --- | --- | --- |
 | **Local connected mode** | One private SQLite tracker outside the public repository | Local Codex / Claude Code can read, update and verify records and export a local dashboard; scheduling depends on available local runtime | A normal ChatGPT browser chat cannot automatically read a user's computer files or write SQLite without a verified connection |
-| **Project chat / portable mode** | Private dated progress note + exported dashboard snapshot held by the user | Research, shortlist, status recommendations, resume drafts, Gmail access where connected, interactive dashboard previews where supported | A chat UI alone is **not** a persistent database; cross-chat and cross-platform writes do **not** automatically synchronize |
+| **Project chat / portable mode** | One current private progress JSON held by the user | Research, shortlist, status recommendations, resume drafts, Gmail access where connected, interactive dashboard previews where supported | A chat UI alone is **not** a persistent database; cross-chat and cross-platform writes do **not** automatically synchronize |
 
 **Default to project chat for a friend who wants to try it without setup.** Offer local connected mode if they want reliable persistent records and have supported local tooling. Never create a hosted Site merely to make a demo work. Never represent an inline dashboard or a conversation mention as a saved database change.
 
@@ -68,7 +68,7 @@ The local CI gate validates with fictional records: onboarding; manual and sourc
 1. Share the public repository's **ChatGPT starter** and project instructions, or the Claude equivalent.
 2. Friend creates their **own private project**; opens the chat starter and provides a resume or one work story.
 3. JobSnob asks about goals and desired job sources, suggests alerts if none, and ranks the first posting.
-4. A dashboard preview is shown; if chat-only, the friend exports a private note after decisions.
+4. A dashboard preview is shown; if chat-only, the friend saves one current private progress file after decisions.
 5. For persistent automated tracking, optionally connect their own supported local tracker. Gmail and browser integrations are opt-in, never required to get started.
 
 **Scope guard:** Do not add a server, public multi-tenant app, private Site provisioning, GitHub Actions browser-authentication runner, or auto-apply service to solve this local/project workflow. Only add such an extension after a separately approved product decision with a concrete user need.

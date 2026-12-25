@@ -1,0 +1,21 @@
+{
+  "format": "jobsnob-dashboard-v1",
+  "revision": "fictional-example-1",
+  "coverage": "complete",
+  "as_of": "2026-01-01",
+  "profile": {"fictional": true, "goals": ["Own product discovery"], "constraints": ["Work authorization must be confirmed"], "source_permissions": []},
+  "achievements": [{"id":"E1","claim":"Led a fictional customer discovery pilot","source":"fictional example","confirmed":true}],
+  "answers": [{"question":"Preferred work","answer":"Product discovery and ownership","scope":"fictional example"}],
+  "preference_rules": [{"version":1,"rule":"Prioritize direct product ownership","state":"proposed"}],
+  "decision_history": [{"opening_id":"J3","decision":"Pass","reason":"Too much coordination","date":"2026-01-01"}],
+  "follow_ups": [{"attempt_id":"A1","date":"2026-01-08","action":"Prepare interview questions; no outreach"}],
+  "offers": [],
+  "pending_actions": ["Verify work authorization for J2"],
+  "openings": [
+    {"id":"J1","company":"Example Labs","role":"Product Manager","location":"Remote","state":"active","eligibility":"eligible","fit":8,"career":9,"priority":8.5,"review_status":"provisional","url":"https://example.com/jobs/product-manager","requisition":"DEMO-001","why":"Discovery ownership aligns with E1","gap":"Scale of team not verified","salary":"Not disclosed","visa":"Fictional eligibility confirmed","next_action":"Check team scope and review independently"},
+    {"id":"J2","company":"Demo Works","role":"AI Product Lead","location":"Berlin","state":"pending","eligibility":"unclear","fit":8,"career":9,"why":"Product discovery","gap":"Work authorization unclear","visa":"Unverified","next_action":"Verify sponsorship"},
+    {"id":"J3","company":"Example Services","role":"Delivery Lead","location":"Remote","state":"declined","eligibility":"eligible","fit":9,"career":4,"reason":"Too much coordination","decision":"Pass"},
+    {"id":"J4","company":"Example Systems","role":"Product Owner","location":"Remote","state":"active","eligibility":"eligible","fit":8,"career":8,"priority":8}
+  ],
+  "attempts": [{"id":"A1","opening_id":"J4","status":"interview","submitted_date":"2026-01-01","status_date":"2026-01-03","resume_version":"fictional R1","events":[{"type":"submitted","date":"2026-01-01"},{"type":"interview","date":"2026-01-03"}]}]
+}

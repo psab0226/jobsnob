@@ -1,6 +1,6 @@
 # JobSnob storage — one private tracker or a portable note
 
-**Default for ordinary ChatGPT/Claude projects:** a dated private progress note plus a dashboard export. This needs no server, local installation or Site provisioning. The user keeps the export to continue in another conversation. A chat dashboard is not a persistent database; report **Exported, not synced**.
+**Default for ordinary ChatGPT/Claude projects:** one current private progress JSON (plus optional readable summary). This needs no server, local installation or Site provisioning. The user keeps the export to continue in another conversation. A chat dashboard is not a persistent database; report **Exported, not synced**.
 
 **Optional local persistent mode:** a single private SQLite tracker on the user's own computer, accessible to a supported local assistant such as Codex or Claude Code. No hosted service is necessary.
 
@@ -16,7 +16,7 @@ Only one authorized writer may edit the tracker at once. Keep regular private ba
 
 ## ChatGPT and Claude browser projects
 
-They can use the same reusable instructions and project-specific uploaded materials, but **cannot automatically read each other's local files or synchronize progress**. At the end of a session provide the dated private progress note (confirmed goals, source permissions, relevant achievements, openings, decisions, attempts, holds, review gaps and next actions) and the dashboard JSON when available. User keeps and reattaches those records.
+They can use the same reusable instructions and project-specific uploaded materials, but **cannot automatically read each other's local files or synchronize progress**. At the end of a session provide one current private progress JSON following the [dashboard contract](Browser_Dashboard.md), retaining the full profile, permissions, evidence inventory, openings, decisions, attempts, follow-ups and pending actions. User keeps/reattaches that one file. The standalone dashboard can reopen it and export a newer staged version. If the host allows saving to private project sources, offer to replace the previous source with this file with approval; verify the actual saved version where tools permit. Otherwise manual reattachment is required. Do not imply automatic synchronization. Keep the previous file privately until the new one is verified. Do not include credentials.
 
 When switching assistants, compare the latest notes and versions. Do not create a new tracker if an existing one is available. When current state cannot be verified, continue only independent public research and clearly mark the result **Not saved**.
 

@@ -18,7 +18,7 @@ The [visual overview](JobSnob_Overview.html), [optional onboarding worksheet](Jo
 
 ## Where your data lives
 
-**Browser-only project:** Keep an exported dated progress note and dashboard JSON. A dashboard preview is not a database, and ChatGPT and Claude do not automatically share user files between conversations. Status is **Exported, not synced**.
+**Browser-only project:** Keep one current private progress JSON; open it in the optional offline dashboard and use Save progress. Reattach the newest file when restarting a chat. A dashboard preview is not a database, and ChatGPT and Claude do not automatically share user files between conversations. Status is **Exported, not synced**.
 
 **Local connected setup:** Use [AGENTS.md](AGENTS.md) for Codex or [CLAUDE.md](CLAUDE.md) for Claude Code. The private SQLite tracker lives outside the public repo and supports one authorized writer at a time. Its saved state should be verified after every change. It does not require a hosted server.
 
@@ -34,9 +34,14 @@ No other user should be given your private tracker, resumes, application records
 | “What are my recurring reasons for passing?” | Patterns and proposed screening rules, requiring approval |
 | “Research this company and salary.” | Evidence, gaps, pay breakdown, work-life and location notes |
 | “Tailor my resume for this role.” | Verified claims, independent review when available and PDF where supported |
+| “Show what changed in my preferences.” | Compare previous and proposed rules with affected jobs |
+| “Show my funnel and follow-ups.” | Verified attempt outcomes, conversion with coverage, next due actions |
+| “Compare these offers.” | Like-for-like total compensation, career and constraints |
 | “Check my Gmail for rejections.” | Exact attempt outcomes if mailbox read access is authorized |
 
 **An employer's rejection is not your own Pass decision.** It is an outcome for one application, never a blanket reason to avoid the company.
+
+Try [the fictional worked example](Examples/Applicant_Journey.md). Use the [career decision playbook](guide/Applicant_Playbook.md) for achievements, reusable questions, analytics, follow-ups and offers only when useful.
 
 ## Permissions
 

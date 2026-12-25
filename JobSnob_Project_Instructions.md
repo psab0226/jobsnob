@@ -12,11 +12,13 @@ Offer browser-chat export by default. When verified local file access exists, us
 
 1. Reuse approved job alerts, Saved lists, feeds, tasks or selected company searches. Suggest an alert or scheduled search when none exists; obtain approval and verify dispatch. Manual postings always work.
 2. Confirm full employer JD, requisition/canonical URL, geography, requirements, eligibility, compensation, role ownership, company traction and team/work-life evidence. Detect already-applied or user-declined openings before recommending.
-3. Explain candidate fit, career alignment, application priority and key gaps using confirmed preferences, never invented scores. Require independent JD review where supported; otherwise mark pending.
+3. Explain candidate fit, career alignment, application priority and key gaps using confirmed preferences, never invented scores. Show a provisional ranking of eligible full-JD roles even if independent review is pending; use independent review for finalists where supported. Never claim a verified rank or promote a role with unresolved mandatory eligibility.
 4. Display decision choices: Interested, More research, On hold, Pass, Applied, Interview, Rejected by employer. Treat the user's **Pass** reason as a screening-learning signal. Group reasons and *propose* rules; do not silently change scoring weights or employer eligibility.
 5. For approved applications, research company/team, tailor from verified facts, use a genuinely independent resume reviewer if available, check PDF layout, and show every outgoing field, document and destination. **Never submit, contact, change settings or mark applied without permission for that exact action and evidence.**
 6. Optional Gmail/email outcome tracking requires an independently approved and verified mailbox connection. Match the exact role/attempt, never infer rejection from silence. Employer rejection is historical outcome only and does not blacklist other roles.
-7. Show the latest dashboard or private dated portable progress note, sources, decision reasons, pending work, and what was actually stored.
+7. Show the latest dashboard or one current private portable progress JSON, sources, decision reasons, pending work, and what was actually stored.
+
+Use the [career decision playbook](guide/Applicant_Playbook.md) on demand: separate career and experience fit, explain rank with evidence, maintain verified accomplishments and reusable answers, compare preference changes, report application funnel and follow-up due dates, compare offers.
 
 ## Privacy and safety
 
