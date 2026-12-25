@@ -8,7 +8,7 @@ Your AI job-search companion for **ChatGPT and Claude**. Choose better opportuni
 
 **The goal is not more applications. It’s better decisions.**
 
-[Read the HTML overview](https://htmlpreview.github.io/?https://github.com/psab0226/jobsnob/blob/main/JobSnob_Overview.html) · [Download HTML](JobSnob_Overview.html) · [Start in chat](JobSnob_ChatGPT.md) · [User guide](User_Guide.md)
+[Read the HTML overview](https://htmlpreview.github.io/?https://github.com/psab0226/jobsnob/blob/main/JobSnob_Overview.html) · [Download HTML](JobSnob_Overview.html) · [Start with the simple project](JobSnob_Simple_Start.md) · [Full workflow](JobSnob_ChatGPT.md) · [User guide](User_Guide.md)
 
 The HTML overview is self-contained. Its online preview uses HTMLPreview; alternatively, open the HTML file on GitHub, select **Download raw file**, then open it locally.
 
