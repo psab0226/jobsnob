@@ -116,3 +116,7 @@ Keep personal data, completed questionnaires, working folders and snapshots out 
 ## Credits
 
 The shortlist adapts name matching and weighted scoring from [AI Job Search](https://github.com/ai-job-search-dev/ai-job-search) by Mads Lorentzen and contributors. [Career Ops](https://github.com/career-ops-hq/career-ops) inspired the separate quick pass; [Job Agent](https://github.com/kevin-2023-code/job-agent) inspired separate confidence and blockers. [Exact sources, changes and MIT license](guide/THIRD_PARTY.md).
+
+### Does a shortlist automatically reach my dashboard?
+
+**Only when your actual tracker connection and intake have been verified.** JobSnob separates discovery from storage. A job found in chat is not automatically persisted. Each discovery run reports **Saved and verified**, **Staged, not saved**, or **Blocked, not saved**. An assistant without authenticated access can still give you a reviewable shortlist; it must not claim to have synced it. Existing trackers are reused, not silently migrated or duplicated. See [Discovery → tracker delivery](guide/Discovery_Tracker_Delivery.md) for the handoff, privacy controls and tests. Automatic cross-chat or scheduled synchronization must pass an actual owner-scoped delivery and readback test before it is called ready.
