@@ -27,3 +27,48 @@ jobs:
           path: qa-artifacts/discovery-local-e2e.json
           if-no-files-found: warn
           retention-days: 14
+
+  # This does not execute on GitHub-hosted runners. Only a trusted, separately
+  # configured QA-only runner can access preauthenticated *fictional* identities.
+  # Untrusted fork PRs never receive the live Site test environment.
+  live-site-acceptance:
+    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login == 'psab0226' }}
+    needs: regression
+    runs-on: [self-hosted, Linux, jobsnob-qa]
+    environment: jobsnob-isolated-qa
+    permissions:
+      contents: read
+    env:
+      JOBSNOB_QA_SITE_URL: ${{ vars.JOBSNOB_QA_SITE_URL }}
+      JOBSNOB_QA_OWNER_PROFILE: ${{ vars.JOBSNOB_QA_OWNER_PROFILE_PATH }}
+      JOBSNOB_QA_OUTSIDER_PROFILE: ${{ vars.JOBSNOB_QA_OUTSIDER_PROFILE_PATH }}
+      JOBSNOB_QA_SCHEDULE_BATCH_ID: ${{ vars.JOBSNOB_QA_SCHEDULE_BATCH_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare Playwright in isolated QA workspace
+        run: npm install --prefix tests --no-save --package-lock=false playwright@1.62.1
+      - name: Verify authenticated QA-only Site and external timed delivery
+        run: node tests/discovery_live_site_acceptance.cjs
+
+  # Require this named status in GitHub branch rules. Without branch protection
+  # no workflow can technically prevent a repository admin from bypassing checks.
+  release-acceptance-gate:
+    if: always()
+    needs: [regression, live-site-acceptance]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refuse release unless both gates genuinely passed
+        env:
+          UNIT_RESULT: ${{ needs.regression.result }}
+          LIVE_RESULT: ${{ needs.live-site-acceptance.result }}
+        run: |
+          echo "Isolated regression: $UNIT_RESULT"
+          echo "Authenticated live Site / timed delivery: $LIVE_RESULT"
+          if [ "$UNIT_RESULT" != success ] || [ "$LIVE_RESULT" != success ]; then
+            echo "::error::Release blocked; real owner-only Site and timed delivery must be verified."
+            exit 1
+          fi
+          echo "PASS: both verified release prerequisites."
