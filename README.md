@@ -116,3 +116,7 @@ Keep personal data, completed questionnaires, working folders and snapshots out 
 ## Credits
 
 The shortlist adapts name matching and weighted scoring from [AI Job Search](https://github.com/ai-job-search-dev/ai-job-search) by Mads Lorentzen and contributors. [Career Ops](https://github.com/career-ops-hq/career-ops) inspired the separate quick pass; [Job Agent](https://github.com/kevin-2023-code/job-agent) inspired separate confidence and blockers. [Exact sources, changes and MIT license](guide/THIRD_PARTY.md).
+
+## Start simple — no hosted service required
+
+JobSnob is a **reusable ChatGPT or Claude project**, not a shared web application. It helps users discover jobs from their chosen sources, review and prioritize full postings, decide in a dashboard, tailor and independently review resumes, track applications, optionally match Gmail outcomes, and learn from opportunities *they personally decline*. Start in a private project with the chat starter; if automatic persistent tracking matters, use the same private **local SQLite** tracker through a supported local assistant. **A browser-only chat does not automatically synchronize its dashboard to a database or another conversation.** Export a dated private progress note when storage is unavailable. See [the simple workflow and setup](guide/Simple_Project_Workflow.md). No Sites deployment, self-hosted QA runner, or public backend is needed for the core experience.
