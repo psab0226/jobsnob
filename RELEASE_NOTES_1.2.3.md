@@ -9,9 +9,18 @@
 - **Learn from your own Pass decisions:** at least two distinct, current confirmed reasons may support a scoped flag/exclusion proposal. Only exact applicant approval changes the active rule set. Every verified JD review binds the current rule digest and one finding per rule; stale assessments become pending. Employer rejections are separate.
 - **Documentation:** end-to-end workflow map in the standalone HTML overview, detailed diagram, user guide, starters, dashboard/worksheet version labels and worked example. Existing outcome, résumé evolution, funnel and offer workflows remain available.
 
-## User impact and limitations
+## Known limitations — carried forward
 
-Managed applications require executable validation, authentic separate agent dispatches, checked PDF, and actual exact approval and receipt evidence. If a capability is missing, JobSnob blocks managed applications rather than simulating success. Provisional search and genuinely manual outcomes remain available. The validator enforces the supported transition path, but cannot independently authenticate human/agent statements or intercept external actions outside it. Browser-only progress still requires private export and reconciliation; it is not automatically synchronized. Optional mailbox, LinkedIn and scheduling integrations depend on host permissions and access.
+The first three limitations were recorded in [v1.2.0](RELEASE_NOTES_1.2.0.md). They have not been independently demonstrated to be resolved. The local-first design removes the former hosting requirement, not the underlying host capability limitations.
+
+1. **ChatGPT project-only memory and private storage access.** Some projects cannot access all of the tools or private state needed for the full workflow. The former hosted path is no longer shipped; use a verified local tracker or retain and reattach the latest private progress export. Do not change project memory settings automatically.
+2. **LinkedIn Saved coverage.** The number shown by LinkedIn can include listings the assistant cannot read. Show partial coverage and reconcile accessible posting IDs; do not assume all saved jobs have been reviewed.
+3. **Scheduled search delivery.** Creating a task does not guarantee a completed search or delivery of its results to the tracker. Verify actual execution, delivery and reconciliation before marking automation ready; offer on-demand searches or manual intake if unavailable.
+4. **Optional live integrations.** Mailbox, LinkedIn and scheduler features depend on host permissions and access. Automated tests use fictional records; live provider access and real employer submissions have not been verified by this candidate's regression suite.
+5. **Managed applications depend on host capabilities.** Required independent agent contexts and permissions, executable validators, actual PDF verification and exact applicant approvals must be available. Otherwise the managed workflow stops; provisional search and manual application remain available. A locally verified PDF is not proof that bytes exported through another host/storage system are unchanged; verify the actual outgoing attachment.
+6. **Workflow enforcement has a boundary.** Ordered gates validate evidence and one-shot submission state in the supported path. They cannot independently authenticate the truth of agent or human statements, guarantee host-level agent isolation, or intercept external actions outside that path. An interrupted submission needs reconciliation, not automatic retry.
+7. **Private progress and migration.** Browser-only progress exports are not synchronized databases; retain and reconcile the latest export. Legacy hosted trackers are not automatically migrated. Keep a verified private backup and original résumés.
+8. **Hiring outcomes.** JobSnob supports career decisions and truthful application preparation; improved interview or offer rates have not yet been measured.
 
 ## Update and validation
 
