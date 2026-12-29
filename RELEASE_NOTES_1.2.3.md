@@ -1,6 +1,6 @@
-# JobSnob 1.2.3 — release candidate
+# JobSnob 1.2.3 — Reliable application workflows
 
-**Draft for review in PR #7. Not merged or published.** The previous stable release remains available. No new hosting or infrastructure is required.
+JobSnob remains a reusable, local-first ChatGPT or Claude project. No new hosting or infrastructure is required. Previous releases remain available for rollback.
 
 ## What's changing
 
@@ -11,12 +11,12 @@
 
 ## Known limitations — carried forward
 
-The first three limitations were recorded in [v1.2.0](RELEASE_NOTES_1.2.0.md). They have not been independently demonstrated to be resolved. The local-first design removes the former hosting requirement, not the underlying host capability limitations.
+The first three limitations were recorded in [v1.2.0](https://github.com/psab0226/jobsnob/blob/v1.2.3/RELEASE_NOTES_1.2.0.md). They have not been independently demonstrated to be resolved. The local-first design removes the former hosting requirement, not the underlying host capability limitations.
 
 1. **ChatGPT project-only memory and private storage access.** Some projects cannot access all of the tools or private state needed for the full workflow. The former hosted path is no longer shipped; use a verified local tracker or retain and reattach the latest private progress export. Do not change project memory settings automatically.
 2. **LinkedIn Saved coverage.** The number shown by LinkedIn can include listings the assistant cannot read. Show partial coverage and reconcile accessible posting IDs; do not assume all saved jobs have been reviewed.
 3. **Scheduled search delivery.** Creating a task does not guarantee a completed search or delivery of its results to the tracker. Verify actual execution, delivery and reconciliation before marking automation ready; offer on-demand searches or manual intake if unavailable.
-4. **Optional live integrations.** Mailbox, LinkedIn and scheduler features depend on host permissions and access. Automated tests use fictional records; live provider access and real employer submissions have not been verified by this candidate's regression suite.
+4. **Optional live integrations.** Mailbox, LinkedIn and scheduler features depend on host permissions and access. Automated tests use fictional records; live provider access and real employer submissions have not been verified by the release regression suite.
 5. **Managed applications depend on host capabilities.** Required independent agent contexts and permissions, executable validators, actual PDF verification and exact applicant approvals must be available. Otherwise the managed workflow stops; provisional search and manual application remain available. A locally verified PDF is not proof that bytes exported through another host/storage system are unchanged; verify the actual outgoing attachment.
 6. **Workflow enforcement has a boundary.** Ordered gates validate evidence and one-shot submission state in the supported path. They cannot independently authenticate the truth of agent or human statements, guarantee host-level agent isolation, or intercept external actions outside that path. An interrupted submission needs reconciliation, not automatic retry.
 7. **Private progress and migration.** Browser-only progress exports are not synchronized databases; retain and reconcile the latest export. Legacy hosted trackers are not automatically migrated. Keep a verified private backup and original résumés.
@@ -24,6 +24,6 @@ The first three limitations were recorded in [v1.2.0](RELEASE_NOTES_1.2.0.md). T
 
 ## Update and validation
 
-Preserve your private progress and approved base résumés; follow [upgrade instructions](guide/Upgrade.md). Do not reinterpret legacy scores or Pass notes as verified new evidence. No automatic data migration to a hosted service.
+Preserve your private progress and approved base résumés; follow [upgrade instructions](https://github.com/psab0226/jobsnob/blob/v1.2.3/guide/Upgrade.md). Do not reinterpret legacy scores or Pass notes as verified new evidence. No automatic data migration to a hosted service.
 
-See the [application contract](guide/Application_Gates.md), [preference feedback contract](guide/Preference_Feedback.md), [workflow map](JobSnob_Overview.html#workflow-map) and [release QA](guide/Release_QA.md). PR #7 records the candidate's actual test evidence and remaining capability limitations. No release without owner approval and required regression gates.
+See the [application contract](https://github.com/psab0226/jobsnob/blob/v1.2.3/guide/Application_Gates.md), [preference feedback contract](https://github.com/psab0226/jobsnob/blob/v1.2.3/guide/Preference_Feedback.md), [workflow map](https://github.com/psab0226/jobsnob/blob/v1.2.3/JobSnob_Overview.html#workflow-map) and [release QA](https://github.com/psab0226/jobsnob/blob/v1.2.3/guide/Release_QA.md). [PR #7](https://github.com/psab0226/jobsnob/pull/7) records the release test evidence and remaining capability limitations. Publication requires owner approval and passing automated regression and real-browser checks.

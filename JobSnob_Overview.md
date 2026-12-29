@@ -32,7 +32,7 @@ Illustrative data only. Real rankings require full job descriptions, evidence, m
 - **Track employer outcomes** through optional authorized Gmail or user reports.
 - **Learn from jobs the user personally rejects** and propose JD-screening improvements for approval. Employer rejections do not blacklist a company.
 
-Managed applications stop if mandatory tools, verified eligibility, independent review, exact evidence or applicant approval are missing. Manual applications and provisional discovery remain available. See [candidate release notes](RELEASE_NOTES_1.2.3.md).
+Managed applications stop if mandatory tools, verified eligibility, independent review, exact evidence or applicant approval are missing. Manual applications and provisional discovery remain available. See [release notes](RELEASE_NOTES_1.2.3.md).
 
 ### Privacy and persistence
 

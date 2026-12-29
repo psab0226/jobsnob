@@ -23,7 +23,7 @@ No separate JobSnob fee; your AI provider's plan, usage limits, tools and option
 
 ### What it does
 
-[End-to-end workflow map](JobSnob_Overview.html#workflow-map) · [Text diagram](guide/End_to_End_Workflow.md) · [1.2.3 candidate notes](RELEASE_NOTES_1.2.3.md)
+[End-to-end workflow map](JobSnob_Overview.html#workflow-map) · [Text diagram](guide/End_to_End_Workflow.md) · [1.2.3 release notes](RELEASE_NOTES_1.2.3.md)
 
 The managed path uses 20 ordered validation gates. Discovery remains available as provisional where capabilities are missing; only the applicant can approve content or transmission.
 
