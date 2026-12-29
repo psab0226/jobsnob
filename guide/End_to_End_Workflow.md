@@ -32,12 +32,6 @@ flowchart TD
     K --> T
     H --> B[Resume evolution and verified achievements]
     B -->|Applicant approves base change| P
-    J -.-> I[Proposed workflow-wide improvement agent]
-    L -.-> I
-    V -.-> I
-    Q -.-> I
-    H -.-> I
-    I -.->|Proposals only; owner approval and regression tests| P
 ```
 
 ## Feedback rules and current coverage
@@ -47,6 +41,5 @@ flowchart TD
 | Candidate Pass learning | Implemented in this PR: versioned approved rules and validated JD handoff | Record exact role/requisition, reason, date and source. Cluster verified personal Pass reasons; propose rules with counterexamples, impact, and owner approval. Approved rules are bound to every subsequent verified JD review; stale or incomplete assessments leave the role pending. See [Preference Feedback](Preference_Feedback.md). See [Screening](Screening.md) and [Applicant Playbook](Applicant_Playbook.md). |
 | Employer outcomes | Existing tracking; do not confuse with preference learning | Match explicit employer feedback and outcomes to exact attempt. Outcomes can inform positioning and supported qualification gaps, never silently change preferences or treat silence as rejection. |
 | Resume evolution | Existing documented process | Compare recurring evidence/positioning signals across distinct applications; propose verified changes to the correct base, require approval. See [Workflow](Workflow.md). |
-| Workflow-wide improvement | Proposed; no dedicated monitor agent or automatic self-modification in this PR | Independently inspect gate failures, avoidable passes, reviewer disagreements, feedback, iteration counts, duplicate attempts and measured funnel coverage. Suggest targeted prompt/tool/gate changes with evidence, owners, success metrics and regression tests; never silently change scoring, policy or agent instructions. |
 
-A recommendation that the applicant passes, an employer rejection, and an independent reviewer rejection are three distinct events. Store their meanings separately. Incomplete metrics and unavailable providers remain explicitly unknown. Do not invent an always-running monitor; the proposed review would run on demand or on an explicitly authorized schedule if the host can read the private tracker.
+A recommendation that the applicant passes, an employer rejection, and an independent reviewer rejection are three distinct events. Store their meanings separately. Incomplete metrics and unavailable providers remain explicitly unknown.

@@ -34,7 +34,7 @@ class ArtifactTests(unittest.TestCase):
         parser.feed(content)
         expected = {'setup', 'discovery', 'eligibility', 'jd', 'dashboard', 'form',
                     'research', 'writing', 'approvals', 'submit', 'outcomes',
-                    'pass', 'resume', 'decisions', 'improvement'}
+                    'pass', 'resume', 'decisions'}
         self.assertEqual({'map-'+x for x in expected},
                          {x for x in parser.ids if x.startswith('map-') and x != 'map-heading'})
         self.assertEqual(len(parser.ids), len(set(parser.ids)))
@@ -43,7 +43,6 @@ class ArtifactTests(unittest.TestCase):
                 self.assertIn(href[1:], parser.ids)
             elif not href.startswith('https://'):
                 self.assertTrue((ROOT / href.split('#')[0]).exists(), href)
-        self.assertIn('Proposed · not implemented', content)
         self.assertIn('20 ordered gates', content)
 
     def test_active_docs_links(self):

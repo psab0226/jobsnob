@@ -26,7 +26,7 @@ No other user should be given your private tracker, resumes, application records
 
 ## End-to-end workflow
 
-Open the [visual workflow map](JobSnob_Overview.html#workflow-map) or the [detailed text diagram](guide/End_to_End_Workflow.md). The [20 ordered managed application gates](guide/Application_Gates.md) bind each handoff to current evidence and separate approvals. An interrupted submission is reconciliation-only, never an automatic retry. [Preference feedback](guide/Preference_Feedback.md) applies only to confirmed applicant Pass decisions; employer outcomes inform follow-ups and evidence-based résumé evolution separately. Workflow-wide monitoring is a proposed future capability, not a feature of this candidate.
+Open the [visual workflow map](JobSnob_Overview.html#workflow-map) or the [detailed text diagram](guide/End_to_End_Workflow.md). The [20 ordered managed application gates](guide/Application_Gates.md) bind each handoff to current evidence and separate approvals. An interrupted submission is reconciliation-only, never an automatic retry. [Preference feedback](guide/Preference_Feedback.md) applies only to confirmed applicant Pass decisions; employer outcomes inform follow-ups and evidence-based résumé evolution separately.
 
 ## Core workflows
 

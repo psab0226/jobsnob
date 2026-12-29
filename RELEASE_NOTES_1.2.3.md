@@ -11,7 +11,7 @@
 
 ## User impact and limitations
 
-Managed applications require executable validation, authentic separate agent dispatches, checked PDF, and actual exact approval and receipt evidence. If a capability is missing, JobSnob blocks managed applications rather than simulating success. Provisional search and genuinely manual outcomes remain available. The validator enforces the supported transition path, but cannot independently authenticate human/agent statements or intercept external actions outside it. Browser-only progress still requires private export and reconciliation; it is not automatically synchronized. Optional mailbox, LinkedIn and scheduling integrations depend on host permissions and access. A dedicated workflow-wide improvement agent is proposed, not part of this candidate.
+Managed applications require executable validation, authentic separate agent dispatches, checked PDF, and actual exact approval and receipt evidence. If a capability is missing, JobSnob blocks managed applications rather than simulating success. Provisional search and genuinely manual outcomes remain available. The validator enforces the supported transition path, but cannot independently authenticate human/agent statements or intercept external actions outside it. Browser-only progress still requires private export and reconciliation; it is not automatically synchronized. Optional mailbox, LinkedIn and scheduling integrations depend on host permissions and access.
 
 ## Update and validation
 
