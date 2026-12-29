@@ -18,6 +18,12 @@ const file=(name)=>'file://'+path.join(root,name);
    await p.goto(file('JobSnob_Overview.html'));
    assert.match(await p.locator('[role=note]').first().innerText(),/Standalone HTML.*open it directly/i);
    assert.match(await p.title(),/JobSnob/);
+   await p.getByRole('heading',{name:'The end-to-end workflow'}).waitFor({state:'visible'});
+   for(const id of ['setup','discovery','eligibility','jd','dashboard','form','research','writing','approvals','submit','outcomes','pass','resume','decisions','improvement']){
+    assert.ok(await p.locator('#map-'+id).isVisible(),'missing workflow '+id);
+   }
+   assert.match(await p.locator('#map-improvement').innerText(),/Proposed · not implemented/);
+   assert.match(await p.locator('#workflow-map').innerText(),/20 ordered gates/);
    await noOverflow();
    await p.goto(file('JobSnob_Onboarding.html'));
    assert.match(await p.locator('[role=note]').first().innerText(),/Offline standalone worksheet/i);

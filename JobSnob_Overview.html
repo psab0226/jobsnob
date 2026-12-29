@@ -63,6 +63,11 @@ footer{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;b
 @media(max-width:540px){.wrap{width:calc(100% - 32px)}header{padding:17px 0;gap:12px}.headerlink{font-size:13px}.hero{padding:38px 0 32px}.workflow,.ranking{grid-template-columns:1fr;gap:10px}.workflow article{border-bottom:1px solid var(--line);padding-bottom:14px}.workflow article:last-child{border:0;padding-bottom:0}.workflow p{max-width:none}figure{display:none}.role{padding:13px 15px}.example{grid-template-columns:1fr;gap:6px;padding:15px}.example p{font-size:16px}.actions{align-items:flex-start}.prompt{padding:15px}h1{letter-spacing:-.045em}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body{font-size:11pt}.wrap{width:100%;max-width:none}header{padding:8pt 0}.hero,section{padding:14pt 0}h1{font-size:34pt}h2{font-size:21pt}.actions{margin-top:12pt}figure{display:block}section,.example,figure,.role{break-inside:avoid}a{color:var(--ink)}.primary{color:var(--ink);background:transparent;border:1px solid var(--ink)}}
+
+.map{margin-top:24px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px;align-items:start}
+.map-lane{display:grid;gap:0;min-width:0}.map-node{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:#fff;min-width:0}.map-node h3{font-size:17px;color:var(--ink);line-height:1.35}.map-node p{font-size:14px;color:var(--muted);line-height:1.5;margin-top:4px}.map-node strong{color:var(--ink)}.map-node .owner{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px}.map-arrow small{font-size:12px;display:block;font-weight:650;line-height:1.35}.map-arrow{text-align:center;color:#59728e;font-size:19px;line-height:1.5}.map-decision{background:#e8eff8;border-color:#94abc4}.map-gate{border-left:4px solid #244a77}.map-loop{background:#f0f7f3;border-color:#a9c7b4}.map-loop h3{color:#24573d}.map-sidebar{display:grid;gap:14px}.map-sidebar h3{font-size:17px}.map-sidebar p{font-size:14px}.map-branch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0 0}.map-branch div{background:#fff;border:1px solid #bdd0e2;border-radius:6px;padding:9px;font-size:13px;line-height:1.45}.map-controls{margin-top:16px;background:var(--surface);padding:16px;border-radius:8px;font-size:14px;color:var(--muted)}.map-controls strong{color:var(--ink)}.map-proposed{border:1px dashed #8290a1;background:#fff}.map-node a{font-size:13px}.map-key{color:var(--muted);font-size:13px;margin-top:8px}.map-key b{color:#24573d}
+@media(max-width:680px){.map{grid-template-columns:1fr}.map-sidebar{gap:10px}.map-node{padding:12px}.map-branch{grid-template-columns:1fr}}
+@media print{.map{display:block}.map-sidebar{margin-top:12pt}.map-node{break-inside:avoid}#workflow-map{break-inside:auto}}
 </style>
 </head>
 <body>
@@ -79,6 +84,44 @@ footer{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;b
 <p class="lead">Your AI job-search companion for <strong>ChatGPT and Claude</strong>. Choose better opportunities, make a stronger case and keep every application in view.</p>
 <div class="actions"><a class="primary" href="#start">Start with one job</a><a class="secondary" href="https://github.com/psab0226/jobsnob/blob/main/README.md">Read the guide</a></div>
 </div>
+<section id="workflow-map" aria-labelledby="map-heading">
+<h2 id="map-heading">The end-to-end workflow</h2>
+<p class="intro">From discovery to a better-informed next decision. The coordinator keeps one private source of truth; independent agents supply evidence, and you make the decisions. Managed applications require all 20 ordered gates.</p>
+<p class="map-key">Blue edge = checked application handoff · <b>Green = feedback or decision support</b> · Dashed = proposed, not implemented.</p>
+<div class="map">
+<div class="map-lane" aria-label="Main applicant journey">
+<div class="map-node" id="map-setup"><div class="owner">Setup and restore</div><h3>Confirm your profile and goals</h3><p>Restore the latest private progress, base résumé, verified achievements, saved answers, approved rules, sources and access. Ask only missing questions.</p></div>
+<div class="map-arrow" aria-hidden="true">↓</div>
+<div class="map-node" id="map-discovery"><div class="owner">Discovery</div><h3>Find and normalize jobs</h3><p>Manual postings, existing feeds, approved searches and optional scheduled alerts. Capture full JD and exact opening; check duplicates, prior decisions and holds.</p></div>
+<div class="map-arrow" aria-hidden="true">↓</div>
+<div class="map-node map-gate" id="map-eligibility"><div class="owner">Research &amp; eligibility agent</div><h3>Check hard requirements</h3><p>Verify qualifications, work authorization, sponsorship and other mandatory conditions. Unclear or unmet requirements remain pending or ineligible; show them separately on the dashboard.</p></div>
+<div class="map-arrow"><small>Eligible only</small><span aria-hidden="true">↓</span></div>
+<div class="map-node map-gate" id="map-jd"><div class="owner">Independent JD reviewer</div><h3>Review and score the opening</h3><p>Blind review against confirmed evidence, career goals and current approved preferences. Separate provisional from verified rankings.</p></div>
+<div class="map-arrow" aria-hidden="true">↓</div>
+<div class="map-node map-decision" id="map-dashboard"><div class="owner">Applicant decision · private dashboard</div><h3>Choose what to pursue</h3><div class="map-branch"><div><strong>Interested ↓</strong><br>Managed only if eligible and independently verified</div><div><strong>Pass →</strong><br>Preference learning</div><div><strong>Hold / more research</strong><br>Return to shortlist</div><div><strong>Already applied</strong><br>Report actual outcome</div></div></div>
+<div class="map-arrow"><small>Verified eligible + independent PASS + applicant choice</small><span aria-hidden="true">↓</span></div>
+<div class="map-node map-gate" id="map-form"><h3>Inspect the form and clarify gaps</h3><p>Verify actual fields, destination and requirements. Ask role-specific questions; resolve material unknowns.</p></div>
+<div class="map-arrow" aria-hidden="true">↓</div>
+<div class="map-node map-gate" id="map-research"><div class="owner">Research &amp; eligibility agent · separate dispatch</div><h3>Research company and pay</h3><p>Present sourced findings to you first. Then confirm motivation and compensation answers if requested.</p></div>
+<div class="map-arrow" aria-hidden="true">↓</div>
+<div class="map-node map-gate" id="map-writing"><div class="owner">Résumé writer + separate independent reviewer</div><h3>Draft, review and revise</h3><p>Use verified claims. Review from hiring manager, recruiter and applicant perspectives. If review fails, start a fresh run and revalidate prerequisite gates before revising and re-reviewing.</p></div>
+<div class="map-arrow" aria-hidden="true">↓</div>
+<div class="map-node map-gate map-decision" id="map-approvals"><h3>Approve content → verify PDF → approve exact preview</h3><p>Two separate applicant approvals. Reopen the PDF; inspect actual answers, attachments and destination before granting submission permission.</p></div>
+<div class="map-arrow" aria-hidden="true">↓</div>
+<div class="map-node map-gate" id="map-submit"><h3>Submit once and verify receipt</h3><p>Persist a one-shot claim before submission. If interrupted, reconcile instead of retrying. Record the verified receipt and tracker readback.</p></div>
+<div class="map-arrow" aria-hidden="true">↓</div>
+<div class="map-node" id="map-outcomes"><h3>Track outcomes and next actions</h3><p>Authorized mailbox or actual user reports: match interview, rejection, offer and follow-up to the exact attempt. Silence is not rejection.</p></div>
+</div>
+<aside class="map-sidebar" aria-label="Feedback loops and decision support">
+<div class="map-node map-loop" id="map-pass"><div class="owner">From dashboard Pass → next JD review</div><h3>Learn your preferences</h3><p>Confirm reasons from at least two distinct jobs. Propose a scoped flag or exclusion with impact and counterexamples. Apply only after your exact approval; re-review stale rankings.</p><a href="#map-jd">Return to independent JD review ↑</a></div>
+<div class="map-node map-loop" id="map-resume"><div class="owner">From verified evidence and outcomes → profile</div><h3>Evolve the base résumé</h3><p>Capture confirmed achievements and recurring positioning gaps. Propose evidence-backed changes; only you approve the correct base résumé.</p><a href="#map-setup">Return to profile and evidence ↑</a></div>
+<div class="map-node map-loop" id="map-decisions"><div class="owner">On-demand career decision support</div><h3>Review your funnel, offers and trade-offs</h3><p>Compare salary and equity, career fit, location and constraints; plan follow-ups. Calibrate recommendations using actual outcomes and coverage, not assumptions.</p><a href="#map-dashboard">Return to dashboard ↑</a></div>
+<div class="map-node map-proposed" id="map-improvement"><div class="owner">Proposed · not implemented</div><h3>Workflow-wide improvement agent</h3><p>A separate monitor could analyze gate failures, review disagreement and funnel patterns, then propose tested improvements. No dedicated monitor or automatic self-modification is included.</p></div>
+</aside>
+</div>
+<p class="map-controls"><strong>Every managed handoff:</strong> executable validator, exact evidence, current revisions and actual independent dispatches. Missing capabilities block managed applications, not provisional discovery or genuinely manual applications. Browser-only exports are not synchronized databases. No direct browser action is intercepted by the validator.</p>
+<p class="caption"><a href="https://github.com/psab0226/jobsnob/blob/main/guide/End_to_End_Workflow.md">Detailed workflow and feedback loops</a> · <a href="https://github.com/psab0226/jobsnob/blob/main/guide/Application_Gates.md">All 20 mandatory application gates</a></p>
+</section>
 <section aria-labelledby="decision-heading">
 <h2 id="decision-heading">The best résumé match isn’t always the best career move.</h2>
 <p class="intro">Imagine moving from delivery into product ownership. JobSnob separates what you can do from what you want to do next, so you can choose with intent.</p>
@@ -139,7 +182,7 @@ footer{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;b
 <p class="note">Browser chats do not automatically sync progress between conversations or assistants. Save your private note or dashboard export. Optional local Codex or Claude Code tools provide a persistent SQLite tracker and PDF checks without cloud hosting.</p>
 </section>
 </main>
-<footer><span>JobSnob · Find the right next job.</span><a href="https://github.com/psab0226/jobsnob/blob/main/User_Guide.md">Full user guide</a></footer>
+<footer><span>JobSnob · 1.2.3 candidate · Find the right next job.</span><a href="https://github.com/psab0226/jobsnob/blob/main/User_Guide.md">Full user guide</a></footer>
 </div>
 </body>
 </html>

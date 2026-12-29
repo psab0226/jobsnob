@@ -23,11 +23,15 @@ No separate JobSnob fee; your AI provider's plan, usage limits, tools and option
 
 ### What it does
 
+[End-to-end workflow map](JobSnob_Overview.html#workflow-map) · [Text diagram](guide/End_to_End_Workflow.md) · [1.2.3 candidate notes](RELEASE_NOTES_1.2.3.md)
+
+The managed path uses 20 ordered validation gates. Discovery remains available as provisional where capabilities are missing; only the applicant can approve content or transmission.
+
 1. **Understand the candidate.** Restore their private history or ask only missing questions about experience, goals, pay, location, visas, work-life balance and dealbreakers.
 2. **Find opportunities.** Reuse authorized alerts, Saved Jobs, existing automated selections and external feeds. If none exist, offer employer searches or help set up optional alerts/tasks.
 3. **Screen and compare.** Review the full JD, exact employer requisition, hard requirements, company traction, salary (base/equity/bonus), team/work-life evidence and competing priorities. Don't invent unknown facts.
 4. **Make a decision.** Show a simple dashboard and let the user choose Interested, More Research, Hold, Pass or Applied. Keep exact role identities and prior decisions.
-5. **Prepare a strong application.** Research the hiring team/company, tailor from verified experience, obtain a genuinely independent reviewer PASS, and preview the PDF and form. Never apply or message anyone without specific approval.
+5. **Prepare a strong application.** Research the hiring team/company, tailor from verified experience, use the dedicated research-eligibility agent and separate independent JD reviewer, ask clarifying questions, present company/pay research before motivation, obtain an independent application reviewer PASS, approve exact content, verify the PDF and separately approve the form preview. Never apply or message anyone without specific approval.
 6. **Track outcomes (optional Gmail).** Match receipts, rejections and interviews to the exact application; otherwise accept a user-reported outcome.
 7. **Learn from choices.** A job the **user passes on** produces a preference signal for a proposed JD rule. An **employer rejection** is only application history, not a blacklist.
 

@@ -12,6 +12,8 @@ Run `python -B tools/release_qa.py --browser` with Python 3.10+, Node 24+, SQLit
 - JD and résumé evidence constraints, independent-review capability checks and failure states.
 - Optional Gmail/LinkedIn/schedule **simulation only**; a real integration requires separately authorized live host evidence.
 - Dashboard browser behavior at mobile/tablet/desktop widths, safe HTML, search/filter, status staging, and patch/export continuity.
+- All mandatory managed application stages, skipped/reordered/mismatched gates, independent research handoffs, one-shot claim and receipt/readback, preference learning approval and stale ranking invalidation.
+- Overview workflow map visibility, responsive layout, offline operation and candidate artifact consistency.
 - PDF layout/integrity tests where included in the existing suite. Missing dependencies remain blocked, not passed.
 
 ## Scope boundary
