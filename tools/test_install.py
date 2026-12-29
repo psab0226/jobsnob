@@ -32,27 +32,101 @@ def main():
     assert j.command(['checkpoint'])['rev']==4
     assert j.command(['init'])['rev']==4
     assert 'rejected' in (j.P/'Dashboard.html').read_text(encoding='utf-8')
-    f=j.P/'Applications/sample.txt';f.write_text('sample')
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tests'))
+    from test_application_gates import fixture
+    import application_gates as g
+    from resume import measure,process,read,ROOT
+    draft=read(ROOT/'Templates/Resume.json')
+    source=j.P/'Packets'/'fixture.json';source.write_text(json.dumps(draft),encoding='utf8')
+    f=j.P/'Applications/sample.pdf';measured=measure(draft)
+    src={'draft_sha256':measured['draft_sha256'],'size_pt':measured['suggested_size']}
+    process('generate',draft,f,src['draft_sha256'],src['size_pt'])
     h=j.sha(f.read_bytes());stamp=j.now()
-    src={'draft_sha256':'d'*64,'size_pt':10.5}
-    ids=dict(job_id=2,run_id='sample-run',base_version='v1',family='Sample',called_at=stamp,summary='test only',**src)
-    a=dict(job_id=2,shown_at=stamp,approved_at=stamp,user_evidence='fixture')
-    send(batch(4,ins('jobs',id=2,title='Planner',company_id=1,notes='Example',state='Pending',queue='pending',req_id='R-2'),
-        ins('job_listings',job_id=2,url='https://example.org/2',canonical='https://example.org/2',provider='example.org',is_primary=1),
-        ins('documents',id=1,kind='resume',version=1,path='Applications/sample.txt'),
-        ins('resume_agent_calls',agent='writer',step=1,result='DRAFT',call_id='writer-test',**ids),
-        ins('resume_agent_calls',agent='reviewer',step=2,result='PASS',call_id='review-test',**ids),
-        ins('approvals',id=1,action='content',payload=src,**a),
-        ins('approvals',id=2,action='submit',payload=dict(destination='https://example.org/2',attachment_digests=[h],content_approval_id=1,**src),**a)))
-    assert len(j.command(['holds'])['jobs'])==1
-    send(batch(5,dict(op='update',table='preferences',key=dict(name='hold_v1.company.1'),values=dict(value={**hold,'active':False})),dict(op='update',table='jobs',key=dict(id=2),values=dict(state='Pending',queue='pending'))))
+    run='sample-run';job=2
+    ids=dict(job_id=job,run_id=run,base_version='v1',family='A',called_at=stamp,summary='test only',**src)
+    a=dict(job_id=job,shown_at=stamp)
+    send(batch(4,dict(op='update',table='preferences',key=dict(name='hold_v1.company.1'),values=dict(value={**hold,'active':False})),
+        ins('jobs',id=job,title='Planner',company_id=1,notes='Example',state='Active',queue='main',req_id='R-2'),
+        ins('job_listings',job_id=job,url='https://example.org/2',canonical='https://example.org/2',provider='example.org',is_primary=1),
+        ins('job_descriptions',id=2,job_id=job,kind='full',body='Example only',as_of='2026-01-01'),
+        ins('eligibility',id=2,job_id=job,finding='checked',evidence='test',as_of='2026-01-01'),
+        ins('scores',id=2,job_id=job,base='A v1',as_of='2026-01-01',inputs=[8]*13,review={**review,'eligibility_id':2}),
+        ins('documents',id=1,kind='resume',version=1,path='Applications/sample.pdf')))
+    payloads=fixture(motivation_required=False,salary_required=False)
+    payloads['screening'].update(jd_sha256=j.sha('Example only'),base_sha256=j.sha(b'Synthetic'))
+    payloads['jd_review']['jd_sha256']=j.sha('Example only')
+    payloads['form']['destination']='https://example.org/2'
+    for k in ('draft','review','content_presented','content_approved','pdf_verified'):payloads[k].update(src)
+    payloads['draft']['dispatch_ref']='writer-test';payloads['review']['dispatch_ref']='review-test'
+    payloads['pdf_verified']['attachment_digests']=[h];payloads['pdf_verified']['verification_ref']='Packets/fixture.json'
+    preview=payloads['submission_presented']['preview']
+    preview.update(src,destination='https://example.org/2',attachment_digests=[h],attachments=[dict(name='sample.pdf',version=1,sha256=h)],gate_run=run,content_approval_id=1)
+    for k in ('submission_approved','submission_started','submission_confirmed'):payloads[k]['preview_sha256']=g.digest(preview)
+    payloads['recorded']['application_id']='B'
+    def advance(stage):
+        return dict(op='application_gate',job_id=job,run_id=run,stage=stage,evidence=payloads[stage])
+    def tx(*ops):
+        return send(batch(j.command(['check'])['rev'],*ops))
+    def refused(*ops,message=None):
+        before=j.command(['check'])['rev']
+        try:tx(*ops)
+        except (ValueError,sqlite3.IntegrityError,RuntimeError) as err:
+            if message:assert message.casefold() in str(err).casefold(),str(err)
+        else:raise AssertionError('Skipped mandatory gate')
+        assert j.command(['check'])['rev']==before
+    writer=ins('resume_agent_calls',agent='writer',step=1,result='DRAFT',call_id='writer-test',**ids)
+    reviewer=ins('resume_agent_calls',agent='reviewer',step=2,result='PASS',call_id='review-test',**ids)
+    refused(writer)
+    tx(dict(op='application_gate',job_id=job,run_id=run,stage='start'))
+    for stage in g.STAGES[:g.STAGES.index('draft')]:
+        refused(writer)
+        tx(advance(stage))
+    refused(reviewer)
+    tx(writer,advance('draft'),reviewer,advance('review'),advance('content_presented'))
+    refused(ins('approvals',id=1,action='content',payload={**src,'gate_run':run},approved_at=stamp,user_evidence='fixture',**a))
+    submit_approval=ins('approvals',id=2,action='submit',payload=preview,approved_at=stamp,user_evidence=payloads['submission_approved']['user_ref'],**a)
     ack=dict(op='update',table='approvals',key=dict(id=2),values=dict(used_at=j.now()))
-    sendops=[ins('applications',id='B',job_id=2,base_sent='Sample v1',original_link='https://example.org/2'),ins('application_events',application_id='B',event_type='applied',source_type='fixture',evidence='test'),ins('application_documents',application_id='B',doc_id=1,usage='sent'),dict(op='capture',table='application_snapshots',values=dict(application_id='B',origin='submission',approval_id=2,review_call_id='review-test'))]
-    try:send(batch(6,*sendops))
-    except ValueError as e:assert 'approval' in str(e)
-    else:raise AssertionError('Accepted an unused approval')
-    assert send(batch(6,ack,*sendops))['rev']==7
-    assert j.command(['checkpoint'])['rev']==7
+    sendops=[ins('applications',id='B',job_id=job,base_sent='A v1',original_link='https://example.org/2'),ins('application_events',application_id='B',event_type='applied',source_type='fixture',evidence=payloads['submission_confirmed']['receipt_ref']),ins('application_documents',application_id='B',doc_id=1,usage='sent'),dict(op='capture',table='application_snapshots',values=dict(application_id='B',origin='submission',approval_id=2,review_call_id='review-test',jd_id=2,score_id=2,eligibility_id=2))]
+    # A content acknowledgement in the ordered journal does not replace the required
+    # actual content approval record. The attempted full transaction must roll back.
+    refused(advance('content_approved'),advance('pdf_verified'),advance('submission_presented'),advance('submission_approved'),submit_approval,advance('submission_started'),advance('submission_confirmed'),ack,*sendops,message='content approval')
+    tx(advance('content_approved'),ins('approvals',id=1,action='content',payload={**src,'gate_run':run},approved_at=stamp,user_evidence=payloads['content_approved']['user_ref'],**a))
+    # File registration and a PDF header alone prove nothing about the document.
+    fake=j.P/'Applications/fake.pdf';fake.write_bytes(b'%PDF-not-a-pdf')
+    fake_stage=advance('pdf_verified');fake_stage['evidence']={**fake_stage['evidence'],'attachment_digests':[j.sha(fake.read_bytes())]}
+    refused(ins('documents',id=9,kind='resume',version=1,path='Applications/fake.pdf'),fake_stage,message='Failed to open file')
+    refused(ins('approvals',id=2,action='submit',payload=preview,approved_at=stamp,user_evidence='fixture',**a))
+    tx(advance('pdf_verified'),advance('submission_presented'),advance('submission_approved'),submit_approval)
+    refused(ack,*sendops)
+    # A frozen PASS cannot be silently replaced and an opening closed before
+    # dispatch cannot be used to complete the managed workflow.
+    refused(ins('resume_agent_calls',agent='reviewer',step=3,result='REJECT',tags='changed',call_id='new-reject',**ids),message='Reviewed draft frozen')
+    refused(dict(op='update',table='jobs',key=dict(id=job),values=dict(state='Closed',queue='deferred')),advance('submission_started'),message='Job is not currently active')
+    # The durable dispatch claim is required before receipt confirmation. A matching
+    # second approval row or another claim cannot authorize a duplicate transmission.
+    duplicate={**submit_approval,'values':{**submit_approval['values'],'id':3}}
+    refused(duplicate,message='Duplicate approval for gate run')
+    refused(advance('submission_confirmed'),message='Next mandatory gate: submission_started')
+    assert 'submission_started' not in j.command(['gate',str(job),run,'submission_approved'])['completed']
+    tx(advance('submission_started'))
+    refused(advance('submission_started'),message='Next mandatory gate: submission_confirmed')
+    refused(duplicate,message='Duplicate approval for gate run')
+    refused(ack,message='Mandatory gate pending: submission_confirmed')
+    try:j.command(['gate',str(job),run,'submission_approved'])
+    except ValueError as err:assert 'Submission already started' in str(err),str(err)
+    else:raise AssertionError('An uncertain started submission permits a retry')
+    tx(advance('submission_confirmed'))
+    refused(ack,duplicate,message='Duplicate approval for gate run')
+    refused(*sendops)
+    # Required resume identity and exact Applied receipt cannot be bypassed by
+    # omitting base_sent or substituting an unrelated application outcome.
+    no_base={**sendops[0],'values':{k:v for k,v in sendops[0]['values'].items() if k!='base_sent'}}
+    refused(ack,no_base,*sendops[1:],message='Required resume version missing')
+    rejection={**sendops[1],'values':{**sendops[1]['values'],'event_type':'rejected','evidence':''}}
+    refused(ack,sendops[0],rejection,*sendops[2:],message='Missing exact submission receipt event')
+    tx(ack,*sendops)
+    tx(advance('recorded'))
+    assert j.command(['checkpoint'])['rev']>7
     print('PASS: separate approvals, review version, document reference, company holds on new jobs and frozen evidence.')
     print('PASS: initialization, revision conflicts, rollback, receipts, search, scoring, holds, evidence, outcomes, backup readback and dashboard.')
 if __name__=='__main__':main()

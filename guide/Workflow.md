@@ -344,3 +344,6 @@ Every tailored application: selected base; changes tracked; newly recurring sign
 Use [the model handoff](Handoff.md) before tailoring and when switching models. Capture scoped eligibility answers and explicit skips during onboarding.
 
 For LinkedIn Save, Unsave, Applied and Saved checkpoints, follow [LinkedIn reconciliation](LinkedIn.md).
+
+
+**Mandatory managed applications:** Follow the [application gate contract](Application_Gates.md) before each handoff, including sourcing presentation before motivation, clarifications before writer dispatch, independent PASS, exact content approval, PDF verification, exact transmission approval, and receipt/readback. If validator or independent reviewer is unavailable, stop managed application work rather than treating a checklist or provisional result as verified. Existing historical/manual outcome reporting stays separate.

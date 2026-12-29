@@ -3,7 +3,7 @@ import os,sys,sqlite3,json,hashlib,datetime as dt,tempfile,uuid,re
 from pathlib import Path
 from checks import check,search
 from dashboard import refresh
-import notices,policy
+import notices,policy,application_gates as gates
 os.umask(0o077)
 T=Path(__file__).resolve().parent
 from jobsnob_home import private_dir
@@ -64,6 +64,118 @@ def document(v):
     require(f.is_relative_to(P.resolve()) and f.is_file() and f.relative_to(P.resolve()).parts[0] in ('Applications','Packets','Career'),'File outside private document folders')
     raw=f.read_bytes();h=sha(raw)
     return dict(id=v['id'],kind=v['kind'],filename=f.name,library_id=str(f.relative_to(P.resolve()).as_posix()),backing_id=h,version=v['version'],sha256=h,bytes=len(raw))
+GATE_PREFIX='application_gate_v1.'
+def gate_state(d,job):
+    row=one(d,'select value from preferences where name=?',(GATE_PREFIX+str(job),))
+    require(row,'Mandatory application gate missing')
+    return json.loads(row['value'])
+def gate_require(d,job,stage,run=None,live=True):
+    state=gate_state(d,job)
+    prior=gates.require(state,stage,job=job,run=run)
+    if live:
+        jd=one(d,"select sha256 from job_descriptions where job_id=? and kind='full' order by id desc limit 1",(job,))
+        score=one(d,"select * from scores where job_id=? order by id desc limit 1",(job,))
+        base=rows(d,"select doc.sha256 from bases b join documents doc on doc.id=b.doc_id where b.active=1")
+        e=one(d,"select id from eligibility where job_id=? order by id desc limit 1",(job,))
+        review=json.loads(score['review']) if score and score['review'] else {}
+        require(jd and jd['sha256']==prior['screening']['jd_sha256'] and e and any(x['sha256']==prior['screening']['base_sha256'] for x in base),'Screening inputs changed or missing')
+        if stage!='screening':
+            require(review.get('jd_sha256')==jd['sha256'] and review.get('eligibility_id')==e['id'] and review.get('decision')=='eligible' and review.get('policy')==policy.scope(policy.settings(d)) and review.get('bases')==policy.base_set(d),'Independent eligibility/score is stale or unverified')
+            require(one(d,"select id from jobs where id=? and state='Active' and queue in ('main','US','India')",(job,)),'Job is not currently active')
+        else:
+            require(one(d,"select id from jobs where id=? and state in ('Active','Pending')",(job,)),'Job is not available for review')
+        require(not one(d,"select job_id from job_holds where job_id=?",(job,)),'Active hold')
+        require(not one(d,"select candidate from potential_duplicates where candidate=?",(job,)),'Potential duplicate: reconcile first')
+        if 'review' in prior:
+            last=one(d,"select * from resume_agent_calls where run_id=? order by step desc limit 1",(state['run'],))
+            require(last and last['call_id']==prior['review']['dispatch_ref'] and last['result']=='PASS','Latest review is not the approved PASS')
+        require(not one(d,"select id from applications where job_id=?",(job,)),'Already applied; reconcile before retry')
+    return prior
+def gate_operation(d,o):
+    job=o['job_id'];run=o['run_id'];key=GATE_PREFIX+str(job)
+    require(one(d,'select id from jobs where id=?',(job,)),'Unknown gate job')
+    row=one(d,'select value from preferences where name=?',(key,))
+    if o['stage']=='start':
+        state=gates.new(job,run)
+        if row:
+            old=json.loads(row['value'])
+            require(old['run']!=run and o.get('reason'),'Restart requires fresh run and reason')
+            require(len(old['events'])<gates.STAGES.index('submission_approved')+1,'Approved submission may be uncertain; reconcile, do not restart')
+            d.execute('insert into preferences values(?,?)',(key+'.archive.'+old['run'],enc(old)))
+    else:
+        require(row,'Start a gate run first')
+        old=json.loads(row['value'])
+        require(old['run']==run,'Wrong gate run')
+        state=gates.advance(old,o['stage'],o['evidence'])
+        if o['stage'] in ('draft','review'):
+            p=o['evidence'];agent='writer' if o['stage']=='draft' else 'reviewer'
+            call=one(d,'select * from resume_agent_calls where call_id=? and run_id=? and job_id=? and agent=?',(p['dispatch_ref'],run,job,agent))
+            require(call and call['draft_sha256']==p['draft_sha256'] and call['size_pt']==p['size_pt'] and call['result'] in (('DRAFT','FIX') if agent=='writer' else ('PASS',)),'Missing matching measured agent call')
+        if o['stage']=='pdf_verified':
+            from application_gates import validate as validate_gate
+            current=validate_gate(state)
+            approvals=rows(d,"select * from approvals where job_id=? and action='content' and approved_at is not null",(job,))
+            require(any(json.loads(a['payload']).get('gate_run')==run and a['user_evidence']==current['content_approved']['user_ref'] for a in approvals),'Missing exact content approval before PDF')
+            source=(P/o['evidence']['verification_ref']).resolve()
+            require(source.is_relative_to(P.resolve()) and source.is_file(),'Exact reviewed draft JSON required for PDF verification')
+            data=json.loads(source.read_text(encoding='utf-8'))
+            verified=False
+            for h in o['evidence']['attachment_digests']:
+                doc=one(d,'select * from documents where sha256=?',(h,))
+                require(doc,'Missing registered checked attachment')
+                f=(P/doc['library_id']).resolve()
+                require(f.is_relative_to(P.resolve()) and f.is_file() and sha(f.read_bytes())==h,'Attachment bytes changed')
+                if f.read_bytes().startswith(b'%PDF-'):
+                    try:
+                        if 'sections' in data:
+                            from resume import process
+                            process('verify',data,f,current['draft']['draft_sha256'],current['draft']['size_pt'])
+                        else:
+                            from Resume_Layout import handoff
+                            handoff('--verify',source,f,current['draft']['draft_sha256'],current['draft']['size_pt'])
+                        verified=True
+                    except (ValueError, KeyError, RuntimeError):
+                        if doc['kind']=='resume':raise
+            require(verified or not current['form']['resume_required'],'Missing checked PDF matching exact reviewed draft')
+        if o['stage']=='submission_presented':
+            preview=o['evidence']['preview']
+            require(preview.get('gate_run')==run,'Preview missing gate run')
+            c=one(d,"select * from approvals where job_id=? and id=? and action='content' and approved_at is not null",(job,preview.get('content_approval_id')))
+            require(c and json.loads(c['payload']).get('gate_run')==run,'Missing matching content approval')
+            for attachment in preview['attachments']:
+                require(one(d,'select id from documents where sha256=? and filename=? and cast(version as text)=?',(attachment['sha256'],attachment['name'],str(attachment['version']))),'Attachment name/version not registered')
+        if o['stage']=='submission_started':
+            prior=gates.validate(state)
+            matches=[a for a in rows(d,"select * from approvals where job_id=? and action='submit' and approved_at is not null and used_at is null",(job,)) if json.loads(a['payload'])==prior['submission_presented']['preview']]
+            require(len(matches)==1,'Exact unused submit approval required')
+            for h in prior['pdf_verified']['attachment_digests']:
+                doc=one(d,'select * from documents where sha256=?',(h,))
+                require(doc and (P/doc['library_id']).is_file() and sha((P/doc['library_id']).read_bytes())==h,'Checked attachment changed')
+        if o['stage']=='recorded':
+            require(one(d,"select application_id from application_snapshots where application_id=? and job_id=? and origin='submission'",(o['evidence']['application_id'],job)),'Missing verified submission snapshot')
+    d.execute('insert into preferences values(?,?) on conflict(name) do update set value=excluded.value',(key,enc(state)))
+    if o['stage'] not in ('start','recorded'):
+        gate_require(d,job,o['stage'],run)
+def gate_approval(d,o,v):
+    if o['op']=='insert':
+        action=v['action'];job=v['job_id'];payload=v['payload']
+    else:
+        old=one(d,'select * from approvals where id=?',(o['key']['id'],))
+        require(old,'Unknown approval')
+        action=old['action'];job=old['job_id'];payload=json.loads(old['payload'])
+    if action not in ('content','submit'):return
+    if o['op']=='insert':
+        require(not any(json.loads(x['payload']).get('gate_run')==payload.get('gate_run') for x in rows(d,'select payload from approvals where job_id=? and action=?',(job,action))),'Duplicate approval for gate run')
+    stage=('content_approved' if action=='content' else 'submission_approved') if v.get('approved_at') or v.get('used_at') else ('content_presented' if action=='content' else 'submission_presented')
+    require(payload.get('gate_run'),'Approval missing gate run')
+    if action=='submit' and v.get('used_at'):stage='submission_confirmed'
+    prior=gate_require(d,job,stage,payload['gate_run'])
+    if action=='content':
+        require(all(payload.get(k)==prior['draft'][k] for k in ('draft_sha256','size_pt')),'Content approval differs from reviewed draft')
+    else:
+        require(payload==prior['submission_presented']['preview'],'Submission approval differs from exact preview')
+    if v.get('approved_at'):
+        require(v.get('user_evidence')==prior[stage]['user_ref'],'Approval evidence differs from gate')
 def snapshot(d,v):
     a=one(d,'SELECT * FROM applications WHERE id=?',(v['application_id'],))
     require(a,'Unknown application')
@@ -77,20 +189,33 @@ def snapshot(d,v):
             require(obj[k],'Invalid record '+key)
     obj['answers']=rows(d,'select * from answers where application_id=? and confirmed=1',(ap,))
     obj['event_ids']=[r[0] for r in d.execute('select id from application_events where application_id=?',(ap,))]
+    if v['origin']!='submission':
+        gate=one(d,'select value from preferences where name=?',(GATE_PREFIX+str(job),))
+        require(not gate or 'submission_approved' not in gates.validate(json.loads(gate['value'])),'Managed attempt must reconcile under submission origin')
     obj['documents']=rows(d,'select r.usage,f.* from application_documents r join documents f on f.id=r.doc_id where application_id=?',(ap,))
     if v['origin']=='submission':
         x=obj['approval']
         require(x and x['approved_at'] and x['user_evidence'] and x['used_at'] and x['action']=='submit','Missing submission approval')
         preview=json.loads(x['payload'])
+        prior=gate_require(d,job,'submission_confirmed',preview.get('gate_run'),live=False)
+        require(preview.get('gate_run') and preview==prior['submission_presented']['preview'],'Submission gate preview mismatch')
+        require(obj['jd'] and obj['jd']['sha256']==prior['screening']['jd_sha256'] and obj['score'] and obj['eligibility'],'Current JD, score and eligibility snapshot required')
+        require(obj['review'] and obj['review']['call_id']==prior['review']['dispatch_ref'],'Missing independent review snapshot')
+        obj['application_gate']=gate_state(d,job)
         require(preview.get('destination') and preview['destination']==a['original_link'],'Destination mismatch')
         sent=sorted(f['sha256'] for f in obj['documents'] if f['usage']=='sent')
         require(sent==sorted(preview['attachment_digests']),'Attachment mismatch')
+        require(sorted((f['sha256'],f['filename'],str(f['version'])) for f in obj['documents'] if f['usage']=='sent')==sorted((f['sha256'],f['name'],str(f['version'])) for f in preview['attachments']),'Attachment name/version mismatch')
+        require(not prior['form']['resume_required'] or a['base_sent'],'Required resume version missing')
+        require(obj['score']['id']==d.execute('select max(id) from scores where job_id=?',(job,)).fetchone()[0] and obj['eligibility']['id']==d.execute('select max(id) from eligibility where job_id=?',(job,)).fetchone()[0],'Stale snapshot refs')
+        require(any(r['event_type']=='applied' and r['evidence']==prior['submission_confirmed']['receipt_ref'] for r in rows(d,'select * from application_events where application_id=?',(ap,))),'Missing exact submission receipt event')
         if a['base_sent']:
+            require(a['base_sent']==obj['review']['family']+' '+obj['review']['base_version'],'Wrong resume base version')
             require(sent,'A sent résumé must have an attached file')
             c=one(d,"SELECT * FROM approvals WHERE job_id=? AND id=? AND action='content'",(job,preview.get('content_approval_id')))
-            require(c and c['approved_at'] and c['user_evidence'],'Content approval missing')
+            require(c and c['approved_at'] and c['user_evidence']==prior['content_approved']['user_ref'],'Content approval missing')
             content=json.loads(c['payload'])
-            require(all(content.get(k)==preview.get(k) for k in ('draft_sha256','size_pt')),'Approved content differs')
+            require(content.get('gate_run')==preview['gate_run'] and all(content.get(k)==preview.get(k) for k in ('draft_sha256','size_pt')),'Approved content differs')
             obj['content_approval']=c
             r=obj['review']
             require(r and r['step']==d.execute('SELECT max(step) FROM resume_agent_calls WHERE run_id=?',(r['run_id'],)).fetchone()[0],'No current review')
@@ -104,7 +229,13 @@ def apply(d,o):
     require(t in MUTABLE|APPEND,'Unsupported table')
     info=rows(d,f'pragma table_info({t})')
     keys={c['name'] for c in info if c['pk']};cols={c['name'] for c in info}
-    if t=='preferences' and str(v.get('name',o.get('key',{}).get('name',''))).startswith('notice_v1.'):raise ValueError('Use the notice action')
+    if t=='preferences' and str(v.get('name',o.get('key',{}).get('name',''))).startswith(('notice_v1.',GATE_PREFIX)):raise ValueError('Use the dedicated notice or application gate action')
+    if t=='approvals':gate_approval(d,o,v)
+    if t=='resume_agent_calls':
+        stage='compensation' if v.get('agent')=='writer' else 'draft'
+        prior=gate_require(d,v['job_id'],stage,v['run_id'])
+        require('review' not in prior,'Reviewed draft frozen; restart with fresh run for revisions')
+    if t=='jobs' and v.get('state')=='Applied':raise ValueError('Applied requires a recorded application')
     if t=='documents':v=document(v)
     if t=='resume_agent_calls' and v.get('agent')=='reviewer' and v.get('result')!='INTERRUPTED':
         used=d.execute("select count(*) from resume_agent_calls where run_id=? and agent='reviewer' and result!='INTERRUPTED'",(v['run_id'],)).fetchone()[0]
@@ -162,6 +293,7 @@ def commit(d,b):
         old=notices.before(d)
         for o in b['ops']:
             if o.get('op')=='notice':notices.respond(d,o,now())
+            elif o.get('op')=='application_gate':gate_operation(d,o)
             elif o.get('op')!='reconcile_notices':apply(d,o)
         for rule in rows(d,"select * from preferences where name glob 'hold_v1.*'"):
             x=json.loads(rule['value'])
@@ -217,6 +349,19 @@ def command(args):
             finally:d.rollback()
         d.execute('begin')
         validate(d)
+        if action=='gate':
+            job,run,stage=a
+            prior=gate_require(d,int(job),stage,run)
+            if stage in ('content_approved','submission_approved'):
+                action_name='content' if stage=='content_approved' else 'submit'
+                matches=[x for x in rows(d,'select * from approvals where job_id=? and action=? and approved_at is not null and used_at is null',(int(job),action_name)) if json.loads(x['payload']).get('gate_run')==run]
+                require(matches,'Exact DB approval missing or used')
+            if stage=='submission_approved':
+                require('submission_started' not in prior,'Submission already started; reconcile before retry')
+                for h in prior['pdf_verified']['attachment_digests']:
+                    doc=one(d,'select * from documents where sha256=?',(h,))
+                    require(doc and (P/doc['library_id']).is_file() and sha((P/doc['library_id']).read_bytes())==h,'Checked attachment changed')
+            return {'job_id':int(job),'run_id':run,'completed':list(prior)}
         if action=='notices':return dict(rev=rev(d),summary=notices.summary(d),items=notices.inbox(d))
         if action=='search':return list(search(d,' '.join(a)))
         if action=='next':return one(d,'select * from next_jobs where queue=? order by rank limit 1',((a or ['main'])[0],))

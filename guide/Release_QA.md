@@ -29,3 +29,6 @@ No hosted Site, D1 database, self-hosted QA runner or server integration is part
 5. Preserve prior stable releases and their notes for rollback. Do not publish new stable artifacts without release-specific approval. Merge only after the appropriate code gates pass.
 
 The current public GitHub repository is reusable code and instructions. No user's personal Job Apps database or external integrations should be changed during repository QA.
+
+
+**Mandatory managed applications:** Follow the [application gate contract](Application_Gates.md) before each handoff, including sourcing presentation before motivation, clarifications before writer dispatch, independent PASS, exact content approval, PDF verification, exact transmission approval, and receipt/readback. If validator or independent reviewer is unavailable, stop managed application work rather than treating a checklist or provisional result as verified. Existing historical/manual outcome reporting stays separate.

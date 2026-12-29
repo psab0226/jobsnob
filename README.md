@@ -27,7 +27,7 @@ No separate JobSnob fee; your AI provider's plan, usage limits, tools and option
 2. **Find opportunities.** Reuse authorized alerts, Saved Jobs, existing automated selections and external feeds. If none exist, offer employer searches or help set up optional alerts/tasks.
 3. **Screen and compare.** Review the full JD, exact employer requisition, hard requirements, company traction, salary (base/equity/bonus), team/work-life evidence and competing priorities. Don't invent unknown facts.
 4. **Make a decision.** Show a simple dashboard and let the user choose Interested, More Research, Hold, Pass or Applied. Keep exact role identities and prior decisions.
-5. **Prepare a strong application.** Research the hiring team/company, tailor from verified experience, use a genuinely independent reviewer where available, and preview the PDF and form. Never apply or message anyone without specific approval.
+5. **Prepare a strong application.** Research the hiring team/company, tailor from verified experience, obtain a genuinely independent reviewer PASS, and preview the PDF and form. Never apply or message anyone without specific approval.
 6. **Track outcomes (optional Gmail).** Match receipts, rejections and interviews to the exact application; otherwise accept a user-reported outcome.
 7. **Learn from choices.** A job the **user passes on** produces a preference signal for a proposed JD rule. An **employer rejection** is only application history, not a blacklist.
 
@@ -65,3 +65,6 @@ Use the latest stable [GitHub release](https://github.com/psab0226/jobsnob/relea
 [Simple workflow](guide/Simple_Project_Workflow.md) · [Local storage](guide/Storage.md) · [Job sourcing](guide/Sources.md) · [Screening](guide/Screening.md) · [Scheduling](guide/Schedules.md) · [Dashboard and export](guide/Browser_Dashboard.md) · [Local release QA](guide/Release_QA.md) · [Release history](https://github.com/psab0226/jobsnob/releases)
 
 **Historical release notes** describe capabilities of their own versions; those notes are preserved for upgrade/rollback history. This simplified project does not ship the old optional cloud worker or Sites deployment.
+
+
+**Mandatory managed applications:** Follow the [application gate contract](guide/Application_Gates.md) before each handoff, including sourcing presentation before motivation, clarifications before writer dispatch, independent PASS, exact content approval, PDF verification, exact transmission approval, and receipt/readback. If validator or independent reviewer is unavailable, stop managed application work rather than treating a checklist or provisional result as verified. Existing historical/manual outcome reporting stays separate.

@@ -113,4 +113,10 @@ if __name__=='__main__':
     from jobsnob_home import cli_paths
     cli_paths()
     op,file,*args=sys.argv[1:];data=read(file)
-    print(json.dumps(measure(data) if op=='measure' else process(op,data,*args)))
+    if op=='measure':
+        print(json.dumps(measure(data)))
+    else:
+        from application_gates import render_guard
+        dest,h,pt,*gate_args=args
+        render_guard(gate_args,h,pt)
+        print(json.dumps(process(op,data,dest,h,pt)))

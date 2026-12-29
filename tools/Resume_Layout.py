@@ -8,7 +8,7 @@ Read attempts in descending size order. Height includes estimated outer ink.
 Adjustment and approximate lines indicate how much to cut for overflow or
 restore for sparse content at the spacing limits. Blocked rows need editing.
 Only after explicit approval of the reviewed content and size run
-python Resume_Layout.py --generate content.json output.pdf DRAFT_SHA256 SIZE
+python Resume_Layout.py --generate content.json output.pdf DRAFT_SHA256 SIZE --gate PRIVATE_RUN.json
 Reopen a copy with --verify instead of --generate and the same arguments.
 The digest detects changes. It cannot establish consent or factual accuracy.
 Input keys: name, contact ("location | email | phone | LinkedIn"), linkedin (URL),
@@ -446,7 +446,9 @@ if __name__=='__main__':
         print(json.dumps(report,ensure_ascii=False))
         if report['suggested_size'] is None:
             sys.exit(2)
-    elif len(sys.argv)==6 and sys.argv[1] in ('--generate','--verify'):
+    elif len(sys.argv)>=6 and sys.argv[1] in ('--generate','--verify'):
+        from application_gates import render_guard
+        render_guard(sys.argv[6:],sys.argv[4],sys.argv[5])
         print(json.dumps(handoff(*sys.argv[1:5],float(sys.argv[5]))))
     elif len(sys.argv)==2 and not sys.argv[1].startswith('--'):
         print(check(fitz.open(sys.argv[1])))

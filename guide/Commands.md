@@ -30,3 +30,6 @@ For a monetary cap set max_cost and currency. Every request must include cost (c
 ## Market checks and recovery
 
 See Markets.md. For a verified unchanged policy, `python tools/manage.py guide refresh KEY Private/Changes/research.json REV` updates only the check date on an otherwise identical record. Stage changed facts and URLs instead. Changes and active rules live in preferences. For any interrupted managed write, inspect commits, receipts, current data and rev before retrying. Never replay external actions from stored approvals. For upgrade and backup see Upgrade.md.
+
+
+**Mandatory managed applications:** Follow the [application gate contract](Application_Gates.md) before each handoff, including sourcing presentation before motivation, clarifications before writer dispatch, independent PASS, exact content approval, PDF verification, exact transmission approval, and receipt/readback. If validator or independent reviewer is unavailable, stop managed application work rather than treating a checklist or provisional result as verified. Existing historical/manual outcome reporting stays separate.
