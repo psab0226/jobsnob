@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import application_gates as g
 
 
-def fixture(*, motivation_required=True, salary_required=True, resume_required=True):
+def fixture(*, motivation_required=True, salary_required=True, resume_required=True, job="fictional-job", run="fictional-run", eligibility_ref="fixture-eligibility"):
     jd, base, draft, pdf = (g.digest(s) for s in ("fictional JD", "fictional base", "fictional draft", "fictional PDF"))
     destination = "https://example.org/careers/FICT-123"
     fields = {"name": "Fictional Person", "motivation": "Fictional research fit", "salary": "USD 100000"}
@@ -23,15 +23,25 @@ def fixture(*, motivation_required=True, salary_required=True, resume_required=T
                    fields=fields, choices={}, declarations={}, body="", attachments=[
                        dict(name="Fictional_Resume.pdf", version=1, sha256=pdf)] if resume_required else [],
                    attachment_digests=files, draft_sha256=draft, size_pt=10.5)
+    form=dict(destination=destination, fields=list(fields), motivation_required=motivation_required, salary_required=salary_required, resume_required=resume_required, motivation_field="motivation" if motivation_required else "", salary_field="salary" if salary_required else "")
+    clarifications=dict(questions=["name"], answers=["Fictional Person"], unresolved=[], user_ref="fictional answer decision")
+    def finding(url):
+        return dict(status="supported",text="Fictional sourced finding",sources=[url],as_of="2026-01-01")
+    company_url="https://example.org/research"
+    salary_url="https://example.org/pay"
+    pay={k:finding(salary_url) for k in g.PAY_AREAS} if salary_required else {}
+    research=dict(job=job,run=run,agent=g.RESEARCH_AGENT,dispatch_ref="fixture-company-call",jd_sha256=jd,base_sha256=base,form_sha256=g.digest(form),clarifications_sha256=g.digest(clarifications),sources=[company_url]+([salary_url] if salary_required else []),findings={k:finding(company_url) for k in g.COMPANY_AREAS},pay=pay)
     return {
-        "screening": dict(jd_sha256=jd, eligibility="eligible", duplicate_check="clear", hold_check="clear", base_sha256=base, source="fictional source"),
-        "jd_review": dict(reviewer="Independent JD Reviewer", dispatch_ref="fixture-jd-call", jd_sha256=jd, findings="Matched fictional evidence", verdict="PASS"),
+        "screening": dict(jd_sha256=jd, duplicate_check="clear", hold_check="clear", base_sha256=base, source="fictional source"),
+        "eligibility_review": dict(job=job,run=run,agent=g.RESEARCH_AGENT,dispatch_ref="fixture-eligibility-call",jd_sha256=jd,base_sha256=base,eligibility_ref=eligibility_ref,verdict="eligible",mandatory=[dict(requirement="Fictional requirement",status="verified",evidence=["inventory:fixture-evidence"])],work_authorization=dict(status="verified",finding="Fictional authorization checked",evidence=["profile:fixture-authorization"]),sources=["https://example.org/job"],unresolved=[]),
+        "jd_review": dict(reviewer="Independent JD Reviewer", dispatch_ref="fixture-jd-call", jd_sha256=jd, base_sha256=base, findings="Matched fictional evidence", verdict="PASS"),
         "selection": dict(user_ref="fictional user choice"),
-        "form": dict(destination=destination, fields=list(fields), motivation_required=motivation_required, salary_required=salary_required, resume_required=resume_required, motivation_field="motivation" if motivation_required else "", salary_field="salary" if salary_required else ""),
-        "clarifications": dict(questions=["name"], answers=["Fictional Person"], unresolved=[], user_ref="fictional answer decision"),
-        "research_presented": dict(sources=["https://example.org/research"], findings={"business":"fictional evidence"}, connections=[], presentation_ref="fictional research shown"),
+        "form": form,
+        "clarifications": clarifications,
+        "company_research": research,
+        "research_presented": dict(research_sha256=g.digest(research),sources=research["sources"], findings=research["findings"], connections=[], presentation_ref="fictional research shown"),
         "motivation": dict(user_ref="fictional motivation decision", answer="Fictional research fit" if motivation_required else "not_applicable"),
-        "compensation": dict(sources=["https://example.org/pay"] if salary_required else [], presentation_ref="fictional salary presentation", user_ref="fictional salary decision", answer="USD 100000" if salary_required else "not_applicable"),
+        "compensation": dict(research_sha256=g.digest(research),pay=pay,sources=[salary_url] if salary_required else [], presentation_ref="fictional salary presentation", user_ref="fictional salary decision", answer="USD 100000" if salary_required else "not_applicable"),
         "draft": dict(writer="Writer", dispatch_ref="fixture-writer-call", draft_sha256=draft, size_pt=10.5),
         "review": dict(reviewer="Independent Reviewer", dispatch_ref="fixture-reviewer-call", draft_sha256=draft, size_pt=10.5, verdict="PASS", findings="Fictional recruiter, hiring manager and candidate assessments passed"),
         "content_presented": dict(draft_sha256=draft, size_pt=10.5, presentation_ref="fictional content shown"),
@@ -105,9 +115,11 @@ class ApplicationGates(unittest.TestCase):
                 g.validate(tampered)
 
     def test_screening_eligibility_duplicate_and_hold(self):
-        for key, value in [("eligibility", "unclear"), ("eligibility", "unmet"), ("duplicate_check", "duplicate"), ("hold_check", "held")]:
+        for key, value in [("duplicate_check", "duplicate"), ("hold_check", "held")]:
             with self.subTest(field=key, value=value):
                 self.reject("screening", **{key:value})
+        self.reject("eligibility_review", verdict="unclear")
+        self.reject("eligibility_review", verdict="unmet")
         self.reject("jd_review", verdict="REJECT")
         self.reject("jd_review", jd_sha256=g.digest("old JD"))
 

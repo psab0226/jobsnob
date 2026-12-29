@@ -67,4 +67,8 @@ Use the latest stable [GitHub release](https://github.com/psab0226/jobsnob/relea
 **Historical release notes** describe capabilities of their own versions; those notes are preserved for upgrade/rollback history. This simplified project does not ship the old optional cloud worker or Sites deployment.
 
 
+[End-to-end workflow and feedback loops](guide/End_to_End_Workflow.md)
+
 **Mandatory managed applications:** Follow the [application gate contract](guide/Application_Gates.md) before each handoff, including sourcing presentation before motivation, clarifications before writer dispatch, independent PASS, exact content approval, PDF verification, exact transmission approval, and receipt/readback. If validator or independent reviewer is unavailable, stop managed application work rather than treating a checklist or provisional result as verified. Existing historical/manual outcome reporting stays separate.
+
+**Research handoff for managed applications:** use the named read-only research-eligibility agent for eligibility before independent JD review and company/pay evidence before presenting research to the applicant. Distinct dispatches, exact input digests and evidence are mandatory; see [application gates](guide/Application_Gates.md). Missing research capability or unresolved hard eligibility blocks managed application work, not provisional discovery.

@@ -76,11 +76,18 @@ def gate_require(d,job,stage,run=None,live=True):
         jd=one(d,"select sha256 from job_descriptions where job_id=? and kind='full' order by id desc limit 1",(job,))
         score=one(d,"select * from scores where job_id=? order by id desc limit 1",(job,))
         base=rows(d,"select doc.sha256 from bases b join documents doc on doc.id=b.doc_id where b.active=1")
-        e=one(d,"select id from eligibility where job_id=? order by id desc limit 1",(job,))
+        e=one(d,"select id,finding,evidence from eligibility where job_id=? order by id desc limit 1",(job,))
         review=json.loads(score['review']) if score and score['review'] else {}
-        require(jd and jd['sha256']==prior['screening']['jd_sha256'] and e and any(x['sha256']==prior['screening']['base_sha256'] for x in base),'Screening inputs changed or missing')
-        if stage!='screening':
+        require(jd and jd['sha256']==prior['screening']['jd_sha256'] and any(x['sha256']==prior['screening']['base_sha256'] for x in base),'Screening inputs changed or missing')
+        if 'eligibility_review' in prior:
+            result=prior['eligibility_review']
+            require(e and str(e['id'])==result['eligibility_ref'] and e['finding']=='eligible','Research eligibility record is missing or stale')
+            try: stored=json.loads(e['evidence'])
+            except (TypeError,ValueError): stored={}
+            require(isinstance(stored,dict) and stored.get('research_sha256')==gates.digest(result),'Eligibility record does not bind the agent result')
+        if stage not in ('screening','eligibility_review'):
             require(review.get('jd_sha256')==jd['sha256'] and review.get('eligibility_id')==e['id'] and review.get('decision')=='eligible' and review.get('policy')==policy.scope(policy.settings(d)) and review.get('bases')==policy.base_set(d),'Independent eligibility/score is stale or unverified')
+            require(review.get('jd_review_sha256')==gates.digest(prior['jd_review']) and any(family+' '+version==score['base'] and h==prior['screening']['base_sha256'] for family,version,h in policy.base_set(d)),'Score does not bind the exact independent JD review and base')
             require(one(d,"select id from jobs where id=? and state='Active' and queue in ('main','US','India')",(job,)),'Job is not currently active')
         else:
             require(one(d,"select id from jobs where id=? and state in ('Active','Pending')",(job,)),'Job is not available for review')
@@ -100,13 +107,19 @@ def gate_operation(d,o):
         if row:
             old=json.loads(row['value'])
             require(old['run']!=run and o.get('reason'),'Restart requires fresh run and reason')
-            require(len(old['events'])<gates.STAGES.index('submission_approved')+1,'Approved submission may be uncertain; reconcile, do not restart')
+            require(not any(event.get('stage') in ('submission_approved','submission_started','submission_confirmed','recorded') for event in old['events']),'Approved submission may be uncertain; reconcile, do not restart')
             d.execute('insert into preferences values(?,?)',(key+'.archive.'+old['run'],enc(old)))
     else:
         require(row,'Start a gate run first')
         old=json.loads(row['value'])
         require(old['run']==run,'Wrong gate run')
         state=gates.advance(old,o['stage'],o['evidence'])
+        ref=o['evidence'].get('dispatch_ref')
+        if ref:
+            for other in rows(d,"select name,value from preferences where name glob 'application_gate_v1.*' and name!=?",(key,)):
+                prior_state=json.loads(other['value'])
+                require(not any((event.get('evidence',{}).get('dispatch_ref') or '').strip()==ref.strip() for event in prior_state.get('events',[])),
+                        'Dispatch reference already recorded in another gate run')
         if o['stage'] in ('draft','review'):
             p=o['evidence'];agent='writer' if o['stage']=='draft' else 'reviewer'
             call=one(d,'select * from resume_agent_calls where call_id=? and run_id=? and job_id=? and agent=?',(p['dispatch_ref'],run,job,agent))
@@ -199,7 +212,7 @@ def snapshot(d,v):
         preview=json.loads(x['payload'])
         prior=gate_require(d,job,'submission_confirmed',preview.get('gate_run'),live=False)
         require(preview.get('gate_run') and preview==prior['submission_presented']['preview'],'Submission gate preview mismatch')
-        require(obj['jd'] and obj['jd']['sha256']==prior['screening']['jd_sha256'] and obj['score'] and obj['eligibility'],'Current JD, score and eligibility snapshot required')
+        require(obj['jd'] and obj['jd']['sha256']==prior['screening']['jd_sha256'] and obj['score'] and obj['eligibility'] and str(obj['eligibility']['id'])==prior['eligibility_review']['eligibility_ref'],'Current JD, score and eligibility snapshot required')
         require(obj['review'] and obj['review']['call_id']==prior['review']['dispatch_ref'],'Missing independent review snapshot')
         obj['application_gate']=gate_state(d,job)
         require(preview.get('destination') and preview['destination']==a['original_link'],'Destination mismatch')

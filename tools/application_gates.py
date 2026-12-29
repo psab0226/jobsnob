@@ -1,28 +1,33 @@
 """One ordered, private, evidence-bearing application handoff. No external service."""
 import argparse
 import hashlib
+import datetime as dt
+import ipaddress
 import json
 import os
 import re
 import tempfile
 from pathlib import Path
+from urllib.parse import urlsplit
 
 STAGES = (
-    "screening", "jd_review", "selection", "form", "clarifications",
-    "research_presented", "motivation", "compensation", "draft", "review",
+    "screening", "eligibility_review", "jd_review", "selection", "form", "clarifications",
+    "company_research", "research_presented", "motivation", "compensation", "draft", "review",
     "content_presented", "content_approved", "pdf_verified",
     "submission_presented", "submission_approved", "submission_started", "submission_confirmed", "recorded",
 )
 # A host records actual observations; a string is not proof of authenticity.
 FIELDS = {
-    "screening": ("jd_sha256", "eligibility", "duplicate_check", "hold_check", "base_sha256", "source"),
-    "jd_review": ("reviewer", "dispatch_ref", "jd_sha256", "findings", "verdict"),
+    "screening": ("jd_sha256", "duplicate_check", "hold_check", "base_sha256", "source"),
+    "eligibility_review": ("job", "run", "agent", "dispatch_ref", "jd_sha256", "base_sha256", "eligibility_ref", "verdict", "mandatory", "work_authorization", "sources", "unresolved"),
+    "jd_review": ("reviewer", "dispatch_ref", "jd_sha256", "base_sha256", "findings", "verdict"),
     "selection": ("user_ref",),
     "form": ("destination", "fields", "motivation_required", "salary_required", "resume_required", "motivation_field", "salary_field"),
     "clarifications": ("questions", "answers", "unresolved", "user_ref"),
-    "research_presented": ("sources", "findings", "connections", "presentation_ref"),
+    "company_research": ("job", "run", "agent", "dispatch_ref", "jd_sha256", "base_sha256", "form_sha256", "clarifications_sha256", "sources", "findings", "pay"),
+    "research_presented": ("research_sha256", "sources", "findings", "connections", "presentation_ref"),
     "motivation": ("user_ref", "answer"),
-    "compensation": ("sources", "presentation_ref", "user_ref", "answer"),
+    "compensation": ("research_sha256", "sources", "pay", "presentation_ref", "user_ref", "answer"),
     "draft": ("writer", "dispatch_ref", "draft_sha256", "size_pt"),
     "review": ("reviewer", "dispatch_ref", "draft_sha256", "size_pt", "verdict", "findings"),
     "content_presented": ("draft_sha256", "size_pt", "presentation_ref"),
@@ -52,7 +57,42 @@ def new(job, run):
     need(job is not None and present(str(job)) and present(run), "Missing job/run identity")
     return {"format": 1, "job": str(job), "run": run, "events": []}
 
-def evidence(stage, e, prior):
+RESEARCH_AGENT = "research-eligibility"
+COMPANY_AREAS = ("founders", "product_philosophy", "customer_impact", "working_culture", "future_direction")
+PAY_AREAS = ("market_range", "likely_offer", "suggested_answer", "negotiation_target", "walkaway_floor")
+
+def public_url(x):
+    try:
+        u=urlsplit(x);host=u.hostname or ""
+        if u.scheme not in ("http", "https") or not host or u.username or u.password or any(c.isspace() for c in x):
+            return False
+        try:
+            return ipaddress.ip_address(host).is_global
+        except ValueError:
+            return "." in host and not host.lower().endswith((".localhost", ".local", ".internal")) and bool(re.fullmatch(r"[a-zA-Z0-9.-]+",host))
+    except (AttributeError, ValueError):
+        return False
+
+def source_urls(value):
+    return isinstance(value, list) and bool(value) and all(present(x) and public_url(x) for x in value) and len(set(value))==len(value)
+
+def valid_date(value):
+    try:
+        return isinstance(value,str) and dt.date.fromisoformat(value).isoformat()==value and dt.date.fromisoformat(value)<=dt.date.today()
+    except ValueError:
+        return False
+
+def evidence_refs(value, sources):
+    return isinstance(value,list) and bool(value) and all(present(x) and
+        (x in sources or any(x.startswith(p) and present(x[len(p):]) for p in ("private:", "inventory:", "profile:", "owner:"))) for x in value)
+
+def source_finding(finding, sources):
+    need(isinstance(finding, dict) and set(finding) == {"status", "text", "sources", "as_of"} and
+         finding["status"] in ("supported", "unknown") and present(finding["text"]) and valid_date(finding["as_of"]) and
+         isinstance(finding["sources"], list) and all(isinstance(x, str) and x in sources for x in finding["sources"]) and
+         (finding["status"] == "unknown" or bool(finding["sources"])), "Missing sourced finding or explicit uncertainty")
+
+def evidence(stage, e, prior, *, job, run):
     need(isinstance(e, dict) and set(e) == set(FIELDS[stage]), "Invalid evidence fields: " + stage)
     for k, v in e.items():
         if k.endswith("sha256"):
@@ -63,16 +103,39 @@ def evidence(stage, e, prior):
             need(isinstance(v,str), "Invalid form field mapping")
         elif k == "size_pt":
             need(type(v) in (int, float) and v > 0, "Invalid type size")
-        elif k in ("fields", "questions", "answers", "unresolved", "sources", "findings", "connections", "attachment_digests"):
+        elif k in ("fields", "questions", "answers", "unresolved", "sources", "findings", "connections", "attachment_digests", "mandatory", "work_authorization", "pay"):
             need(isinstance(v, (list, dict)) or (k == "findings" and present(v)), "Invalid structured " + k)
         elif k == "preview":
             need(isinstance(v, dict), "Missing exact preview")
         else:
             need(present(v), "Missing evidence: " + k)
+    if "dispatch_ref" in e:
+        need(e["dispatch_ref"].strip() not in {v["dispatch_ref"].strip() for v in prior.values() if "dispatch_ref" in v},
+             "Dispatch reference already used in this run")
     if stage == "screening":
-        need(e["eligibility"] == "eligible" and e["duplicate_check"] == "clear" and e["hold_check"] == "clear", "Screening blocked")
+        need(e["duplicate_check"] == "clear" and e["hold_check"] == "clear", "Screening blocked")
+    if stage in ("eligibility_review", "company_research"):
+        need(e["agent"] == RESEARCH_AGENT and e["job"] == job and e["run"] == run,
+             "Requires dedicated research-eligibility agent result for this job/run")
+        need(all(e[k] == prior["screening"][k] for k in ("jd_sha256", "base_sha256")), "Research input changed")
+        need(source_urls(e["sources"]), "Missing valid public source references")
+    if stage == "eligibility_review":
+        need(e["verdict"] == "eligible" and e["unresolved"] == [], "Unresolved or unmet eligibility")
+        mandatory=e["mandatory"]
+        need(isinstance(mandatory, list) and mandatory and all(isinstance(m, dict) and
+             set(m) == {"requirement", "status", "evidence"} and present(m["requirement"]) and
+             m["status"] in ("verified", "transferable", "not_applicable") and
+             evidence_refs(m["evidence"],e["sources"]) for m in mandatory),
+             "Mandatory eligibility evidence incomplete")
+        need(all(m["status"] != "not_applicable" for m in mandatory) or len(mandatory)==1, "No mandatory conditions must be explicitly documented")
+        auth=e["work_authorization"]
+        need(isinstance(auth, dict) and set(auth) == {"status", "finding", "evidence"} and
+             auth["status"] in ("verified", "not_applicable") and present(auth["finding"]) and
+             evidence_refs(auth["evidence"],e["sources"]),
+             "Work authorization unresolved")
     if stage == "jd_review":
-        need(e["findings"] and e["verdict"] == "PASS" and e["jd_sha256"] == prior["screening"]["jd_sha256"], "Independent JD review pending or stale")
+        need(e["findings"] and e["verdict"] == "PASS" and all(e[k] == prior["screening"][k] for k in ("jd_sha256", "base_sha256")) and
+             e["reviewer"].strip().casefold() != RESEARCH_AGENT, "Independent JD review pending or stale")
     if stage == "form":
         need(isinstance(e["fields"], list) and all(present(x) for x in e["fields"]) and len(e["fields"])==len(set(e["fields"])), "List actual unique form field names")
         for key in ("motivation","salary"):
@@ -80,15 +143,35 @@ def evidence(stage, e, prior):
             need((field in e["fields"] or (key=="motivation" and field=="__body__")) if e[key+"_required"] else field=="","Map actual "+key+" field or mark absent")
     if stage == "clarifications":
         need(isinstance(e["questions"], list) and isinstance(e["answers"], list) and all(present(x) for x in e["questions"]+e["answers"]) and not e["unresolved"] and len(e["questions"]) == len(e["answers"]), "Unresolved clarifications")
+    if stage == "company_research":
+        need(e["form_sha256"] == digest(prior["form"]) and e["clarifications_sha256"] == digest(prior["clarifications"]), "Research form or clarifications changed")
+        need(isinstance(e["findings"], dict) and set(e["findings"]) == set(COMPANY_AREAS), "All five company research areas required")
+        for finding in e["findings"].values():
+            source_finding(finding, e["sources"])
+        need(any(f["status"] == "supported" for f in e["findings"].values()), "Company research has no supported findings")
+        if prior["form"]["salary_required"]:
+            need(isinstance(e["pay"], dict) and set(e["pay"]) == set(PAY_AREAS), "Five compensation research outputs required")
+            for finding in e["pay"].values():
+                source_finding(finding, e["sources"])
+            need(any(f["sources"] for f in e["pay"].values()), "Salary research requires checked sources even when estimates are unknown")
+        else:
+            need(e["pay"] == {}, "Compensation research not applicable to checked form")
     if stage == "research_presented":
-        need(isinstance(e["sources"], list) and e["sources"] and all(present(x) for x in e["sources"]) and e["findings"], "Sourced company research must be presented")
+        r=prior["company_research"]
+        need(e["research_sha256"] == digest(r) and e["sources"] == r["sources"] and e["findings"] == r["findings"] and
+             isinstance(e["connections"], list) and all(present(x) for x in e["connections"]), "Exact sourced company research must be presented")
     if stage == "motivation":
         need((e["answer"] != "not_applicable") == prior["form"]["motivation_required"], "Check actual motivation fields")
     if stage == "compensation":
         need((e["answer"] != "not_applicable") == prior["form"]["salary_required"], "Check actual salary fields")
-        if prior["form"]["salary_required"]:
-            need(e["sources"], "Salary research required")
+        r=prior["company_research"]
+        need(e["research_sha256"] == digest(r) and e["pay"] == r["pay"], "Compensation research changed or missing")
+        pay_sources=sorted({u for f in r["pay"].values() for u in f["sources"]})
+        need(e["sources"] == pay_sources, "Exact compensation research sources required")
+    if stage == "draft":
+        need(e["writer"].strip().casefold() != RESEARCH_AGENT, "Research agent cannot replace résumé writer")
     if stage == "review":
+        need(e["reviewer"].strip().casefold() != RESEARCH_AGENT, "Research agent cannot replace independent application reviewer")
         need(e["findings"] and e["verdict"] == "PASS" and e["reviewer"].strip().casefold() != prior["draft"]["writer"].strip().casefold() and e["dispatch_ref"].strip() != prior["draft"]["dispatch_ref"].strip(), "Independent review PASS required")
     if stage in ("review", "content_presented", "content_approved", "pdf_verified"):
         need(all(e[k] == prior["draft"][k] for k in ("draft_sha256", "size_pt")), "Draft changed; repeat review and approval")
@@ -123,14 +206,14 @@ def validate(state):
         need(record["stage"] == stage, "Expected " + stage)
         previous = state["events"][i-1]["sha256"] if i else digest([state["job"], state["run"]])
         need(record["previous"] == previous and record["sha256"] == digest([previous, stage, record["evidence"]]), "Gate chain changed")
-        evidence(stage, record["evidence"], prior)
+        evidence(stage, record["evidence"], prior, job=state["job"], run=state["run"])
         prior[stage] = record["evidence"]
     return prior
 
 def advance(state, stage, payload):
     prior = validate(state)
     need(len(prior) < len(STAGES) and STAGES[len(prior)] == stage, "Next mandatory gate: " + (STAGES[len(prior)] if len(prior)<len(STAGES) else "none"))
-    evidence(stage, payload, prior)
+    evidence(stage, payload, prior, job=state["job"], run=state["run"])
     prev = state["events"][-1]["sha256"] if prior else digest([state["job"], state["run"]])
     return {**state, "events": [*state["events"], {"stage": stage, "evidence": payload, "previous": prev, "sha256": digest([prev,stage,payload])}]}
 

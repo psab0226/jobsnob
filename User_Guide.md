@@ -52,3 +52,5 @@ A job appearing in chat does not mean it has been persisted. Ask for **Save prog
 ## Additional references
 
 [Full chat workflow](JobSnob_ChatGPT.md) · [Local installation](guide/Storage.md) · [Sourcing](guide/Sources.md) · [Screening](guide/Screening.md) · [Dashboard](guide/Browser_Dashboard.md) · [Resume and review](guide/Workflow.md) · [Scheduling](guide/Schedules.md) · [Release notes](https://github.com/psab0226/jobsnob/releases)
+
+**Research handoff for managed applications:** use the named read-only research-eligibility agent for eligibility before independent JD review and company/pay evidence before presenting research to the applicant. Distinct dispatches, exact input digests and evidence are mandatory; see [application gates](guide/Application_Gates.md). Missing research capability or unresolved hard eligibility blocks managed application work, not provisional discovery.

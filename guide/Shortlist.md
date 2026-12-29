@@ -102,3 +102,5 @@ For a real comparison, have the applicant independently label a fixed set of job
 Use [the model handoff](Handoff.md) before tailoring and when switching models. Capture scoped eligibility answers and explicit skips during onboarding.
 
 For LinkedIn Save, Unsave, Applied and Saved checkpoints, follow [LinkedIn reconciliation](LinkedIn.md).
+
+**Research handoff for managed applications:** use the named read-only research-eligibility agent for eligibility before independent JD review and company/pay evidence before presenting research to the applicant. Distinct dispatches, exact input digests and evidence are mandatory; see [application gates](Application_Gates.md). Missing research capability or unresolved hard eligibility blocks managed application work, not provisional discovery.

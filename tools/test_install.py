@@ -45,17 +45,21 @@ def main():
     run='sample-run';job=2
     ids=dict(job_id=job,run_id=run,base_version='v1',family='A',called_at=stamp,summary='test only',**src)
     a=dict(job_id=job,shown_at=stamp)
+    payloads=fixture(motivation_required=False,salary_required=False,job=str(job),run=run,eligibility_ref="2")
+    payloads['screening'].update(jd_sha256=j.sha('Example only'),base_sha256=j.sha(b'Synthetic'))
+    for stage in ('eligibility_review','jd_review','company_research'):
+        payloads[stage].update(jd_sha256=payloads['screening']['jd_sha256'],base_sha256=payloads['screening']['base_sha256'])
+    payloads['form']['destination']='https://example.org/2'
+    payloads['company_research']['form_sha256']=g.digest(payloads['form'])
+    for stage in ('research_presented','compensation'):
+        payloads[stage]['research_sha256']=g.digest(payloads['company_research'])
     send(batch(4,dict(op='update',table='preferences',key=dict(name='hold_v1.company.1'),values=dict(value={**hold,'active':False})),
         ins('jobs',id=job,title='Planner',company_id=1,notes='Example',state='Active',queue='main',req_id='R-2'),
         ins('job_listings',job_id=job,url='https://example.org/2',canonical='https://example.org/2',provider='example.org',is_primary=1),
         ins('job_descriptions',id=2,job_id=job,kind='full',body='Example only',as_of='2026-01-01'),
-        ins('eligibility',id=2,job_id=job,finding='checked',evidence='test',as_of='2026-01-01'),
-        ins('scores',id=2,job_id=job,base='A v1',as_of='2026-01-01',inputs=[8]*13,review={**review,'eligibility_id':2}),
+        ins('eligibility',id=2,job_id=job,finding='eligible',evidence=j.enc({'research_sha256':g.digest(payloads['eligibility_review'])}),as_of='2026-01-01'),
+        ins('scores',id=2,job_id=job,base='A v1',as_of='2026-01-01',inputs=[8]*13,review={**review,'eligibility_id':2,'jd_review_sha256':g.digest(payloads['jd_review'])}),
         ins('documents',id=1,kind='resume',version=1,path='Applications/sample.pdf')))
-    payloads=fixture(motivation_required=False,salary_required=False)
-    payloads['screening'].update(jd_sha256=j.sha('Example only'),base_sha256=j.sha(b'Synthetic'))
-    payloads['jd_review']['jd_sha256']=j.sha('Example only')
-    payloads['form']['destination']='https://example.org/2'
     for k in ('draft','review','content_presented','content_approved','pdf_verified'):payloads[k].update(src)
     payloads['draft']['dispatch_ref']='writer-test';payloads['review']['dispatch_ref']='review-test'
     payloads['pdf_verified']['attachment_digests']=[h];payloads['pdf_verified']['verification_ref']='Packets/fixture.json'
