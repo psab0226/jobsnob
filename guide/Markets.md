@@ -23,7 +23,9 @@ Keep reusable approved layouts under Private/Career with their version and diges
 Run in the project Python environment with actual private paths. Measure before review. Verify content approval separately. The commands cannot grant permission.
 
     python tools/resume.py measure CONTENT.json
-    python tools/resume.py generate CONTENT.json ARCHIVE.pdf DIGEST SIZE
-    python tools/resume.py verify CONTENT.json EXTERNAL.pdf DIGEST SIZE
+    python tools/resume.py generate CONTENT.json ARCHIVE.pdf DIGEST SIZE --local-gate JOB_ID RUN_ID
+    python tools/resume.py verify CONTENT.json EXTERNAL.pdf DIGEST SIZE --local-gate JOB_ID RUN_ID
 
 Generate only after an independent PASS and approval of the exact draft. Keep the original archive. Copy it byte-for-byte to the outgoing name. Inspect both copies for text, order, links, breaks, spacing, alignment, clipping and metadata. Reopen each rendered page at normal size. Stop on any mismatch and re-review changed content or layout.
+
+Portable runs use `--gate PRIVATE_RUN.json --feedback PRIVATE_FEEDBACK.json` instead of `--local-gate JOB_ID RUN_ID`. A render or verify CLI refuses missing/stale content approval.

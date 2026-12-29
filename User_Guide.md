@@ -9,7 +9,7 @@ JobSnob is a reusable ChatGPT or Claude project for choosing better opportunitie
 3. Choose job sources. Existing alerts and searches can be reused; if there are none, JobSnob suggests employer searches or optional alerts and explains how to configure them.
 4. Ask to **shortlist jobs**. It checks complete descriptions, eligibility, company evidence, compensation, travel and fit. Unknowns stay unknown.
 5. Ask for a **dashboard**. Review, hold, pass or pursue each opportunity. Your reasons for passing inform proposed screening rules.
-6. For a role you want, request company and hiring-team research and a tailored résumé. An independent reviewer and checked PDF are used where actual tools permit. Review the entire application before approving any submission.
+6. For a role you want, request company and hiring-team research and a tailored résumé. A managed application requires the named eligibility/research agent, independent JD review, material clarifications, research presented before motivation, a separate writer and independent reviewer, exact content approval, verified PDF and separate exact submission approval. Missing capabilities block managed preparation; provisional research and genuinely manual applications remain available.
 7. Optionally connect Gmail for receipts, interviews and employer rejections. This does not change your preferences automatically.
 
 ## Open the visual HTML files
@@ -24,6 +24,10 @@ The [visual overview](JobSnob_Overview.html), [optional onboarding worksheet](Jo
 
 No other user should be given your private tracker, resumes, application records or credentials. The public repository contains reusable code, not a shared database.
 
+## End-to-end workflow
+
+Open the [visual workflow map](JobSnob_Overview.html#workflow-map) or the [detailed text diagram](guide/End_to_End_Workflow.md). The [20 ordered managed application gates](guide/Application_Gates.md) bind each handoff to current evidence and separate approvals. An interrupted submission is reconciliation-only, never an automatic retry. [Preference feedback](guide/Preference_Feedback.md) applies only to confirmed applicant Pass decisions; employer outcomes inform follow-ups and evidence-based résumé evolution separately.
+
 ## Core workflows
 
 | Ask | Result |
@@ -31,9 +35,9 @@ No other user should be given your private tracker, resumes, application records
 | “Find ten jobs in Singapore and Europe.” | Source-backed shortlist with duplicate and eligibility checks |
 | “Show my dashboard.” | Opportunities, status, gaps, fit and next actions |
 | “Pass on this job because it is too delivery-heavy.” | Exact role decision and a potential learning signal |
-| “What are my recurring reasons for passing?” | Patterns and proposed screening rules, requiring approval |
+| “What are my recurring reasons for passing?” | At least two distinct confirmed Pass reasons; scoped flag/exclusion proposal, exact approval, and refreshed JD review |
 | “Research this company and salary.” | Evidence, gaps, pay breakdown, work-life and location notes |
-| “Tailor my resume for this role.” | Verified claims, independent review when available and PDF where supported |
+| “Tailor my resume for this role.” | Verified claims; independent PASS and verified PDF required for managed application |
 | “Show what changed in my preferences.” | Compare previous and proposed rules with affected jobs |
 | “Show my funnel and follow-ups.” | Verified attempt outcomes, conversion with coverage, next due actions |
 | “Compare these offers.” | Like-for-like total compensation, career and constraints |
@@ -51,4 +55,6 @@ A job appearing in chat does not mean it has been persisted. Ask for **Save prog
 
 ## Additional references
 
-[Full chat workflow](JobSnob_ChatGPT.md) · [Local installation](guide/Storage.md) · [Sourcing](guide/Sources.md) · [Screening](guide/Screening.md) · [Dashboard](guide/Browser_Dashboard.md) · [Resume and review](guide/Workflow.md) · [Scheduling](guide/Schedules.md) · [Release notes](https://github.com/psab0226/jobsnob/releases)
+[Full chat workflow](JobSnob_ChatGPT.md) · [Local installation](guide/Storage.md) · [Sourcing](guide/Sources.md) · [Screening](guide/Screening.md) · [Dashboard](guide/Browser_Dashboard.md) · [Resume and review](guide/Workflow.md) · [Scheduling](guide/Schedules.md) · [Release notes](RELEASE_NOTES_1.2.3.md) · [Published release history](https://github.com/psab0226/jobsnob/releases)
+
+**Research handoff for managed applications:** use the named read-only research-eligibility agent for eligibility before independent JD review and company/pay evidence before presenting research to the applicant. Distinct dispatches, exact input digests and evidence are mandatory; see [application gates](guide/Application_Gates.md). Missing research capability or unresolved hard eligibility blocks managed application work, not provisional discovery.

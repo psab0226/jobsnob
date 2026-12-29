@@ -1,3 +1,6 @@
 # JobSnob for Codex
 
 Read guide/Core.md first and follow its startup, upgrade, evidence and approval rules. On first installation use `python3 setup.py --host codex`. Run all commands from this folder. Use only this code folder and the current account’s external data folder reported by python tools/jobsnob_home.py. Resolve it before setup or any personal work. Keep one writer. Test the named roles in fresh isolated contexts with read-only permissions when the user authorizes independent agents and the runtime supports them. If isolation, permissions or independent review are unavailable, leave the dependent result pending. Never substitute a self-review. Read platforms/Hosts.md before enabling any integration.
+
+
+**Mandatory managed applications:** Follow the [application gate contract](guide/Application_Gates.md) before each handoff, including sourcing presentation before motivation, clarifications before writer dispatch, independent PASS, exact content approval, PDF verification, exact transmission approval, and receipt/readback. If validator or independent reviewer is unavailable, stop managed application work rather than treating a checklist or provisional result as verified. Existing historical/manual outcome reporting stays separate.

@@ -86,7 +86,7 @@ Read favorite companies in the database before job discovery or application plan
 
 This rule supersedes any earlier instruction to always ask about motivation. Check the actual application form and posting first. Skip the motivation question when there is no cover letter, no question about interest in the company or role, and no suitable optional free-text field. If fields are hidden behind sign-in or unavailable, defer the question until a relevant field is confirmed. Ask only for missing material facts in the meantime. Where motivation is useful, reuse the applicant’s confirmed reasons when applicable and ask only for missing company-specific input.
 
-Before asking a relevant motivation question, research the founders, company, product and how the team works. Give the applicant a short list of sourced factual bullets highlighting what stands out. Prefer primary sources, concrete product decisions, customer examples and measurable outcomes. Attribute company-reported figures and flag uncertainty. For the strongest matches only, add a brief connection to the applicant’s verified experience and stated goals, with emphasis on the priorities the applicant confirmed. Let the applicant choose what resonates. Never turn a possible connection into a claimed motivation without confirmation.
+Before asking a relevant motivation question, dispatch the independent research-eligibility agent for company research after form inspection and clarifications; verify and present its exact results. Give the applicant a short list of sourced factual bullets highlighting what stands out. Prefer primary sources, concrete product decisions, customer examples and measurable outcomes. Attribute company-reported figures and flag uncertainty. For the strongest matches only, add a brief connection to the applicant’s verified experience and stated goals, with emphasis on the priorities the applicant confirmed. Let the applicant choose what resonates. Never turn a possible connection into a claimed motivation without confirmation.
 
 Use the same five areas for company research. Keep the brief concise, link the evidence beside each finding and date time-sensitive claims. Separate observed facts from interpretation.
 
@@ -344,3 +344,10 @@ Every tailored application: selected base; changes tracked; newly recurring sign
 Use [the model handoff](Handoff.md) before tailoring and when switching models. Capture scoped eligibility answers and explicit skips during onboarding.
 
 For LinkedIn Save, Unsave, Applied and Saved checkpoints, follow [LinkedIn reconciliation](LinkedIn.md).
+
+
+**Mandatory managed applications:** Follow the [application gate contract](Application_Gates.md) before each handoff, including sourcing presentation before motivation, clarifications before writer dispatch, independent PASS, exact content approval, PDF verification, exact transmission approval, and receipt/readback. If validator or independent reviewer is unavailable, stop managed application work rather than treating a checklist or provisional result as verified. Existing historical/manual outcome reporting stays separate.
+
+**Research handoff for managed applications:** use the named read-only research-eligibility agent for eligibility before independent JD review and company/pay evidence before presenting research to the applicant. Distinct dispatches, exact input digests and evidence are mandatory; see [application gates](Application_Gates.md). Missing research capability or unresolved hard eligibility blocks managed application work, not provisional discovery.
+
+**Approved Pass learning:** follow [the validated feedback contract](Preference_Feedback.md). Confirm exact candidate Pass events (not employer outcomes), propose a rule from distinct reasons, require exact applicant approval, and bind current approved rules and one finding per rule to every verified JD review. No silent policy or scoring-weight changes.

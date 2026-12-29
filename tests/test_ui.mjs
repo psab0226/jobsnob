@@ -67,6 +67,7 @@ function fixture(name){
 {
  const {get,context}=fixture('../guide/Browser_Dashboard.html');
  const original=JSON.parse(fs.readFileSync(new URL('../Examples/Applicant_Progress.json',import.meta.url),'utf8'));
+ original.application_gates={J1:{format:1,job:"J1",run:"fictional-run",events:[]}}; original.preference_feedback={format:1,events:[]};
  context.raw=JSON.stringify(original);
  vm.runInContext('load(raw);selected={opening:"J1",attempt:null};showDetail()',context);
  const find=(e,t)=>e.children.flatMap(x=>[x,...find(x,t)]).filter(x=>x.textContent===t);
@@ -79,6 +80,7 @@ function fixture(name){
  assert.equal(progress.snapshot.openings[0].state,'declined');
  assert.equal(progress.snapshot.openings[0].reason,'Fictional reason');
  assert.deepEqual(progress.snapshot.achievements,original.achievements);
+ assert.deepEqual(progress.snapshot.application_gates,original.application_gates); assert.deepEqual(progress.snapshot.preference_feedback,original.preference_feedback);
  assert.deepEqual(progress.snapshot.attempts[0].events,original.attempts[0].events);
  context.progressRaw=JSON.stringify(progress);
  vm.runInContext('load(progressRaw)',context);

@@ -1,5 +1,6 @@
 """Portable user settings, review provenance, score explanations and resource checks."""
 import json, hashlib, math, datetime as dt, re
+import preference_feedback as feedback
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 NAME='public.settings'
@@ -94,16 +95,23 @@ def prepare(d,v):
     if flags or stats['large_factors'] or stats['level']!='standard' or audit['initial']!=vec[:5]:
         need(audit.get('resolution_detail'),'Document each triggered check and correction')
     if audit['decision']=='eligible':need(audit['match'] in ('Direct','Transferable'),'Resolve the central work match before ranking')
-    audit.update(stats,conflicts=flags,policy=scope(s),bases=bases,final=vec[:5],scoring=mark(vec,w))
+    rules=feedback.active(d)
+    current_sha=feedback.packet_sha(rules)
+    blocked=feedback.check_review(rules,audit.get('rules_sha256',current_sha if not rules else None),audit.get('rule_findings',[]))
+    audit.update(stats,conflicts=flags,policy=scope(s),bases=bases,final=vec[:5],scoring=mark(vec,w),rules_sha256=current_sha,preference_blocked=blocked,rule_findings=audit.get('rule_findings',[]))
     v['weights']=encode(w);v['review']=encode(audit)
     v['rationale']='JDReviewPermanent1\nJDCalibration1\n'+v['review']+'\nJDReviewV1='+encode(audit['independent'])
     return v
 def reroute(d):
-    s=settings(d);bases=base_set(d)
+    s=settings(d);bases=base_set(d);rules=feedback.active(d);passed=feedback.current_passes(d)
     for r in d.execute("select p.job_id,p.queue,p.priority,s.review,(select sha256 from job_descriptions where job_id=p.job_id order by id desc limit 1),(select max(id) from eligibility where job_id=p.job_id) from pipeline p left join scores s on s.id=(select max(id) from scores where job_id=p.job_id) where p.state='Active'").fetchall():
         i,q,pr,raw,jd,e=r
         a=json.loads(raw or '{}')
-        if (a.get('policy')!=scope(s) or a.get('bases')!=bases or a.get('jd_sha256')!=jd or a.get('eligibility_id')!=e or a.get('decision')!='eligible'):
+        if str(i) in passed:
+            d.execute("update jobs set state='Rejected',queue='deferred' where id=?",(i,));continue
+        try: blocked=feedback.check_review(rules,a.get('rules_sha256',feedback.packet_sha([])),a.get('rule_findings',[]))
+        except ValueError: blocked=['missing_or_stale']
+        if blocked or (a.get('policy')!=scope(s) or a.get('bases')!=bases or a.get('jd_sha256')!=jd or a.get('eligibility_id')!=e or a.get('decision')!='eligible'):
             d.execute("update jobs set state='Pending' where id=?",(i,));continue
         need(q=='main' or q in s['ranking']['regions'],'Confirm regional preset or choose main')
         if q=='India' and pr<=9:

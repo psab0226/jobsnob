@@ -18,6 +18,11 @@ const file=(name)=>'file://'+path.join(root,name);
    await p.goto(file('JobSnob_Overview.html'));
    assert.match(await p.locator('[role=note]').first().innerText(),/Standalone HTML.*open it directly/i);
    assert.match(await p.title(),/JobSnob/);
+   await p.getByRole('heading',{name:'The end-to-end workflow'}).waitFor({state:'visible'});
+   for(const id of ['setup','discovery','eligibility','jd','dashboard','form','research','writing','approvals','submit','outcomes','pass','resume','decisions']){
+    assert.ok(await p.locator('#map-'+id).isVisible(),'missing workflow '+id);
+   }
+   assert.match(await p.locator('#workflow-map').innerText(),/20 ordered gates/);
    await noOverflow();
    await p.goto(file('JobSnob_Onboarding.html'));
    assert.match(await p.locator('[role=note]').first().innerText(),/Offline standalone worksheet/i);
@@ -69,6 +74,7 @@ const file=(name)=>'file://'+path.join(root,name);
    assert.equal(JSON.parse(await p.locator('#patch').inputValue()).changes.length,2);
    await p.locator('#importPanel summary').click();
    const example=JSON.parse(require('fs').readFileSync(path.join(root,'Examples/Applicant_Progress.json'),'utf8'));
+   example.application_gates={J1:{format:1,job:"J1",run:"fictional-run",events:[]}}; example.preference_feedback={format:1,events:[]};
    await p.locator('#incoming').fill(JSON.stringify(example));await p.locator('#load').click();
    await p.getByRole('button',{name:'Example Labs · Product Manager'}).click();
    assert.equal(await p.getByRole('link',{name:'Open original posting'}).getAttribute('href'),example.openings[0].url);
@@ -81,7 +87,7 @@ const file=(name)=>'file://'+path.join(root,name);
    const save=p.waitForEvent('download');await p.locator('#export').click();const artifact=await save;
    const portable=JSON.parse(require('fs').readFileSync(await artifact.path(),'utf8'));
    assert.equal(portable.snapshot.openings[0].state,'declined');assert.equal(portable.changes[0].source,'Fictional change of direction');
-   assert.deepEqual(portable.snapshot.achievements,example.achievements);assert.deepEqual(portable.snapshot.attempts[0].events,example.attempts[0].events);
+   assert.deepEqual(portable.snapshot.achievements,example.achievements);assert.deepEqual(portable.snapshot.application_gates,example.application_gates);assert.deepEqual(portable.snapshot.preference_feedback,example.preference_feedback);assert.deepEqual(portable.snapshot.attempts[0].events,example.attempts[0].events);
    await p.reload();await p.locator('#progressFile').setInputFiles(await artifact.path());
    await p.waitForFunction(()=>document.getElementById('total').textContent==='4');
    await p.getByRole('button',{name:'All openings'}).click();await p.getByRole('button',{name:'Example Labs · Product Manager'}).click();

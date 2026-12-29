@@ -17,6 +17,12 @@ JobSnob is a reusable job-search workflow for a **private ChatGPT or Claude proj
 
 Illustrative data only. Real rankings require full job descriptions, evidence, mandatory-criteria checks and salary/company research. Provisional rankings are useful before independent review; verified rankings are distinct. Try the [worked example](Examples/Applicant_Journey.md).
 
+### End-to-end workflow
+
+[Visual HTML map](JobSnob_Overview.html#workflow-map) · [Full workflow diagram and feedback loops](guide/End_to_End_Workflow.md) · [20 mandatory application gates](guide/Application_Gates.md)
+
+**Discovery → eligibility agent → independent JD review → dashboard decision.** Interested jobs proceed through form inspection, clarifications, a separate company/pay research dispatch, research presentation, motivation and compensation confirmation, writer, independent reviewer, content approval, verified PDF, exact submission approval, one-shot submission claim, receipt and tracker readback. Hold or more research returns to the shortlist. At least two distinct confirmed applicant Pass reasons can support a scoped rule proposal; approval refreshes subsequent JD reviews. Employer outcomes feed follow-ups and evidence-based résumé evolution, not preference blacklists. Career decision support includes funnel analysis, calibration and offer comparisons.
+
 ### What JobSnob does
 
 - **Find and screen** opportunities using an existing authorized job selection task, manual posts, company sites or suggested optional alerts.
@@ -25,6 +31,8 @@ Illustrative data only. Real rankings require full job descriptions, evidence, m
 - **Write and independently review** tailored truthful resumes; show all application materials for exact approval before any submission.
 - **Track employer outcomes** through optional authorized Gmail or user reports.
 - **Learn from jobs the user personally rejects** and propose JD-screening improvements for approval. Employer rejections do not blacklist a company.
+
+Managed applications stop if mandatory tools, verified eligibility, independent review, exact evidence or applicant approval are missing. Manual applications and provisional discovery remain available. See [release notes](RELEASE_NOTES_1.2.3.md).
 
 ### Privacy and persistence
 

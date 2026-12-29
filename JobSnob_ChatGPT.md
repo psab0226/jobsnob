@@ -1,6 +1,6 @@
 # JobSnob — full chat workflow for ChatGPT and Claude
 
-Version: 1.2.2 · [Release notes](https://github.com/psab0226/jobsnob/releases/tag/v1.2.2)
+Version: 1.2.3 · [Release notes](https://github.com/psab0226/jobsnob/releases/tag/v1.2.3)
 
 **Find the right next job, not just the next job.** Use as private project instructions or alongside [the shorter starter](JobSnob_Simple_Start.md). This guide is for ordinary ChatGPT/Claude conversations; an authenticated local tracker requires separate verified file access.
 
@@ -27,7 +27,7 @@ An **employer rejection** is different: preserve application and outcome details
 
 ## Research, resume and approval
 
-For an interested role, research the employer, business, team, salary, work-life evidence and leadership. Tailor only from confirmed experience and approved originals. Do not inflate job titles, fabricate metrics, or substitute a tailored resume for the base. Where available, use a separate fresh-context independent resume reviewer; otherwise mark review pending. Check the actual PDF before saying it is ready.
+For an interested role, research the employer, business, team, salary, work-life evidence and leadership. Tailor only from confirmed experience and approved originals. Do not inflate job titles, fabricate metrics, or substitute a tailored resume for the base. Obtain a PASS from a separate fresh-context independent resume reviewer; otherwise block managed application work. Check the actual PDF before saying it is ready.
 
 **Before applying:** display the resume and exact application form, each answer, attachments, sending identity and destination. Ask for explicit approval. A review approval is not a submission approval. Do not send outreach, edit LinkedIn settings, or apply without approval. Record Applied only after a verified submission or the user's direct confirmation.
 
@@ -44,3 +44,10 @@ When the user opts in, use a connected Gmail or supported browser reading capabi
 Use [the career decision playbook](guide/Applicant_Playbook.md) when requested for evidence inventory, reusable answers, preference-learning impact, application funnel, follow-ups and offer comparison.
 
 A job displayed in a chat is not automatically inserted in a database. Do not ask the user to host a server. See [Simple workflow](guide/Simple_Project_Workflow.md) and [Local operations](guide/Operations.md).
+
+
+**Mandatory managed applications:** Follow the [application gate contract](guide/Application_Gates.md) before each handoff, including sourcing presentation before motivation, clarifications before writer dispatch, independent PASS, exact content approval, PDF verification, exact transmission approval, and receipt/readback. If validator or independent reviewer is unavailable, stop managed application work rather than treating a checklist or provisional result as verified. Existing historical/manual outcome reporting stays separate.
+
+**Research handoff for managed applications:** use the named read-only research-eligibility agent for eligibility before independent JD review and company/pay evidence before presenting research to the applicant. Distinct dispatches, exact input digests and evidence are mandatory; see [application gates](guide/Application_Gates.md). Missing research capability or unresolved hard eligibility blocks managed application work, not provisional discovery.
+
+**Approved Pass learning:** follow [the validated feedback contract](guide/Preference_Feedback.md). Confirm exact candidate Pass events (not employer outcomes), propose a rule from distinct reasons, require exact applicant approval, and bind current approved rules and one finding per rule to every verified JD review. No silent policy or scoring-weight changes.
