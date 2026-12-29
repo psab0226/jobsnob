@@ -32,12 +32,12 @@ def evidence_fixture(*, salary=True, motivation=True, job=JOB, run=RUN):
     research = dict(**common, dispatch_ref='company-call-2', form_sha256=g.digest(form), clarifications_sha256=g.digest(clarification),
                     sources=[COMPANY, PAY] if salary else [COMPANY], findings=findings, pay=pay)
     return {
-        'screening': dict(jd_sha256=jd, base_sha256=base, source=POSTING, duplicate_check='clear', hold_check='clear'),
+        'screening': dict(jd_sha256=jd, base_sha256=base, source=POSTING, duplicate_check='clear', hold_check='clear', preference_rules=[]),
         'eligibility_review': dict(**common, dispatch_ref='eligibility-call-1', eligibility_ref='1', verdict='eligible',
                                    mandatory=[dict(requirement='Verified fictional qualification', status='verified', evidence=[POSTING, 'inventory:fixture-1'])],
                                    work_authorization=dict(status='verified', finding='Confirmed fictional work authorization', evidence=[POLICY, 'owner:fixture-confirmation']),
                                    sources=[POSTING, POLICY], unresolved=[]),
-        'jd_review': dict(reviewer='jd-reviewer', dispatch_ref='jd-review-call-3', jd_sha256=jd, base_sha256=base, verdict='PASS', findings='Fictional independent review'),
+        'jd_review': dict(reviewer='jd-reviewer', dispatch_ref='jd-review-call-3', jd_sha256=jd, base_sha256=base, verdict='PASS', findings='Fictional independent review',rules_sha256=g.feedback.packet_sha([]),rule_findings=[]),
         'selection': dict(user_ref='fictional selection'),
         'form': form,
         'clarifications': clarification,

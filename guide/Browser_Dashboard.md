@@ -20,3 +20,5 @@ A dashboard download is `jobsnob-progress-v1` containing `base_revision`, `expor
 ## Fictional QA
 
 Test a full snapshot, prior attempt, unresolved hard gate, safe source link, decision reason, provisional badge, one-file download and reopen with metadata and pending decisions unchanged, stale revision refusal, and no requests or external actions. Separate live integration validation from this offline test.
+
+**Approved Pass learning:** follow [the validated feedback contract](Preference_Feedback.md). Confirm exact candidate Pass events (not employer outcomes), propose a rule from distinct reasons, require exact applicant approval, and bind current approved rules and one finding per rule to every verified JD review. No silent policy or scoring-weight changes.

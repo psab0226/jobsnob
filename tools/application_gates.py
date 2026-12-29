@@ -1,5 +1,6 @@
 """One ordered, private, evidence-bearing application handoff. No external service."""
 import argparse
+import preference_feedback as feedback
 import hashlib
 import datetime as dt
 import ipaddress
@@ -18,9 +19,9 @@ STAGES = (
 )
 # A host records actual observations; a string is not proof of authenticity.
 FIELDS = {
-    "screening": ("jd_sha256", "duplicate_check", "hold_check", "base_sha256", "source"),
+    "screening": ("jd_sha256", "duplicate_check", "hold_check", "base_sha256", "source", "preference_rules"),
     "eligibility_review": ("job", "run", "agent", "dispatch_ref", "jd_sha256", "base_sha256", "eligibility_ref", "verdict", "mandatory", "work_authorization", "sources", "unresolved"),
-    "jd_review": ("reviewer", "dispatch_ref", "jd_sha256", "base_sha256", "findings", "verdict"),
+    "jd_review": ("reviewer", "dispatch_ref", "jd_sha256", "base_sha256", "findings", "verdict", "rules_sha256", "rule_findings"),
     "selection": ("user_ref",),
     "form": ("destination", "fields", "motivation_required", "salary_required", "resume_required", "motivation_field", "salary_field"),
     "clarifications": ("questions", "answers", "unresolved", "user_ref"),
@@ -103,7 +104,7 @@ def evidence(stage, e, prior, *, job, run):
             need(isinstance(v,str), "Invalid form field mapping")
         elif k == "size_pt":
             need(type(v) in (int, float) and v > 0, "Invalid type size")
-        elif k in ("fields", "questions", "answers", "unresolved", "sources", "findings", "connections", "attachment_digests", "mandatory", "work_authorization", "pay"):
+        elif k in ("fields", "questions", "answers", "unresolved", "sources", "findings", "connections", "attachment_digests", "mandatory", "work_authorization", "pay", "preference_rules", "rule_findings"):
             need(isinstance(v, (list, dict)) or (k == "findings" and present(v)), "Invalid structured " + k)
         elif k == "preview":
             need(isinstance(v, dict), "Missing exact preview")
@@ -113,6 +114,7 @@ def evidence(stage, e, prior, *, job, run):
         need(e["dispatch_ref"].strip() not in {v["dispatch_ref"].strip() for v in prior.values() if "dispatch_ref" in v},
              "Dispatch reference already used in this run")
     if stage == "screening":
+        feedback.verify_packet(e["preference_rules"])
         need(e["duplicate_check"] == "clear" and e["hold_check"] == "clear", "Screening blocked")
     if stage in ("eligibility_review", "company_research"):
         need(e["agent"] == RESEARCH_AGENT and e["job"] == job and e["run"] == run,
@@ -134,6 +136,7 @@ def evidence(stage, e, prior, *, job, run):
              evidence_refs(auth["evidence"],e["sources"]),
              "Work authorization unresolved")
     if stage == "jd_review":
+        need(not feedback.check_review(prior["screening"]["preference_rules"],e["rules_sha256"],e["rule_findings"]),"Approved exclusion matched or unresolved; keep outside managed queue")
         need(e["findings"] and e["verdict"] == "PASS" and all(e[k] == prior["screening"][k] for k in ("jd_sha256", "base_sha256")) and
              e["reviewer"].strip().casefold() != RESEARCH_AGENT, "Independent JD review pending or stale")
     if stage == "form":
@@ -226,9 +229,10 @@ def require(state, stage, *, job=None, run=None):
 
 def render_guard(args, draft_sha256, size_pt):
     """Managed CLI guard. Library functions remain available for synthetic tests."""
-    if len(args)==2 and args[0]=="--gate":
+    if len(args)==4 and args[0]=="--gate" and args[2]=="--feedback":
         state=json.loads(Path(args[1]).read_text(encoding="utf-8"))
         prior=require(state,"content_approved")
+        check_feedback(state,Path(args[3]))
     elif len(args)==3 and args[0]=="--local-gate":
         import jobs
         job=int(args[1]);run=args[2]
@@ -239,7 +243,7 @@ def render_guard(args, draft_sha256, size_pt):
         finally:
             db.close()
     else:
-        raise ValueError("Provide --gate PRIVATE_RUN.json or --local-gate JOB_ID RUN_ID")
+        raise ValueError("Provide --gate PRIVATE_RUN.json --feedback PRIVATE_FEEDBACK.json or --local-gate JOB_ID RUN_ID")
     need(prior["draft"]["draft_sha256"]==draft_sha256 and prior["draft"]["size_pt"]==float(size_pt),"Render differs from content approval")
     return prior
 
@@ -251,26 +255,39 @@ def save(path, state):
         tmp = f.name
     os.replace(tmp, path)
 
+def check_feedback(state,path):
+    view=feedback.replay(json.loads(path.read_text(encoding="utf-8")))
+    prior=validate(state)
+    # Receipts are facts even when rules change after transmission began.
+    if "submission_started" in prior:
+        return
+    if "screening" in prior:
+        need(prior["screening"]["preference_rules"]==view["rules"],"Approved screening rules changed; repeat review")
+    need(not any(p["opening_id"]==state["job"] and i not in view["withdrawn"] for i,p in view["passes"].items()),"Applicant passed on opening")
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
     parser.add_argument("action", choices=("start", "advance", "require", "status"))
     parser.add_argument("args", nargs="*")
+    parser.add_argument("--feedback",type=Path,required=True)
     a = parser.parse_args()
     if a.action == "start":
         need(not a.file.exists(), "Use a fresh run file")
-        save(a.file, new(*a.args))
+        state=new(*a.args);check_feedback(state,a.feedback);save(a.file,state)
     else:
         state = json.loads(a.file.read_text(encoding="utf-8"))
         if a.action == "advance":
             stage, payload = a.args
-            save(a.file, advance(state, stage, json.loads(Path(payload).read_text(encoding="utf-8"))))
+            check_feedback(state,a.feedback)
+            next_state=advance(state, stage, json.loads(Path(payload).read_text(encoding="utf-8")));check_feedback(next_state,a.feedback);save(a.file,next_state)
         elif a.action == "require":
             prior=require(state, *a.args)
+            check_feedback(state,a.feedback)
             if a.args==["submission_approved"]:
                 need("submission_started" not in prior,"Submission already started; reconcile before retry")
         else:
-            validate(state)
+            check_feedback(state,a.feedback)
         print(json.dumps({"completed": list(validate(json.loads(a.file.read_text(encoding="utf-8")))), "run": state["run"]}))
 
 if __name__ == "__main__":

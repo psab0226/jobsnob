@@ -32,9 +32,9 @@ def fixture(*, motivation_required=True, salary_required=True, resume_required=T
     pay={k:finding(salary_url) for k in g.PAY_AREAS} if salary_required else {}
     research=dict(job=job,run=run,agent=g.RESEARCH_AGENT,dispatch_ref="fixture-company-call",jd_sha256=jd,base_sha256=base,form_sha256=g.digest(form),clarifications_sha256=g.digest(clarifications),sources=[company_url]+([salary_url] if salary_required else []),findings={k:finding(company_url) for k in g.COMPANY_AREAS},pay=pay)
     return {
-        "screening": dict(jd_sha256=jd, duplicate_check="clear", hold_check="clear", base_sha256=base, source="fictional source"),
+        "screening": dict(jd_sha256=jd, duplicate_check="clear", hold_check="clear", base_sha256=base, source="fictional source",preference_rules=[]),
         "eligibility_review": dict(job=job,run=run,agent=g.RESEARCH_AGENT,dispatch_ref="fixture-eligibility-call",jd_sha256=jd,base_sha256=base,eligibility_ref=eligibility_ref,verdict="eligible",mandatory=[dict(requirement="Fictional requirement",status="verified",evidence=["inventory:fixture-evidence"])],work_authorization=dict(status="verified",finding="Fictional authorization checked",evidence=["profile:fixture-authorization"]),sources=["https://example.org/job"],unresolved=[]),
-        "jd_review": dict(reviewer="Independent JD Reviewer", dispatch_ref="fixture-jd-call", jd_sha256=jd, base_sha256=base, findings="Matched fictional evidence", verdict="PASS"),
+        "jd_review": dict(reviewer="Independent JD Reviewer", dispatch_ref="fixture-jd-call", jd_sha256=jd, base_sha256=base, findings="Matched fictional evidence", verdict="PASS",rules_sha256=g.feedback.packet_sha([]),rule_findings=[]),
         "selection": dict(user_ref="fictional user choice"),
         "form": form,
         "clarifications": clarifications,

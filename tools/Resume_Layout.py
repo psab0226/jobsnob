@@ -8,7 +8,7 @@ Read attempts in descending size order. Height includes estimated outer ink.
 Adjustment and approximate lines indicate how much to cut for overflow or
 restore for sparse content at the spacing limits. Blocked rows need editing.
 Only after explicit approval of the reviewed content and size run
-python Resume_Layout.py --generate content.json output.pdf DRAFT_SHA256 SIZE --gate PRIVATE_RUN.json
+python Resume_Layout.py --generate content.json output.pdf DRAFT_SHA256 SIZE --gate PRIVATE_RUN.json --feedback PRIVATE_FEEDBACK.json
 Reopen a copy with --verify instead of --generate and the same arguments.
 The digest detects changes. It cannot establish consent or factual accuracy.
 Input keys: name, contact ("location | email | phone | LinkedIn"), linkedin (URL),

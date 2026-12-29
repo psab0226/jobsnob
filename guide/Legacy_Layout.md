@@ -15,7 +15,7 @@ Use this format only when explicitly selected with both required contact links. 
 ### Required PDF checks
 
 
-Run tools/test_pdf.py and tools/Resume_Layout.py --verify with the reviewed version and --local-gate JOB_ID RUN_ID (or --gate PRIVATE_RUN.json). The original applicant’s personal calibration files remain private. Use the synthetic test instead.
+Run tools/test_pdf.py and tools/Resume_Layout.py --verify with the reviewed version and --local-gate JOB_ID RUN_ID (or --gate PRIVATE_RUN.json --feedback PRIVATE_FEEDBACK.json). The original applicant’s personal calibration files remain private. Use the synthetic test instead.
 1. Reopen each actual PDF. Require one Letter page and equal 36 pt visible top and bottom margins in a 288 dpi proof. Check the last degree, side limits, date clearance, rule alignment, hanging indents, readable type, role separation and no overlap or clipping.
 2. For every nonfinal line in the summary and each bullet, measure that line plus a space and the first word on the next line using the actual font and size. Reject if it fits. Use synthetic test cases to check wrapping. Allow genuine wraps and short final lines. Do not join separate paragraphs.
 3. Compare selectable text, sequence, bullet counts, names, dates and both link destinations to approved content. Check the rendered page at normal size. A technical pass still requires a readability and employer-balance review. Check both filenames and PDF metadata under the application naming rules.

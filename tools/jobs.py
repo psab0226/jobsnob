@@ -3,7 +3,7 @@ import os,sys,sqlite3,json,hashlib,datetime as dt,tempfile,uuid,re
 from pathlib import Path
 from checks import check,search
 from dashboard import refresh
-import notices,policy,application_gates as gates
+import notices,policy,application_gates as gates,preference_feedback as feedback
 os.umask(0o077)
 T=Path(__file__).resolve().parent
 from jobsnob_home import private_dir
@@ -72,7 +72,9 @@ def gate_state(d,job):
 def gate_require(d,job,stage,run=None,live=True):
     state=gate_state(d,job)
     prior=gates.require(state,stage,job=job,run=run)
-    if live:
+    if live and stage!='submission_confirmed':
+        require(prior['screening']['preference_rules']==feedback.active(d),'Approved screening rules changed; repeat review')
+        require(str(job) not in feedback.current_passes(d),'Applicant has passed on this opening')
         jd=one(d,"select sha256 from job_descriptions where job_id=? and kind='full' order by id desc limit 1",(job,))
         score=one(d,"select * from scores where job_id=? order by id desc limit 1",(job,))
         base=rows(d,"select doc.sha256 from bases b join documents doc on doc.id=b.doc_id where b.active=1")
@@ -87,6 +89,7 @@ def gate_require(d,job,stage,run=None,live=True):
             require(isinstance(stored,dict) and stored.get('research_sha256')==gates.digest(result),'Eligibility record does not bind the agent result')
         if stage not in ('screening','eligibility_review'):
             require(review.get('jd_sha256')==jd['sha256'] and review.get('eligibility_id')==e['id'] and review.get('decision')=='eligible' and review.get('policy')==policy.scope(policy.settings(d)) and review.get('bases')==policy.base_set(d),'Independent eligibility/score is stale or unverified')
+            require(review.get('rules_sha256',feedback.packet_sha([]))==prior['jd_review']['rules_sha256'] and review.get('rule_findings',[])==prior['jd_review']['rule_findings'],'Score does not bind approved rule findings')
             require(review.get('jd_review_sha256')==gates.digest(prior['jd_review']) and any(family+' '+version==score['base'] and h==prior['screening']['base_sha256'] for family,version,h in policy.base_set(d)),'Score does not bind the exact independent JD review and base')
             require(one(d,"select id from jobs where id=? and state='Active' and queue in ('main','US','India')",(job,)),'Job is not currently active')
         else:
@@ -242,7 +245,7 @@ def apply(d,o):
     require(t in MUTABLE|APPEND,'Unsupported table')
     info=rows(d,f'pragma table_info({t})')
     keys={c['name'] for c in info if c['pk']};cols={c['name'] for c in info}
-    if t=='preferences' and str(v.get('name',o.get('key',{}).get('name',''))).startswith(('notice_v1.',GATE_PREFIX)):raise ValueError('Use the dedicated notice or application gate action')
+    if t=='preferences' and str(v.get('name',o.get('key',{}).get('name',''))).startswith(('notice_v1.',GATE_PREFIX,feedback.KEY)):raise ValueError('Use the dedicated notice, feedback or application gate action')
     if t=='approvals':gate_approval(d,o,v)
     if t=='resume_agent_calls':
         stage='compensation' if v.get('agent')=='writer' else 'draft'
@@ -284,6 +287,7 @@ def apply(d,o):
 def validate(d):
     require(d.execute('PRAGMA user_version').fetchone()[0]==2,'Use upgrade.py on a new release copy before opening an older tracker.')
     policy.settings(d)
+    feedback.replay(feedback.state(d))
     stats=check(d)
     for doc in rows(d,'SELECT * FROM documents WHERE id IN (SELECT doc_id FROM bases WHERE active=1 UNION SELECT doc_id FROM application_documents WHERE usage="sent")'):
         f=(P/doc['library_id']).resolve()
@@ -292,6 +296,26 @@ def validate(d):
     require(not one(d,"select j.id from jobs j join job_holds h on h.job_id=j.id where j.queue!='deferred' or j.state!='Held'"),'A hold conflicts with an active job')
     require(not one(d,"select j.id from jobs j where j.state='Active' and (not exists (select 1 from job_descriptions jd where jd.kind='full' and jd.job_id=j.id) or not exists(select 1 from eligibility e where e.job_id=j.id))"),'Missing full job or eligibility')
     return stats
+def feedback_operation(d,o):
+    event=o['event'];kind=event['kind'];p=event['payload']
+    old=feedback.state(d)
+    new=feedback.advance(old,event)
+    if kind=='pass':
+        require(p['opening_id'].isdigit() and str(int(p['opening_id']))==p['opening_id'] and int(p['opening_id'])>0,'Use exact local opening ID')
+        job=int(p['opening_id'])
+        row=one(d,'select j.*,c.name company from jobs j join companies c on c.id=j.company_id where j.id=?',(job,))
+        require(row and row['company']==p['company'] and row['title']==p['role'] and (row['req_id'] or '')==p['requisition'],'Pass opening identity mismatch')
+        if p['url']:
+            require(one(d,'select id from job_listings where job_id=? and (url=? or canonical=?)',(job,p['url'],p['url'])),'Pass listing mismatch')
+        require(not one(d,'select id from applications where job_id=?',(job,)),'Employer outcome or applied role is not a candidate Pass')
+        gate=one(d,'select value from preferences where name=?',(GATE_PREFIX+str(job),))
+        require(not gate or not any(e.get('stage') in ('submission_approved','submission_started','submission_confirmed','recorded') for e in json.loads(gate['value'])['events']),'Reconcile approved or started submission first')
+        d.execute("update jobs set state='Rejected',queue='deferred' where id=?",(job,))
+    if kind=='reconsider':
+        job=int(feedback.replay(old)['passes'][p['pass_id']]['opening_id'])
+        require(not one(d,'select id from applications where job_id=?',(job,)),'Already applied; cannot reopen')
+        d.execute("update jobs set state='Pending',queue='pending' where id=?",(job,))
+    d.execute('insert into preferences values(?,?) on conflict(name) do update set value=excluded.value',(feedback.KEY,enc(new)))
 def commit(d,b):
     req=str(uuid.UUID(b['request_id']));h=sha(enc(b))
     d.execute('begin immediate')
@@ -307,6 +331,7 @@ def commit(d,b):
         for o in b['ops']:
             if o.get('op')=='notice':notices.respond(d,o,now())
             elif o.get('op')=='application_gate':gate_operation(d,o)
+            elif o.get('op')=='feedback':feedback_operation(d,o)
             elif o.get('op')!='reconcile_notices':apply(d,o)
         for rule in rows(d,"select * from preferences where name glob 'hold_v1.*'"):
             x=json.loads(rule['value'])
@@ -375,6 +400,8 @@ def command(args):
                     doc=one(d,'select * from documents where sha256=?',(h,))
                     require(doc and (P/doc['library_id']).is_file() and sha((P/doc['library_id']).read_bytes())==h,'Checked attachment changed')
             return {'job_id':int(job),'run_id':run,'completed':list(prior)}
+        if action=='feedback':
+            v=feedback.replay(feedback.state(d));return {**v,'rules_sha256':feedback.packet_sha(v['rules']),'rev':rev(d)}
         if action=='notices':return dict(rev=rev(d),summary=notices.summary(d),items=notices.inbox(d))
         if action=='search':return list(search(d,' '.join(a)))
         if action=='next':return one(d,'select * from next_jobs where queue=? order by rank limit 1',((a or ['main'])[0],))
